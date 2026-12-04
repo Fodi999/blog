@@ -3,6 +3,7 @@
   "installCommand": "echo skip",
   "buildCommand": "echo skip",
   "outputDirectory": "public",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",

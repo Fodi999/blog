@@ -197,6 +197,8 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
                 <a
                   href={`/api/files/${fileKey(slug, page.id, opt.id, f)}?download=1`}
                   download
+                  // (the same file is already listed without ?download=1: a search robot need not fetch it twice)
+                  rel="nofollow"
                   onClick={countDownload}
                   className="group flex items-center justify-between gap-3 rounded-lg border border-hairline-ink-strong px-3.5 py-2.5 transition-colors hover:border-signal hover:bg-signal/[.06]"
                   data-ga-event="file_download"

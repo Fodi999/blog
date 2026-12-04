@@ -5,7 +5,6 @@ import { DirectContacts } from '@/components/DirectContacts';
 import { LibraryStrip } from '@/components/LibraryStrip';
 import { Protocol, Revisions, SpecList, TitleBlock } from '@/components/drawing';
 import { LeadForm } from '@/components/LeadForm';
-import { ModelViewer } from '@/components/ModelViewer';
 import { Faq, SectionHeading } from '@/components/sections';
 import { siteButtonVariants } from '@/components/site/Button';
 import { VideoEmbed } from '@/components/VideoEmbed';
@@ -84,9 +83,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = getDict(locale);
   const v = statusValues(locale, t);
   const items = await getItems();
-  const heroItem = items.find((i) => i.slug === 'bearing-iso-15' && i.model) ?? items.find((i) => i.model);
   const shot = (key: string) => t.now.shots.find((s) => s.key === key)!;
-  const gallery: ShotId[] = ['fasteners', 'rebar', 'cage', 'bearings', 'joints', 'shafts'];
+  const gallery: ShotId[] = ['library', 'words', 'tree', 'sketch', 'checks', 'parts'];
   const generators = items.filter((i) => i.standards?.length);
   const kpis = [
     { n: v.passed, label: fill(t.kpi.tests, v), href: '#protocol' },
@@ -99,53 +97,56 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale, t.meta.description)) }} />
 
-      {/* Hero: what Monge is, a live model from it, and the project's title block. */}
-      <section className="relative pt-28 md:pt-36">
-        <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[900px]" aria-hidden="true" />
-        <div className="content-frame relative grid items-end gap-10 lg:grid-cols-[1fr_1.05fr]">
-          <div className="animate-reveal">
-            <h1 className="font-display text-[clamp(44px,6.2vw,92px)] leading-[.95] font-semibold tracking-[-.015em] text-balance text-on-ink">{t.hero.title}</h1>
-            <p className="mt-7 max-w-[56ch] text-[18.5px] leading-relaxed text-pretty text-on-ink-muted">{t.hero.lead}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href={`${localPath(locale)}#beta`} className={siteButtonVariants({ variant: 'primary', size: 'lg' })} data-ga-event="cta_hero">
-                {t.hero.primary}
-              </Link>
-              <Link href={`${localPath(locale)}#protocol`} className={siteButtonVariants({ variant: 'ghost', size: 'lg' })}>
-                {t.hero.secondary}
-              </Link>
+      {/* Hero: what Monge is, the program's window (a full-screen still), and the project's title block. */}
+      <section className="relative pt-24 md:pt-28">
+        <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[1100px]" aria-hidden="true" />
+        <div className="content-frame relative">
+          {/* The words stay short and to the side: the first screen belongs to the program's window. */}
+          <div className="grid animate-reveal gap-x-14 gap-y-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <h1 className="font-display text-[clamp(38px,5.1vw,74px)] leading-[.97] font-semibold tracking-[-.015em] text-balance text-on-ink">{t.hero.title}</h1>
+            <div>
+              <p className="max-w-[56ch] text-[17px] leading-relaxed text-pretty text-on-ink-muted">{t.hero.lead}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link href={`${localPath(locale)}#beta`} className={siteButtonVariants({ variant: 'primary', size: 'lg' })} data-ga-event="cta_hero">
+                  {t.hero.primary}
+                </Link>
+                <Link href={`${localPath(locale)}#protocol`} className={siteButtonVariants({ variant: 'ghost', size: 'lg' })}>
+                  {t.hero.secondary}
+                </Link>
+              </div>
+              <p className="mt-4 text-[14px] text-on-ink-muted">{t.hero.note}</p>
             </div>
-            <p className="mt-5 text-[14.5px] text-on-ink-muted">{t.hero.note}</p>
           </div>
 
-          {heroItem?.model ? (
-            <div className="relative animate-reveal [animation-delay:120ms]">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-xl border border-hairline-ink-strong bg-ink-2 shadow-[0_40px_120px_-40px_rgba(92,210,255,.25)]">
-                <div className="blueprint absolute inset-0 opacity-60" aria-hidden="true" />
-                <ModelViewer
-                  src={heroItem.model}
-                  poster={heroItem.image}
-                  alt={heroItem.title[locale]}
-                  finish={heroItem.finish}
-                  view={heroItem.view}
-                  rotate={heroItem.rotate}
-                  dims={heroItem.dims}
-                  labels={t.item.viewer}
-                  autoDemo
-                  loadingLabel={t.item.loading}
-                  className="absolute inset-0"
-                />
-                <div className="pointer-events-none absolute top-3 left-3 text-[13px] leading-snug text-on-ink-muted">
-                  <span className="text-on-ink">{t.hero.viewerLabel}</span>
-                  <span className="block">{heroItem.title[locale]}</span>
-                </div>
-                <svg viewBox="0 0 40 40" className="pointer-events-none absolute top-3 right-3 size-10" aria-hidden="true">
-                  <path d="M8 32h20" stroke="#ff6b5b" strokeWidth="1.5" />
-                  <path d="M8 32V12" stroke="#c4ff4d" strokeWidth="1.5" />
-                  <path d="M8 32l12-8" stroke="#5cd2ff" strokeWidth="1.5" />
-                </svg>
-              </div>
-            </div>
-          ) : null}
+          <figure className="relative mt-10 animate-reveal [animation-delay:120ms] md:mt-14">
+            <div className="pointer-events-none absolute -inset-x-6 -top-8 h-2/3 rounded-[48px] bg-[radial-gradient(60%_70%_at_50%_30%,rgba(92,210,255,.16),transparent_72%)] blur-2xl" aria-hidden="true" />
+            <a href={shots.hero.src} target="_blank" rel="noopener" className="group relative block overflow-hidden rounded-xl border border-on-ink/25 bg-ink-2 shadow-[0_60px_160px_-50px_rgba(92,210,255,.35)] transition-colors hover:border-on-ink/60 md:rounded-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={shots.hero.src}
+                srcSet={`${shots.hero.small} 1280w, ${shots.hero.src} ${shots.hero.w}w`}
+                sizes="(min-width: 1312px) 1280px, calc(100vw - 32px)"
+                width={shots.hero.w}
+                height={shots.hero.h}
+                alt={t.hero.windowAlt}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="block h-auto w-full"
+              />
+            </a>
+            <figcaption className="mt-4 text-[14px] leading-snug text-on-ink-muted">
+              <span className="text-on-ink">{fill(t.hero.viewerLabel, v)}</span> {t.hero.windowCaption}
+            </figcaption>
+            <ul className="mt-6 grid gap-px overflow-hidden rounded-xl border border-hairline-ink-strong bg-hairline-ink-strong md:grid-cols-3">
+              {t.hero.windowNotes.map(([name, text]) => (
+                <li key={name} className="bg-ink px-5 py-4">
+                  <span className="block font-display text-[19px] font-semibold text-on-ink">{name}</span>
+                  <span className="mt-1.5 block text-[14.5px] leading-snug text-on-ink-muted">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </figure>
         </div>
         <div className="content-frame relative mt-8">
           <TitleBlock locale={locale} t={t} className="animate-reveal [animation-delay:240ms] lg:ml-auto lg:max-w-[900px]" />
@@ -212,7 +213,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="mt-4 text-[13.5px] text-on-ink-muted">{t.now.videoPrivacy}</p>
           </div>
         </div>
-        <div className="mt-14 grid gap-x-6 gap-y-10 md:grid-cols-3">
+        <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {gallery.map((key, i) => (
             <Shot key={key} id={key} alt={shot(key).alt} caption={shot(key).caption} n={i + 1} fig={t.now.fig} />
           ))}
