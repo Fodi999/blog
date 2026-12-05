@@ -157,6 +157,95 @@ export function standardTitle(s: StandardTable, locale: Locale): string {
   return standardTitles[s.id]?.[locale] ?? s.title;
 }
 
+/** The line under a table's title in the page's language; a table without one shows the program's own (English). */
+const standardIntros: Record<string, L10n> = {
+  'DIN 509': {
+    ru: 'Канавки для выхода шлифовального круга форм E и F на валах и в отверстиях: радиус r, глубина t1 и ширина f; у формы F ещё ширина g и глубина t2 в торец заплечика. Для каждого размера — диаметры валов при обычных нагрузках и при повышенных знакопеременных нагрузках.',
+    pl: 'Podcięcia obróbkowe form E i F na wałach i w otworach: promień r, głębokość t1 i szerokość f; w formie F także szerokość g i głębokość t2 w powierzchni czołowej odsadzenia. Dla każdego wymiaru — średnice wałów przy zwykłych obciążeniach i przy podwyższonych obciążeniach zmiennych.',
+    en: 'Relief grooves (undercuts) of forms E and F on shafts and in holes: radius r, depth t1 and width f; form F also has the width g and the depth t2 into the shoulder face. For each size — the shaft diameters under normal loads and under higher alternating loads.',
+  },
+};
+
+export function standardIntro(s: StandardTable, locale: Locale): string {
+  return standardIntros[s.id]?.[locale] ?? s.title;
+}
+
+/** What stands behind a table's numbers, said on its page (checked against the publishers' pages on the date given). */
+const standardNotes: Record<string, Record<Locale, string[]>> = {
+  'DIN 509': {
+    ru: [
+      'Формы и размеры канавок задаёт ISO 18388:2016 (принят без изменений как EN ISO 18388:2019, в Германии — DIN EN ISO 18388:2020-01); допусков в нём нет. DIN 509:2022-12 дополняет его предельными отклонениями и рекомендациями по шероховатости поверхности — этих значений здесь нет.',
+      'Размеры g и t2 относятся только к форме F. В таблице стандарта g стоит в скобках: он следует из r, t1, t2 и наклона стенки 8°. По построению Monge для 0,6 × 0,3 получается 2,07 при табличных 2,1 — на чертеже этот размер справочный.',
+      'Числа сверены с таблицей 1 и рисунками 1 и 2 ISO 18388:2016 5 декабря 2026 года: все 12 размеров обеих форм совпадают.',
+    ],
+    pl: [
+      'Formy i wymiary podcięć określa ISO 18388:2016 (przyjęta bez zmian jako EN ISO 18388:2019, w Niemczech — DIN EN ISO 18388:2020-01); tolerancji w niej nie ma. DIN 509:2022-12 uzupełnia ją o odchyłki graniczne i zalecenia dotyczące chropowatości powierzchni — tych wartości tu nie podajemy.',
+      'Wymiary g i t2 dotyczą tylko formy F. W tablicy normy g stoi w nawiasie: wynika z r, t1, t2 i pochylenia ścianki 8°. Z konstrukcji Monge dla 0,6 × 0,3 wychodzi 2,07 przy tablicowym 2,1 — na rysunku jest to wymiar pomocniczy.',
+      'Liczby porównano z tablicą 1 oraz rysunkami 1 i 2 normy ISO 18388:2016 dnia 5 grudnia 2026 r.: wszystkie 12 wymiarów obu form się zgadza.',
+    ],
+    en: [
+      'The forms and dimensions of the grooves are specified by ISO 18388:2016 (adopted unchanged as EN ISO 18388:2019; in Germany DIN EN ISO 18388:2020-01); it gives no tolerances. DIN 509:2022-12 supplements it with limit deviations and surface texture recommendations — those values are not given here.',
+      'The dimensions g and t2 belong to form F only. In the standard’s table g stands in brackets: it follows from r, t1, t2 and the 8° flank. Monge’s construction gives 2.07 for 0.6 × 0.3 against the table’s 2.1 — on the drawing it is an auxiliary dimension.',
+      'The numbers were compared with Table 1 and Figures 1 and 2 of ISO 18388:2016 on 5 December 2026: all 12 sizes of both forms agree.',
+    ],
+  },
+};
+
+export function standardNotesOf(s: StandardTable, locale: Locale): string[] {
+  return standardNotes[s.id]?.[locale] ?? [];
+}
+
+/** A table given form by form: DIN 509 — the same sizes for E and F, but g and t2 are form F's alone. */
+export type FormGroup = { form: string; title: string; rows: Record<string, Cell>[] };
+const formTitles: Record<string, Record<string, L10n>> = {
+  'DIN 509': {
+    E: {
+      ru: 'Форма E — для цилиндрической поверхности под дальнейшую обработку',
+      pl: 'Forma E — dla powierzchni walcowej przeznaczonej do dalszej obróbki',
+      en: 'Form E — for a cylindrical surface to be machined further',
+    },
+    F: {
+      ru: 'Форма F — для цилиндрической поверхности и торца под дальнейшую обработку',
+      pl: 'Forma F — dla powierzchni walcowej i czołowej przeznaczonych do dalszej obróbki',
+      en: 'Form F — for a cylindrical surface and a shoulder face to be machined further',
+    },
+  },
+};
+/** Columns that only one of the forms has. */
+const formOnly: Record<string, Record<string, string[]>> = { 'DIN 509': { F: ['g', 't2'] } };
+
+export function formGroups(s: StandardTable, locale: Locale): FormGroup[] | null {
+  const titles = formTitles[s.id];
+  if (!titles) return null;
+  return Object.keys(titles).map((form) => {
+    const foreign = Object.entries(formOnly[s.id] ?? {}).filter(([f]) => f !== form).flatMap(([, cols]) => cols);
+    return {
+      form,
+      title: titles[form][locale],
+      rows: s.rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, foreign.includes(k) ? null : v]))),
+    };
+  });
+}
+
+/** Drawings Monge made by a table (the sheet's SVG to look at, its PDF to download), one set per language. */
+export type StandardDrawing = { form: string; size: string; svg: string; pdf: string; width: number; height: number };
+const drawings: Record<string, { dir: string; sheets: { form: string; size: string; file: string }[] }> = {
+  'DIN 509': {
+    dir: '/drawings/din-509',
+    sheets: [
+      { form: 'E', size: '0.6x0.3', file: 'relief-groove-e-0.6x0.3' },
+      { form: 'F', size: '0.6x0.3', file: 'relief-groove-f-0.6x0.3' },
+    ],
+  },
+};
+
+export function standardDrawings(s: StandardTable, locale: Locale): StandardDrawing[] {
+  const d = drawings[s.id];
+  if (!d) return [];
+  // (A3 landscape, 420 × 297 mm)
+  return d.sheets.map((x) => ({ form: x.form, size: x.size, svg: `${d.dir}/${x.file}-${locale}.svg`, pdf: `${d.dir}/${x.file}-${locale}.pdf`, width: 420, height: 297 }));
+}
+
 /** Units of the values: millimetres unless a table or a column says otherwise. */
 const tableUnit: Record<string, string> = { 'ISO 286': 'µm', 'ISO 492': 'µm' };
 const columnUnit: Record<string, Record<string, string>> = {
@@ -198,6 +287,8 @@ export function formatCell(locale: Locale, v: Cell, column = ''): string {
   if (typeof v === 'number') return new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(v);
   if (Array.isArray(v)) {
     if (rangeColumns.has(column) && v.length === 2 && v.every((x) => typeof x === 'number')) return `${formatCell(locale, v[0])}…${formatCell(locale, v[1])}`;
+    // (a range with no upper end: over 80)
+    if (rangeColumns.has(column) && v.length === 2 && typeof v[0] === 'number' && v[1] === null) return `> ${formatCell(locale, v[0])}`;
     return v.map((x) => formatCell(locale, x as Cell)).join(', ');
   }
   return String(v);

@@ -4530,7 +4530,7 @@
   "family": "shafts",
   "title": "Undercuts (= ISO 18388), forms E and F — r × t1, f, g, t2; the diameters each is for under normal stress and for higher fatigue strength",
   "edition": "2026-11-15",
-  "checked": "2026-11-15",
+  "checked": "2026-12-05",
   "columns": [
    "size",
    "r",
@@ -4713,6 +4713,7 @@
    }
   ],
   "sources": [
+   "ISO 18388:2016, Table 1 and Figures 1, 2 — the publisher's preview: standards.iteh.ai",
    "ekinsun.com",
    "asdrawn.com",
    "the profile (15° to the axis, 8° to the face for F): cad-markt.de · Heidenhain CNC PILOT 640, p. 617 — it gives the table's g within 0.05"

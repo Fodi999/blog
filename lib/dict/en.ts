@@ -269,6 +269,12 @@ export const en: Dict = {
     notice: 'The standards’ numbers are given as reference data; the standards’ text and figures are not copied. For design, check the current edition of the standard and the national annex.',
     open: 'Open the table',
     table: 'table of sizes',
+    drawings: 'Monge drawings',
+    drawingsLead: 'A shaft step Ø20 → Ø28 with a 0.6 × 0.3 relief groove: the profile was built in Monge by this table, the sheet with its detail view and ISO 7200 title block was issued by the program. It is an example, not a figure of the standard.',
+    drawingOf: 'Form {form}, {size}',
+    downloadPdf: 'Download PDF',
+    drawingsCta: 'These sheets were issued by the Monge program: the profile by the table, the section, the detail view and the title block — nothing drawn by hand afterwards. Your own diameter and groove size — in the program; the closed beta list is open now.',
+    openSvg: 'Open SVG',
     pageDesc: '{title}. A Monge table: {rows} rows, checked against two sources on {checked}; Monge builds its library parts by it.',
   },
   item: {

@@ -269,6 +269,12 @@ export const pl: Dict = {
     notice: 'Liczby norm podano jako dane informacyjne; tekst i rysunki norm nie są kopiowane. Przy projektowaniu sprawdzaj aktualne wydanie normy i załącznik krajowy.',
     open: 'Otwórz tablicę',
     table: 'tablica wymiarów',
+    drawings: 'Rysunki Monge',
+    drawingsLead: 'Stopień wału Ø20 → Ø28 z podcięciem 0,6 × 0,3: zarys zbudowano w Monge według tej tablicy, arkusz ze szczegółem i tabliczką rysunkową wg ISO 7200 wydał program. To przykład, a nie rysunek z normy.',
+    drawingOf: 'Forma {form}, {size}',
+    downloadPdf: 'Pobierz PDF',
+    drawingsCta: 'Te arkusze wydał program Monge: zarys według tablicy, przekrój, szczegół i tabliczka rysunkowa — bez ręcznego dorysowywania. Własna średnica i własny wymiar podcięcia — w programie; trwają zapisy do zamkniętej bety.',
+    openSvg: 'Otwórz SVG',
     pageDesc: '{title}. Tablica Monge: {rows} wierszy, sprawdzona w dwóch źródłach {checked}; według niej Monge buduje części biblioteki.',
   },
   item: {
