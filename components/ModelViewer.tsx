@@ -92,10 +92,14 @@ export function ModelViewer({
       setState('loading');
       try {
         ensureThreeImportMap();
-        const [THREE, { GLTFLoader }, { OrbitControls }] = await Promise.all([
+        const [THREE, { GLTFLoader }, { OrbitControls }, { EffectComposer }, { RenderPass }, { GTAOPass }, { OutputPass }] = await Promise.all([
           runtimeImport('three'),
           runtimeImport('three/addons/loaders/GLTFLoader.js'),
           runtimeImport('three/addons/controls/OrbitControls.js'),
+          runtimeImport('three/addons/postprocessing/EffectComposer.js'),
+          runtimeImport('three/addons/postprocessing/RenderPass.js'),
+          runtimeImport('three/addons/postprocessing/GTAOPass.js'),
+          runtimeImport('three/addons/postprocessing/OutputPass.js'),
         ]);
         if (disposed) return;
 
@@ -111,8 +115,11 @@ export function ModelViewer({
         host.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
-        // Studio lighting baked into an environment map: a large top softbox, two
-        // side strips (warm white + cool) and a faint signal-green kicker.
+        // Studio lighting baked into an environment map: a narrow top strip, two side
+        // strips (white + cool) and a faint signal-green kicker. A wide top softbox
+        // filled every groove with one flat white reflection (raceways, thread flanks,
+        // recesses read as glare); a narrow strip leaves a highlight line with darker
+        // sides, so the profile of a groove shows.
         const pmrem = new THREE.PMREMGenerator(renderer);
         const studio = new THREE.Scene();
         studio.background = new THREE.Color(0x4a525e);
@@ -125,9 +132,9 @@ export function ModelViewer({
           mesh.lookAt(0, 0, 0);
           studio.add(mesh);
         };
-        panel(14, 7, 0xffffff, 4.0, [0, 6, 1]);
-        panel(2.5, 8, 0xffffff, 3.0, [-6, 1, 2]);
-        panel(2.5, 8, 0xbfe9ff, 2.2, [6, 1, -2]);
+        panel(12, 2.2, 0xffffff, 2.4, [0, 6, 1]);
+        panel(2.5, 8, 0xffffff, 2.0, [-6, 1, 2]);
+        panel(2.5, 8, 0xbfe9ff, 1.5, [6, 1, -2]);
         panel(8, 0.8, 0xc4ff4d, 0.08, [0, -2.5, -6]);
         panel(16, 16, 0x0e1218, 1.0, [0, -5, 0]);
         const envTex = pmrem.fromScene(studio, 0.02).texture;
@@ -136,6 +143,12 @@ export function ModelViewer({
           obj.geometry?.dispose?.();
           obj.material?.dispose?.();
         });
+        // One soft key light from the upper left front: it shades faces by their slope
+        // (the steel keeps a little diffuse response), so flat faces, chamfers and the
+        // walls of a recess differ in tone instead of all mirroring the same studio.
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+        keyLight.position.set(-3, 5, 4);
+        scene.add(keyLight);
 
         const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 1000);
         const controls = new OrbitControls(camera, renderer.domElement);
@@ -161,11 +174,9 @@ export function ModelViewer({
           finish === 'source'
             ? new THREE.MeshPhysicalMaterial({ color: 0x2a3038, metalness: 0, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.4 })
             : new THREE.MeshPhysicalMaterial({
-                color: finish === 'satin' ? 0xbcc2c9 : 0xd2d6db,
-                metalness: 1,
-                roughness: finish === 'satin' ? 0.34 : 0.22,
-                clearcoat: finish === 'satin' ? 0 : 0.3,
-                clearcoatRoughness: 0.25,
+                color: finish === 'satin' ? 0xbcc2c9 : 0xc8cdd3,
+                metalness: 0.88,
+                roughness: finish === 'satin' ? 0.4 : 0.3,
               });
         // Parts keep their kind from the GLB material name: rubber pads and plastic plugs stay dark.
         const rubber = new THREE.MeshPhysicalMaterial({ color: 0x0b0c0e, metalness: 0, roughness: 0.85 });
@@ -317,10 +328,38 @@ export function ModelViewer({
         controls.maxDistance = dist * 2.5;
         controls.update();
 
+        // Soft contact shading (screen-space ambient occlusion, three's GTAO): grooves,
+        // raceways around the balls, thread roots and the corners of recesses darken a
+        // little, so depth reads. It sees only the part: the floor disc and the
+        // dimension marks are hidden while it draws its depth and normals. The picture
+        // goes through a 4× multisampled half-float target, so edges stay smooth.
+        const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+        composer.setPixelRatio(renderer.getPixelRatio());
+        composer.addPass(new RenderPass(scene, camera));
+        const ao = new GTAOPass(scene, camera, 1, 1);
+        ao.updateGtaoMaterial({ radius: radius * 0.3, distanceExponent: 1, thickness: radius * 0.3, scale: 1, samples: 16, distanceFallOff: 1 });
+        ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 1, radius: 6, rings: 2, samples: 32 });
+        ao.blendIntensity = 0.7;
+        // GTAOPass (r177) remembers every object's visibility, hides lines and points,
+        // and restores all of it afterwards; the disc, labels and arrows are hidden on top.
+        const noAo: Any[] = [shadow, ...dimObjs.flatMap((d) => [d.label, ...d.arrows])];
+        const aoHide = ao._overrideVisibility.bind(ao);
+        ao._overrideVisibility = () => {
+          aoHide();
+          for (const o of noAo) o.visible = false;
+        };
+        composer.addPass(ao);
+        composer.addPass(new OutputPass());
+        // A slow device keeps the frame rate: if most early frames take longer than
+        // 30 ms, the shading is switched off and the plain picture is drawn.
+        let useAo = true;
+        let aoSlow = 0, aoFast = 0, lastDraw = 0;
+
         const resize = () => {
           const w = host.clientWidth || 1;
           const h = host.clientHeight || 1;
           renderer.setSize(w, h, false);
+          composer.setSize(w, h);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
         };
@@ -371,7 +410,10 @@ export function ModelViewer({
           const now = performance.now();
           const dt = Math.min(0.05, (now - last) / 1000);
           last = now;
-          if (!visible || document.hidden) return;
+          if (!visible || document.hidden) {
+            lastDraw = 0;
+            return;
+          }
           if (demo) {
             if (demo.step === 0 && ex >= exTo) { demo.step = 1; demo.wait = 1.4; }
             else if (demo.step === 1 && (demo.wait -= dt) <= 0) { demo.step = 2; exTo = 0; sync(); }
@@ -384,7 +426,17 @@ export function ModelViewer({
           const ndm = approach(dm, ex > 0.01 ? 0 : dmTo, 0.6, dt);
           if (ndm !== dm) { dm = ndm; applyDims(dm); }
           controls.update();
-          renderer.render(scene, camera);
+          if (useAo) {
+            if (lastDraw && aoSlow + aoFast < 90) {
+              if (now - lastDraw > 30) aoSlow++;
+              else aoFast++;
+              if (aoSlow + aoFast === 90 && aoSlow > 45) useAo = false;
+            }
+            lastDraw = now;
+            composer.render(dt);
+          } else {
+            renderer.render(scene, camera);
+          }
         };
         tick();
         setState('ready');
@@ -403,6 +455,8 @@ export function ModelViewer({
             if (Array.isArray(m)) m.forEach((x) => x.dispose?.());
             else m?.dispose?.();
           });
+          for (const pass of composer.passes) pass.dispose?.();
+          composer.dispose();
           envTex.dispose();
           pmrem.dispose();
           renderer.dispose();
