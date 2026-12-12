@@ -634,9 +634,9 @@
       "en": "Deep groove ball bearing ISO 15"
     },
     "summary": {
-      "ru": "Серии 60, 62, 63, отверстие 10…100 мм — 63 типоразмера. Открытый, 2Z или 2RS; простой — одним телом для сборок, подробный — кольца с дорожками и шарики. Заплечики вала и корпуса — по DIN 5418, допуски колец — по ISO 492.",
-      "pl": "Serie 60, 62, 63, otwór 10…100 mm — 63 rozmiary. Otwarte, 2Z lub 2RS; proste — jedna bryła do złożeń, szczegółowe — pierścienie z bieżniami i kulki. Odsadzenia wału i oprawy wg DIN 5418, tolerancje pierścieni wg ISO 492.",
-      "en": "Series 60, 62, 63, bore 10…100 mm — 63 sizes. Open, 2Z or 2RS; simple — one body for assemblies, detailed — rings with raceways and balls. Shaft and housing shoulders by DIN 5418, ring tolerances by ISO 492."
+      "ru": "Серии 60, 62, 63: отверстие 10…100 мм и малые 604…609, 623…629, 634, 635 (отверстие 3…9 мм) — 78 типоразмеров. Открытый, 2Z или 2RS; простой — одним телом для сборок, подробный — кольца с дорожками и шарики. Габариты — по ISO 15; шарики и дорожки — по собственному правилу Monge, не по чертежу изготовителя. Заплечики вала и корпуса — по DIN 5418, допуски колец — по ISO 492.",
+      "pl": "Serie 60, 62, 63: otwór 10…100 mm oraz małe 604…609, 623…629, 634, 635 (otwór 3…9 mm) — 78 rozmiarów. Otwarte, 2Z lub 2RS; proste — jedna bryła do złożeń, szczegółowe — pierścienie z bieżniami i kulki. Wymiary główne wg ISO 15; kulki i bieżnie — według własnej reguły Monge, nie rysunku producenta. Odsadzenia wału i oprawy wg DIN 5418, tolerancje pierścieni wg ISO 492.",
+      "en": "Series 60, 62, 63: bore 10…100 mm and the small 604…609, 623…629, 634, 635 (bore 3…9 mm) — 78 sizes. Open, 2Z or 2RS; simple — one body for assemblies, detailed — rings with raceways and balls. Boundary dimensions by ISO 15; the balls and raceways follow Monge's own rule, not a maker's drawing. Shaft and housing shoulders by DIN 5418, ring tolerances by ISO 492."
     },
     "material": {
       "ru": "Подшипниковая сталь",
@@ -645,7 +645,7 @@
     },
     "dimensions": "6205: 25 × 52 × 15",
     "massKg": 0.127,
-    "version": "0.15.196",
+    "version": "0.15.234",
     "image": "/library/bearing-iso-15/render.webp",
     "model": "/library/bearing-iso-15/model.glb",
     "finish": "steel",
@@ -660,7 +660,7 @@
         "access": "free"
       }
     ],
-    "updated": "2026-11-20",
+    "updated": "2026-12-11",
     "standards": [
       "ISO 15",
       "DIN 5418",
@@ -673,7 +673,7 @@
           "pl": "Oznaczenie",
           "en": "Designation"
         },
-        "values": "6000 … 6320 (63)"
+        "values": "604 … 6320 (78)"
       },
       {
         "name": {
@@ -795,6 +795,81 @@
     "defaultPage": "km4"
   },
   {
+    "slug": "tab-washer-din-5406",
+    "category": "bearings",
+    "title": {
+      "ru": "Шайба стопорная MB DIN 5406",
+      "pl": "Podkładka zabezpieczająca MB DIN 5406",
+      "en": "Tab washer MB DIN 5406"
+    },
+    "summary": {
+      "ru": "MB0…MB20 (под гайки KM0…KM20): отверстие, торец, наружный диаметр по лапкам, внутренний усик (ширина и размер M), ширина наружных лапок и толщина — по таблице; число лапок — как у производителей. Наружные лапки отогнуты на 25°, как на чертежах Schaeffler, SKF и Aspen. Своё правило Monge: стороны лапок параллельны, радиус гиба равен толщине, лапка начинается там, где её стороны встречают окружность торца d4. Паза на валу под усик в таблице пока нет.",
+      "pl": "MB0…MB20 (do nakrętek KM0…KM20): otwór, czoło, średnica zewnętrzna po wąsach, wąs wewnętrzny (szerokość i wymiar M), szerokość wąsów zewnętrznych i grubość z tablicy; liczba wąsów — jak u producentów. Wąsy zewnętrzne odgięte o 25°, jak na rysunkach Schaeffler, SKF i Aspen. Własna reguła Monge: boki wąsów równoległe, promień gięcia równy grubości, wąs zaczyna się tam, gdzie jego boki spotykają okrąg czoła d4. Rowka na wale pod wąs nie ma jeszcze w tablicy.",
+      "en": "MB0…MB20 (for lock nuts KM0…KM20): bore, face, outside over the tabs, the inner tab (width and M), the outer tabs' width and the thickness by the table; the number of tabs as the makers have it. The outer tabs are bent 25°, as Schaeffler, SKF and Aspen draw them. Monge's own rule: parallel tab sides, a bend radius equal to the thickness, a tab starting where its sides meet the d4 circle. The shaft's groove for the inner tab is not in the table yet."
+    },
+    "material": {
+      "ru": "Сталь",
+      "pl": "Stal",
+      "en": "Steel"
+    },
+    "dimensions": "MB4: Ø20 / Ø36 × 1",
+    "massKg": 0.0039,
+    "version": "0.15.236",
+    "image": "/library/tab-washer-din-5406/render.webp",
+    "model": "/library/tab-washer-din-5406/model.glb",
+    "finish": "steel",
+    "view": [
+      -30,
+      36
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/tab-washer-din-5406/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-12",
+    "standards": [
+      "DIN 5406",
+      "DIN 981"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "MB0 … MB20 (21)"
+      },
+      {
+        "name": {
+          "ru": "Наружные лапки",
+          "pl": "Wąsy zewnętrzne",
+          "en": "Outer tabs"
+        },
+        "values": {
+          "ru": "9 … 19, отогнуты на 25°",
+          "pl": "9 … 19, odgięte o 25°",
+          "en": "9 … 19, bent 25°"
+        }
+      }
+    ],
+    "configs": 21,
+    "shown": {
+      "ru": "MB4",
+      "pl": "MB4",
+      "en": "MB4"
+    },
+    "short": {
+      "ru": "Шайба стопорная DIN 5406",
+      "pl": "Podkładka zabezpieczająca DIN 5406",
+      "en": "Tab washer DIN 5406"
+    },
+    "defaultPage": "mb4"
+  },
+  {
     "slug": "shaft",
     "category": "shafts",
     "title": {
@@ -896,5 +971,91 @@
       "pl": "Wał",
       "en": "Shaft"
     }
+  },
+  {
+    "slug": "key-din-6885",
+    "category": "shafts",
+    "title": {
+      "ru": "Шпонка призматическая DIN 6885",
+      "pl": "Wpust pryzmatyczny DIN 6885",
+      "en": "Parallel key DIN 6885"
+    },
+    "summary": {
+      "ru": "17 сечений от 2 × 2 до 36 × 20 (валы над 6 до 150 мм) во всех длинах ряда — 228 размеров, каждый в формах A (скруглённые концы) и B (прямые концы). Ширина, высота, длины и диапазон фаски — по таблице DIN 6885-1 (= ISO/R 773). Концы радиусом b/2 у формы A и фаска 45° по всему контуру верха и низа — как на чертеже ISO/R 773; вертикальные рёбра формы B острые. Своё правило Monge: фаска — наименьшая из диапазона таблицы, размеры номинальные, без допусков. Паз под шпонку на валу строит генератор вала.",
+      "pl": "17 przekrojów od 2 × 2 do 36 × 20 (wały powyżej 6 do 150 mm) we wszystkich długościach szeregu — 228 rozmiarów, każdy w formie A (zaokrąglone końce) i B (proste końce). Szerokość, wysokość, długości i zakres fazy z tablicy DIN 6885-1 (= ISO/R 773). Końce o promieniu b/2 w formie A i faza 45° wokół całego obrysu góry i dołu — jak na rysunku ISO/R 773; pionowe krawędzie formy B ostre. Własna reguła Monge: faza najmniejsza z zakresu tablicy, wymiary nominalne, bez tolerancji. Rowek pod wpust na wale buduje generator wału.",
+      "en": "17 sections from 2 × 2 to 36 × 20 (shafts over 6 to 150 mm) in every length of the series — 228 sizes, each in form A (round ends) and form B (square ends). Width, height, lengths and the chamfer's range by the DIN 6885-1 (= ISO/R 773) table. Form A's ends of radius b/2 and the 45° chamfer round the whole top and bottom outline as ISO/R 773 draws them; form B's vertical edges are sharp. Monge's own rule: the chamfer is the smallest of the table's range, the sizes are nominal, without tolerances. The keyway in the shaft is made by the shaft generator."
+    },
+    "material": {
+      "ru": "Сталь",
+      "pl": "Stal",
+      "en": "Steel"
+    },
+    "dimensions": "8 × 7 × 40",
+    "massKg": 0.0168,
+    "version": "0.15.237",
+    "image": "/library/key-din-6885/render.webp",
+    "model": "/library/key-din-6885/model.glb",
+    "finish": "steel",
+    "view": [
+      -30,
+      30
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/key-din-6885/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-12",
+    "standards": [
+      "DIN 6885"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Сечение b × h",
+          "pl": "Przekrój b × h",
+          "en": "Section b × h"
+        },
+        "values": "2 × 2 … 36 × 20 (17)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "6 … 400 мм, ряд таблицы",
+          "pl": "6 … 400 mm, szereg tablicy",
+          "en": "6 … 400 mm, the table's series"
+        }
+      },
+      {
+        "name": {
+          "ru": "Форма",
+          "pl": "Forma",
+          "en": "Form"
+        },
+        "values": {
+          "ru": "A — скруглённые концы, B — прямые",
+          "pl": "A — zaokrąglone końce, B — proste",
+          "en": "A — round ends, B — square ends"
+        }
+      }
+    ],
+    "configs": 228,
+    "shown": {
+      "ru": "8 × 7 × 40, форма A",
+      "pl": "8 × 7 × 40, forma A",
+      "en": "8 × 7 × 40, form A"
+    },
+    "short": {
+      "ru": "Шпонка DIN 6885",
+      "pl": "Wpust DIN 6885",
+      "en": "Parallel key DIN 6885"
+    },
+    "defaultPage": "8x7x40"
   }
 ]

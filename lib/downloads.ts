@@ -16,7 +16,8 @@ type Text = string | Record<Locale, string>;
 export type DlOption = {
   id: string;
   label: Record<Locale, string>;
-  /** File sizes in FORMATS order; null — no such file (the print option has no STEP). */
+  /** File sizes in FORMATS order; null — no such file (the print option has no STEP; sizes exported by the kernel
+      alone — scripts/monge/export_kernel.py — have no 3MF yet). */
   bytes: (number | null)[];
   /** Overall size as printed (Z up), mm, largest first. */
   sizeMm: number[];
@@ -39,6 +40,9 @@ export type DlPage = {
   row?: string | null;
   /** Size in bytes of the render of this size's own geometry (downloads/<slug>/<page>/<slug>-<page>.webp); none — only the family's image. */
   image?: number;
+  /** The Monge version and the day this size was made on, when they differ from its family's (sizes added later). */
+  version?: string;
+  checked?: string;
   options: DlOption[];
 };
 

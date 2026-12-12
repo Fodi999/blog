@@ -5,33 +5,82 @@ import type { Locale } from '@/lib/i18n';
    Texts around the numbers live in lib/dict/*. */
 export const status = {
   /** The newest build of the program and its date (the app's «Что нового»). */
-  version: '0.15.202',
-  versionDate: '2026-12-04',
+  version: '0.15.237',
+  versionDate: '2026-12-12',
+  /** The build and the day the home page's screenshots of the window were taken on. */
+  shots: { version: '0.15.202', date: '2026-12-04' },
   /** When the numbers below were taken. */
-  checked: '2026-12-04',
+  checked: '2026-12-12',
   /** The full kernel check: every test of the kernel, the document, materials and saved failures. */
-  tests: { passed: 1623, failed: 0, seconds: 320 },
+  tests: { passed: 1742, failed: 0, seconds: 395 },
   /** Kernel failures saved from real work: fixed ones are replayed on every check; open ones wait (the inbox of
       `python3 tools/cases.py`): fillets and chamfers, Booleans (boolean, subtract, perforate), everything else. */
   cases: { fixed: 252, open: 123, openRounding: 61, openBoolean: 47, openOther: 15 },
   /** Lines of Rust in the kernel (geometry_engine/src), rounded. */
-  kernelLines: 125_000,
+  kernelLines: 126_000,
   /** The machine every number was measured on. */
   machine: { name: 'MacBook Air M4', ramGb: 24 },
   /** The kernel exams the first rows of the benchmark table come from (geometry_engine/tests/kernel_exam.rs). */
-  exam: '2026-12-04',
-  /** Kernel exam of 04.12.2026 on Monge 0.15.202: random pairs of bodies, fillets, shells, STEP (the same results as on 20.11.2026). */
+  exam: '2026-12-11',
+  /** Kernel exam of 11.12.2026 on Monge 0.15.234: random pairs of bodies, fillets, shells, STEP (the same results as on 04.12.2026 and 20.11.2026). */
   booleans: { ops: 900, valid: 815, apart: 85, refused: 0, invalid: 0, wrong: 0 },
   fillets: { cases: 100, right: 98, refused: 2, wrong: 0, noBody: 25, correctRefusals: 25 },
 } as const;
+
+/** Monge's own model that reads tasks said in words (the Monge repository: monge_bridge/mind/monge.mind, the rules
+    in monge_words.rs) and its phrase exam, run 12.12.2026 on Monge 0.15.235 (the same totals as on 0.15.234):
+    `monge_teach exam --model mind/monge.mind --half look|sealed --rules-first --sure 0.9`, `exam --rules-only`,
+    `calibrate --n 4000 --seed 555000111 --rules-first`. The SEALED half is never read phrase by phrase — only its
+    totals go here; five of its groups were once printed by the trainer by mistake and were moved to the open half
+    (said on the page). `silent` — phrases built otherwise than said. Reading time and the card's speed-up keep the
+    versions they were measured on (0.15.215, 0.15.216). */
+export const mind = {
+  rules: '1.20',
+  reader: 'reader7',
+  measured: '2026-12-12',
+  rev: '0.15.235',
+  /** The chat pictures (lib/media.ts `chatShots`): the version and day they were taken. */
+  chat: { version: '0.15.235', date: '2026-12-12' },
+  /** Kinds of task read in English today (the program's English card, each phrase read by a test) of all kinds. */
+  english: { kinds: 18, all: 32 },
+  weightsMln: 1.86,
+  layers: 4,
+  heads: 6,
+  width: 192,
+  letters: 114,
+  fileMb: 7.4,
+  readMs: [6, 46],
+  gpuSpeedup: 2.6,
+  /** The model will not build below this certainty: it asks. */
+  sure: 0.9,
+  target: 95,
+  look: { phrases: 401, right: 394, asked: 7, silent: 0, noAnswer: 37, refused: 37 },
+  sealed: { phrases: 395, right: 360, asked: 35, silent: 0, noAnswer: 26, refused: 26 },
+  rulesAlone: { phrases: 401, right: 239, silent: 0 },
+  generator: { phrases: 4000, right: 3777, asked: 223, silent: 0 },
+  /** The open half by sections, in the exam's order. */
+  sections: [
+    { id: 'exact', phrases: 66, right: 66 },
+    { id: 'typos', phrases: 64, right: 64 },
+    { id: 'ownWords', phrases: 94, right: 94 },
+    { id: 'order', phrases: 26, right: 26 },
+    { id: 'numberWords', phrases: 15, right: 15 },
+    { id: 'units', phrases: 20, right: 19 },
+    { id: 'language', phrases: 46, right: 44 },
+    { id: 'followUps', phrases: 40, right: 39 },
+    { id: 'steps', phrases: 23, right: 21 },
+    { id: 'bodies', phrases: 7, right: 6 },
+  ],
+} as const;
+export type MindSection = (typeof mind.sections)[number]['id'];
 
 export type BenchGroup = 'exam' | 'window' | 'models' | 'scenes';
 export const benchGroups: BenchGroup[] = ['exam', 'window', 'models', 'scenes'];
 
 export type BenchId =
-  | 'booleans' | 'fillets' | 'refusals' | 'shells' | 'stepExam'
+  | 'booleans' | 'fillets' | 'refusals' | 'shells' | 'stepExam' | 'stepCorpus'
   | 'bridge' | 'words' | 'libraryPut'
-  | 'hull' | 'rebar' | 'shafts' | 'chamfer' | 'faces' | 'stitch' | 'skin' | 'history' | 'wheel' | 'mixer' | 'ai'
+  | 'bearings' | 'tabWashers' | 'keys' | 'hull' | 'rebar' | 'shafts' | 'chamfer' | 'faces' | 'stitch' | 'skin' | 'history' | 'wheel' | 'mixer' | 'ai'
   | 'array' | 'photo' | 'project' | 'brush';
 
 export type Bench = {
@@ -49,7 +98,20 @@ export type Bench = {
   fresh?: boolean;
 };
 
-/** 04.12.2026, Monge 0.15.202: the kernel exam and the fillet exam run again (the same counts; the fillet exam
+/** 12.12.2026, Monge 0.15.237 (DIN 6885 parallel keys built by the kernel): the full check — 1742 passed, 0 failed, 43
+    ignored, 395 s; the bridge's tests — 195, 86 s; new row: the keys (`--test key_build`: 228 sizes × forms A and B,
+    3 tests, 0.26 s). Before that, 0.15.236 (tab washers MB built by the kernel): the full check — 1738 passed, 0 failed, 43
+    ignored, 388 s; the bridge's tests — 194, 84 s; new row: the tab washers (`--test tab_washer_build`: 21 sizes,
+    3 tests, 0.11 s). Before that, 0.15.235 (English replies of Monge): 1734 passed, 327 s; the bridge — 193.
+    The rows below keep the version they were measured on.
+    11.12.2026, Monge 0.15.234: the full check (1732 passed, 0 failed, 43 ignored, 361 s); the kernel exam and the
+    fillet exam run again (`cargo test --release -p geometry_engine --test kernel_exam -- --ignored`: the same counts;
+    Booleans 85–224 ms on average by kind of position, the fillet exam 3.6 s); the bridge's tests — 191 now, 85 s;
+    new rows: the NIST set of foreign STEP files (`--example step_corpus`: 16 files, 3 834 faces, every face meshed
+    in 15 of them, 4 healthy by the strict judge, 13 the same after a round trip, 16 s) and the bearings
+    (`--test bearing_build`: 78 sizes whole and in pieces, 5 tests, 2.0 s). Rows not measured again keep their
+    version and are no longer marked fresh. Before that —
+    04.12.2026, Monge 0.15.202: the kernel exam and the fillet exam run again (the same counts; the fillet exam
     3.6 s); measured again on the kernel's own tests: the hull's joints gate (pro_tools_gates, two chamfers and the
     R30 fillet of 26 edges — 0.41 s), the ribbed bar Ø16 (1.02 s), the cast faucet (69 edges, R1 — 2.7 s), the boat
     hull of 25 stations (2.1 s). The new window (check copy, full screen): the bridge's 128 tests (8.2 s), a plate
@@ -61,22 +123,26 @@ export type Bench = {
     Older rows keep the version they were measured on (exam of 25.10.2026, the faucet 0.15.143, 100 000 bodies
     0.15.144, the brush of Monge Physics 0.15.145). */
 export const benchmarks: Bench[] = [
-  { id: 'booleans', group: 'exam', ok: true, time: [0.088, 0.227], join: 'range', rev: '0.15.202', fresh: true },
-  { id: 'fillets', group: 'exam', ok: true, time: [3.6], rev: '0.15.202', fresh: true },
-  { id: 'refusals', group: 'exam', ok: true, rev: '0.15.202', fresh: true },
-  { id: 'shells', group: 'exam', ok: true, rev: '0.15.202', fresh: true },
-  { id: 'stepExam', group: 'exam', ok: true, rev: '0.15.202', fresh: true },
+  { id: 'booleans', group: 'exam', ok: true, time: [0.085, 0.224], join: 'range', rev: '0.15.234', fresh: true },
+  { id: 'fillets', group: 'exam', ok: true, time: [3.6], rev: '0.15.234', fresh: true },
+  { id: 'refusals', group: 'exam', ok: true, rev: '0.15.234', fresh: true },
+  { id: 'shells', group: 'exam', ok: true, rev: '0.15.234', fresh: true },
+  { id: 'stepExam', group: 'exam', ok: true, rev: '0.15.234', fresh: true },
+  { id: 'stepCorpus', group: 'exam', ok: false, time: [16], rev: '0.15.234', fresh: true },
   { id: 'chamfer', group: 'exam', ok: false, time: [0.62], rev: '0.15.196' },
-  { id: 'bridge', group: 'window', ok: true, time: [8.2], rev: '0.15.202', fresh: true },
-  { id: 'words', group: 'window', ok: true, rev: '0.15.202', fresh: true },
-  { id: 'libraryPut', group: 'window', ok: true, time: [0.7, 2.3], join: 'range', rev: '0.15.202', fresh: true },
-  { id: 'hull', group: 'models', ok: true, time: [0.41], rev: '0.15.202', fresh: true },
-  { id: 'rebar', group: 'models', ok: true, time: [1.0], rev: '0.15.202', fresh: true },
+  { id: 'bridge', group: 'window', ok: true, time: [86], rev: '0.15.237', fresh: true },
+  { id: 'words', group: 'window', ok: true, rev: '0.15.202' },
+  { id: 'libraryPut', group: 'window', ok: true, time: [0.7, 2.3], join: 'range', rev: '0.15.202' },
+  { id: 'bearings', group: 'models', ok: true, time: [2.0], rev: '0.15.234', fresh: true },
+  { id: 'tabWashers', group: 'models', ok: true, time: [0.11], rev: '0.15.236', fresh: true },
+  { id: 'keys', group: 'models', ok: true, time: [0.26], rev: '0.15.237', fresh: true },
+  { id: 'hull', group: 'models', ok: true, time: [0.41], rev: '0.15.202' },
+  { id: 'rebar', group: 'models', ok: true, time: [1.0], rev: '0.15.202' },
   { id: 'shafts', group: 'models', ok: true, time: [0.0038], rev: '0.15.161' },
-  { id: 'mixer', group: 'models', ok: true, time: [2.7], rev: '0.15.202', fresh: true },
+  { id: 'mixer', group: 'models', ok: true, time: [2.7], rev: '0.15.202' },
   { id: 'faces', group: 'models', ok: true, time: [0.674, 0.681], join: 'slash', memory: 674, rev: '0.15.4' },
   { id: 'stitch', group: 'models', ok: true, time: [0.47, 0.5], join: 'plus', memory: 142, rev: '0.15.4' },
-  { id: 'skin', group: 'models', ok: true, time: [2.1], rev: '0.15.202', fresh: true },
+  { id: 'skin', group: 'models', ok: true, time: [2.1], rev: '0.15.202' },
   { id: 'history', group: 'models', ok: true, time: [0.067], rev: '0.15.4' },
   { id: 'wheel', group: 'models', ok: true, time: [0.2, 0.7], join: 'range', rev: '0.15.20' },
   { id: 'ai', group: 'models', ok: true, rev: '0.15.4' },

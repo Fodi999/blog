@@ -44,7 +44,8 @@ for key, rec in r.items():
     if not rec.get('files') or rec.get('file_checks'): continue
     d = f"{OUT}/{key}"
     base = f"{d}/{rec['slug']}-{rec['page']}-{rec['opt']}" if 'page' in rec else f"{d}/{rec['slug']}-{rec['id']}"
-    c = {'stl': stl(base + '.stl'), '3mf': mf3(base + '.3mf'), 'glb': glb(base + '.glb')}
+    # a format the export has no file of (the kernel exporter writes no 3MF) is not checked — and not published
+    c = {k: f(f'{base}.{k}') for k, f in (('stl', stl), ('3mf', mf3), ('glb', glb)) if k in rec['files']}
     s = c['stl']
     if s.get('volume') and rec.get('volume_cm3'):
         # STL in mm → cm³; the mesh volume is a little under the exact one (chords inside curves)

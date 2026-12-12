@@ -22,7 +22,7 @@ export function parseId(id: string): { slug: string; page: string; option: strin
   return m ? { slug: m[1], page: m[2], option: m[3] } : null;
 }
 
-type Facts = { d?: number; pitch?: number; l?: number; grip?: number; D?: number; B?: number; thread?: string; allowance?: number; seals?: string; balls?: boolean; shape?: string; ribs?: string; thread_size?: string; a?: number; b?: number; c?: number };
+type Facts = { d?: number; pitch?: number; l?: number; grip?: number; D?: number; B?: number; thread?: string; allowance?: number; seals?: string; balls?: boolean; shape?: string; ribs?: string; thread_size?: string; a?: number; b?: number; c?: number; s?: number; tabs?: number; h?: number; chamfer?: number; shaft?: [number, number]; form?: string };
 
 export type Entry = { item: LibraryItem; page: DlPage; opt: DlOption & { facts?: Facts; sha?: (string | null)[]; params?: Record<string, unknown> } };
 
@@ -95,11 +95,30 @@ export function record(e: Entry, locale: Locale, full = false) {
       ...(f.a != null ? { a_mm: f.a } : {}),
       ...(f.b != null ? { b_mm: f.b } : {}),
       ...(f.c != null ? { c_mm: f.c } : {}),
+      ...(f.s != null ? { thickness_mm: f.s } : {}),
+      ...(f.h != null ? { height_mm: f.h } : {}),
+      ...(f.chamfer != null ? { chamfer_mm: f.chamfer } : {}),
       overall_mm: opt.sizeMm,
     },
     thread: f.thread ? { type: f.thread, ...(f.allowance != null ? { print_allowance_mm_per_side: f.allowance } : {}) } : null,
     ...(f.seals ? { bearing: { seals: f.seals, balls_modelled: !!f.balls } } : {}),
     ...(f.shape ? { rebar: { shape: f.shape, ribs: f.ribs ?? 'plain' } } : {}),
+    // the bend of the outer tabs is the makers' drawings', not the table's (DIN 5406 gives the flat sizes)
+    ...(slug === 'tab-washer-din-5406' ? { tab_washer: { outer_tabs: f.tabs ?? null, tabs_bent_deg: 25, bend_from: "the makers' drawings (Schaeffler, SKF, Aspen)", fits_lock_nut: page.row ? page.row.replace('MB', 'KM') : null } } : {}),
+    // a key: the form of its ends (ISO/R 773's drawing), the chamfer Monge made (the smallest of the table's range) and
+    // the shafts the table gives it for
+    ...(slug === 'key-din-6885'
+      ? {
+          key: {
+            form: f.form ?? null,
+            ends: f.form === 'A' ? 'round, radius b/2' : f.form === 'B' ? 'square, vertical edges sharp' : null,
+            chamfer_mm: f.chamfer ?? null,
+            chamfer_rule: "45°, the smallest of the table's range (Monge's own choice)",
+            for_shafts_mm: f.shaft ? { over: f.shaft[0], up_to: f.shaft[1] } : null,
+            tolerances_modelled: false,
+          },
+        }
+      : {}),
     material: item.material[locale],
     mass: { kg: opt.massKg, estimated: true, basis: 'mesh volume × 7850 kg/m³ (steel)' },
     bodies: opt.bodies,
@@ -110,8 +129,8 @@ export function record(e: Entry, locale: Locale, full = false) {
         stl_closed: opt.bodies > 1 ? null : opt.checks[2],
         method:
           "Monge kernel's validity report of every B-Rep body; the STEP written and read back by Monge with the same faces, edges, vertices and volume; the STL checked for open and doubled edges.",
-        monge_version: dl.version,
-        checked: dl.checked,
+        monge_version: page.version ?? dl.version,
+        checked: page.checked ?? dl.checked,
       },
       standard_table: {
         standards: item.standards ?? [],
@@ -152,6 +171,9 @@ const FAMILY_RAW: [string, string[]][] = [
   [String.raw`\b(?:iso\s*4032|din\s*934|hex(?:agon)?\s*nuts?|nuts?|гайк\p{L}*|nakrętk\p{L}*|nakretk\p{L}*)\b`, ['nut-iso-4032', 'lock-nut-din-981']],
   [String.raw`\b(?:din\s*981|km\s*\d+|lock[\s-]*nuts?|шлицев\p{L}*|łożyskow\p{L}*\s+nakr\p{L}*|nakr\p{L}*\s+łożysk\p{L}*)\b`, ['lock-nut-din-981']],
   [String.raw`\b(?:iso\s*7089|din\s*125|washers?|шайб\p{L}*|podkładk\p{L}*|podkladk\p{L}*)\b`, ['washer-iso-7089']],
+  [String.raw`\b(?:din\s*5406|iso\s*2982(?:-2)?|mb\s*\d+|tab[\s-]*washers?|стопорн\p{L}*\s+шайб\p{L}*|шайб\p{L}*\s+стопорн\p{L}*|многолапчат\p{L}*|podkładk\p{L}*\s+zabezpiecz\p{L}*|podkladk\p{L}*\s+zabezpiecz\p{L}*)\b`, ['tab-washer-din-5406']],
+  // a key, not the keyway (шпоночный паз, rowek wpustowy, keyway — the shaft's)
+  [String.raw`\b(?:din\s*6885(?:-1)?|iso\s*773|parallel[\s-]*keys?|feather[\s-]*keys?|keys?|шпонк\p{L}*|wpust(?:y|u|em|ów|ow|ami|ach|om)?|passfeder\p{L}*)\b`, ['key-din-6885']],
   [String.raw`\b(?:iso\s*15|bearings?|подшипник\p{L}*|łożysk\p{L}*|lozysk\p{L}*|60\d\d|62\d\d|63\d\d)\b`, ['bearing-iso-15']],
   [String.raw`\b(?:shafts?|axles?|вал\p{L}*|ос[ьи]|wał\p{L}*|wal\p{L}*|oś)\b`, ['shaft']],
   [String.raw`\b(?:en\s*10080|rebars?|reinforc\p{L}*|арматур\p{L}*|pręt\p{L}*|pret\p{L}*|zbroj\p{L}*|b500[abc]?)\b`, ['rebar-en-10080']],
@@ -169,6 +191,12 @@ export type Query = {
   seals?: string;
   balls?: boolean;
   km?: string;
+  mb?: string;
+  /** a key's section b × h («8x7») */
+  key?: string;
+  form?: 'A' | 'B';
+  /** the shaft a key is asked for (mm) */
+  shaft?: number;
   thread?: 'cosmetic' | 'exact' | 'print';
   format?: DlFormat;
   standard?: string;
@@ -206,6 +234,39 @@ export function parseQuery(raw: string, filters: Partial<Query> = {}): Query {
   }
   const km = /\bkm\s*(\d+)\b/.exec(s);
   if (km) q.km = `KM${km[1]}`;
+  const mb = /\bmb\s*(\d+)\b/.exec(s);
+  if (mb) q.mb = `MB${mb[1]}`;
+  // a tab washer named: not the flat washer ISO 7089 (unless that is named too); «a washer for KM4» is MB4
+  if (q.families.includes('tab-washer-din-5406')) {
+    q.families = q.families.filter((f) => f !== 'washer-iso-7089' || /7089|din\s*125/.test(s));
+    if (q.km && /шайб|washer|podkładk|podkladk/.test(s)) {
+      q.mb = q.mb ?? `MB${q.km.slice(2)}`;
+      q.km = undefined;
+      q.families = q.families.filter((f) => f !== 'lock-nut-din-981');
+    }
+  }
+  // a key: b × h × l («8x7x40», «8 x 7 x 40»), its form (A, B; «DIN 6885 A 8x7x40»), the shaft it is for («на вал 25»)
+  const ksz = /(?<![\p{L}\p{N}.])(\d+)\s*x\s*(\d+)(?:\s*x\s*(\d+(?:\.\d+)?))?(?![\p{N}])/u.exec(s);
+  if ((!q.families.length && ksz?.[3]) || (filters.key && !q.families.includes('key-din-6885'))) q.families.push('key-din-6885');
+  if (q.families.includes('key-din-6885')) {
+    // a shaft named with a key is the shaft it goes on, not the shaft family (unless its keyway is asked)
+    if (!/шпоночн|keyway|wpustow/.test(s)) q.families = q.families.filter((f) => f !== 'shaft');
+    if (ksz) {
+      q.key = `${ksz[1]}x${ksz[2]}`;
+      if (ksz[3]) q.l = num(ksz[3]);
+    }
+    const fm =
+      /(?:форм\p{L}*|forma?|typ|type|ausf\p{L}*|исполнени\p{L}*)\s*([abаб])(?![\p{L}])/u.exec(s) ??
+      /(?:din\s*6885(?:-1)?|\d+x\d+x\d+(?:\.\d+)?)\s*([abаб])(?![\p{L}])/u.exec(s);
+    if (fm) q.form = /[aа]/.test(fm[1]) ? 'A' : 'B';
+    else if (/скругл|round(?:ed)?\s+ends?|zaokrągl|zaokragl/.test(s)) q.form = 'A';
+    else if (/прям\p{L}*\s+конц|square\s+ends?|prost\p{L}*\s+końc|prost\p{L}*\s+konc/u.test(s)) q.form = 'B';
+    const sh =
+      /(?:вал\p{L}*|shafts?|wał\p{L}*|wal\p{L}*|ø|⌀|\bd)\s*(?:ø|⌀|d)?\s*(\d+(?:\.\d+)?)/u.exec(s) ??
+      /(?<![\p{L}\p{N}.x])(\d+(?:\.\d+)?)\s*(?:mm|мм)?\s*(?:shaft|вал)/u.exec(s);
+    if (sh) q.shaft = num(sh[1]);
+    q.d = undefined;
+  }
   // a bearing's designation: any four or five digits once a bearing is meant — 6999 is asked, and is not there
   const brg = /(?<![\p{L}\p{N}.])(\d{4,5})(?![\p{N}])/u.exec(s);
   if (brg && q.families.includes('bearing-iso-15')) q.bearing = brg[1];
@@ -254,6 +315,22 @@ function compare(e: Entry, q: Query): { ok: boolean; diff: string[]; score: numb
     if (e.page.row === q.km) score += 10;
     else diff.push(`${e.page.row} instead of ${q.km}`);
   }
+  if (q.mb) {
+    if (e.page.row === q.mb) score += 10;
+    else diff.push(`${e.page.row} instead of ${q.mb}`);
+  }
+  if (q.key) {
+    if (e.page.row === q.key) score += 10;
+    else diff.push(e.page.row ? `key ${e.page.row} instead of ${q.key}` : 'no key size');
+  }
+  if (q.form) {
+    if (f.form === q.form) score += 4;
+    else diff.push(f.form ? `form ${f.form} instead of ${q.form}` : 'no form');
+  }
+  if (q.shaft != null) {
+    if (f.shaft && q.shaft > f.shaft[0] && q.shaft <= f.shaft[1]) score += 10;
+    else diff.push(f.shaft ? `for shafts over ${f.shaft[0]} up to ${f.shaft[1]} mm, not Ø${q.shaft}` : 'no shaft range');
+  }
   if (q.seals) {
     if (f.seals?.toLowerCase() === q.seals || (q.seals === 'open' && f.seals === 'open')) score += 4;
     else diff.push(`seals ${f.seals} instead of ${q.seals}`);
@@ -274,8 +351,14 @@ function compare(e: Entry, q: Query): { ok: boolean; diff: string[]; score: numb
   // without a thread asked: the real thread first, then cosmetic, the print option last
   if (!q.thread) score += f.thread === 'exact' ? 0.3 : f.thread === 'cosmetic' ? 0.2 : f.thread === 'print' ? 0 : 0.25;
   if (!q.seals && f.seals) score += f.seals === '2Z' ? 0.2 : 0;
+  if (!q.form && f.form) score += f.form === 'A' ? 0.1 : 0;
   // among the nearest: the closest size and length first (M12 × 61 → M12 × 60, M12 × 65; M13 × 60 → M12, M14)
-  const far = (q.d != null && f.d != null ? Math.abs(f.d - q.d) / 10 : 0) + (q.l != null && (f.l ?? f.grip) != null ? Math.abs((f.l ?? f.grip)! - q.l) / 100 : 0);
+  const kb = q.key ? q.key.split('x').map(Number) : null;
+  const far =
+    (q.d != null && f.d != null ? Math.abs(f.d - q.d) / 10 : 0) +
+    (q.l != null && (f.l ?? f.grip) != null ? Math.abs((f.l ?? f.grip)! - q.l) / 100 : 0) +
+    // a key of another section: the nearest b × h first (8 × 8 → 8 × 7)
+    (kb && f.b != null && f.h != null ? (Math.abs(f.b - kb[0]) + Math.abs(f.h - kb[1])) / 10 : 0);
   return { ok: diff.length === 0, diff, score: score - diff.length * 5 - far };
 }
 
@@ -284,10 +367,10 @@ export type SearchResult = { match: 'exact' | 'not_found' | 'browse'; query: Que
 /** Exact geometries first; with none — `not_found` and the nearest, each with what differs. */
 export function search(q: Query): SearchResult {
   const notes: string[] = [];
-  const asked = q.d != null || q.l != null || q.bearing || q.km || q.thread || q.seals || q.format || q.families.length || q.standard;
+  const asked = q.d != null || q.l != null || q.bearing || q.km || q.mb || q.key || q.form || q.shaft != null || q.thread || q.seals || q.format || q.families.length || q.standard;
   if (!asked) return { match: 'browse', query: q, total: 0, results: [], notes: ['Nothing in the query names a part or a size: try «ISO 4017 M12x60», «6204-2RS», «rebar Ø16».'] };
   let pool = allEntries();
-  if (!q.families.length && q.d != null && !q.bearing && !q.km) pool = pool.filter((e) => SIZE_FAMILIES.includes(e.item.slug));
+  if (!q.families.length && q.d != null && !q.bearing && !q.km && !q.mb) pool = pool.filter((e) => SIZE_FAMILIES.includes(e.item.slug));
   // a standard alone names the part it is the main standard of (ISO 4017 → the bolt, not the joint that also uses it);
   // a standard that is no part's main one (ISO 261, ISO 7089 in a joint) still finds every part built by it
   if (q.standard && !q.families.length) {

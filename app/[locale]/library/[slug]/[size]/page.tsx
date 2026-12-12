@@ -44,6 +44,13 @@ function dimsLine(locale: Locale, page: DlPage): string {
   return `${cols.map(one).join(', ')}${same && units[0] ? ` ${units[0]}` : ''}; `;
 }
 
+/** The formats a size has files of, in any of its options: for the title (without GLB) and for the description. */
+function formatsOf(page: DlPage, and: string): { formats: string; files: string } {
+  const have = ['STEP', 'STL', '3MF', 'GLB'].filter((_, i) => page.options.some((o) => o.bytes[i] != null));
+  const files = have.length > 1 ? `${have.slice(0, -1).join(', ')} ${and} ${have[have.length - 1]}` : have.join('');
+  return { formats: have.filter((f) => f !== 'GLB').join(', '), files };
+}
+
 function massText(locale: Locale, kg: number): string {
   const nf = (n: number, d: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: d }).format(n);
   return kg >= 1 ? `${nf(kg, 2)} kg` : `${nf(kg * 1000, kg < 0.01 ? 2 : 1)} g`;
@@ -59,8 +66,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const name = item.short?.[locale] ?? item.title[locale];
   const label = text(page.label, locale);
   const opt = page.options.find((o) => o.id === 'exact') ?? page.options[0];
-  const title = fill(t.item.dl.pageTitle, { name, size: label });
-  const desc = fill(t.item.dl.pageDesc, { name, size: label, dims: dimsLine(locale, page), mass: massText(locale, opt.massKg), thread: page.options.some((o) => o.id === 'exact') ? t.item.dl.threadNote : '' });
+  const fm = formatsOf(page, t.item.dl.and);
+  const title = fill(t.item.dl.pageTitle, { name, size: label, formats: fm.formats });
+  const desc = fill(t.item.dl.pageDesc, { name, size: label, dims: dimsLine(locale, page), mass: massText(locale, opt.massKg), files: fm.files, thread: page.options.some((o) => o.id === 'exact') ? t.item.dl.threadNote : '' });
   const img = page.image ? `/api/files/downloads/${slug}/${page.id}/${slug}-${page.id}.webp` : item.image;
   return pageMetadata(locale, `/library/${slug}/${size}`, title, desc, img);
 }
@@ -97,7 +105,7 @@ export default async function SizePage({ params }: { params: Promise<Params> }) 
     '@id': `${url}#${r.option.id}`,
     identifier: r.id,
     name: r.name,
-    description: fill(t.item.dl.pageDesc, { name, size: label, dims: dimsLine(locale, page), mass: massText(locale, r.mass.kg), thread: '' }),
+    description: fill(t.item.dl.pageDesc, { name, size: label, dims: dimsLine(locale, page), mass: massText(locale, r.mass.kg), files: formatsOf(page, t.item.dl.and).files, thread: '' }),
     image: r.image.url,
     url: r.url,
     inLanguage: locale,

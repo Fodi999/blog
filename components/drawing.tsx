@@ -1,7 +1,8 @@
 import { LogoMark } from '@/components/Logo';
 import { fill, type Dict, type Locale } from '@/lib/i18n';
-import { benchGroups, benchmarks, fmtMemory, fmtTime, plural, status } from '@/lib/status';
-import { statusValues } from '@/lib/statusText';
+import { benchGroups, benchmarks, fmtMemory, fmtNum, fmtTime, mind, plural, status } from '@/lib/status';
+import { chatShots, type ChatShotId } from '@/lib/media';
+import { mindValues, statusValues } from '@/lib/statusText';
 
 /* Parts of the "drawing sheet" the site is laid out as: the title block with the project data,
    the kernel test protocol, the revision table of the development log and plain spec lists.
@@ -77,6 +78,116 @@ export function SpecList({ items, className = '' }: { items: string[][]; classNa
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Monge's own model: the exam's totals, what the model is, the open half by sections, and where it stands. */
+export function MindReport({ locale, t }: { locale: Locale; t: Dict }) {
+  const m = t.mind;
+  const v = mindValues(locale);
+  const tiles = [m.tiles.look, m.tiles.sealed, m.tiles.silent, m.tiles.rules];
+  const share = (right: number, of: number) => `${Math.round((right / of) * 100)} %`;
+  return (
+    <div>
+      <div className={`${frame} grid gap-px bg-hairline-ink-strong sm:grid-cols-2 xl:grid-cols-4`}>
+        {tiles.map((s) => (
+          <p key={s.noun} className="bg-ink px-5 py-6 text-[14.5px] leading-snug text-on-ink-muted">
+            <span className="mb-3 flex items-baseline gap-2">
+              <span className="font-mono text-[38px] leading-none font-medium text-on-ink tabular-nums">{fill(s.n, v)}</span>
+              <span className="text-[14px] text-on-ink">{fill(s.noun, v)}</span>
+            </span>
+            {fill(s.rest, v)}
+          </p>
+        ))}
+      </div>
+
+      <div className="mt-12">
+        <h3 className="flex items-center gap-3 font-display text-[21px] font-semibold text-on-ink">
+          <span className="h-px w-6 bg-steel" aria-hidden="true" />
+          {m.chat.title}
+        </h3>
+        <p className="mt-3 max-w-[72ch] text-[16px] leading-relaxed text-on-ink-muted">{fill(m.chat.lead, v)}</p>
+        <div className="mt-6 grid gap-x-6 gap-y-8 md:grid-cols-2">
+          {m.chat.shots.map((s, i) => {
+            const img = chatShots[s.id as ChatShotId];
+            return (
+              <figure key={s.id}>
+                <a href={img.src} target="_blank" rel="noopener" className="group block overflow-hidden rounded-xl border border-hairline-ink-strong bg-ink-2 transition-colors hover:border-on-ink/60">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.src} width={img.w} height={img.h} alt={s.alt} loading="lazy" decoding="async" className="w-full transition-transform duration-[900ms] ease-premium group-hover:scale-[1.02]" />
+                </a>
+                <figcaption className="mt-3 max-w-[70ch] text-[14.5px] leading-snug text-on-ink-muted">
+                  <span className="text-on-ink">
+                    {m.chat.fig} {i + 1}.
+                  </span>{' '}
+                  {fill(s.caption, v)}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+        <p className="mt-6 max-w-[80ch] text-[14.5px] leading-snug text-on-ink-muted">{fill(m.chat.note, v)}</p>
+      </div>
+
+      <div className="mt-12 grid gap-12 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          <h3 className="flex items-center gap-3 font-display text-[21px] font-semibold text-on-ink">
+            <span className="h-px w-6 bg-steel" aria-hidden="true" />
+            {m.specsTitle}
+          </h3>
+          <SpecList className="mt-4" items={m.specs.map(([term, desc]) => [term, fill(desc, v)])} />
+        </div>
+
+        <div>
+          <h3 className="flex items-center gap-3 font-display text-[21px] font-semibold text-on-ink">
+            <span className="h-px w-6 bg-steel" aria-hidden="true" />
+            {m.sectionsTitle}
+          </h3>
+          <table className="mt-4 w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-on-ink/45 text-[13px] text-on-ink-muted">
+                <th scope="col" className="py-3 pr-4 font-normal">{m.columns.section}</th>
+                <th scope="col" className="py-3 pr-4 text-right font-normal">{m.columns.phrases}</th>
+                <th scope="col" className="py-3 pr-4 text-right font-normal">{m.columns.right}</th>
+                <th scope="col" className="py-3 text-right font-normal">{m.columns.share}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mind.sections.map((s) => (
+                <tr key={s.id} className={`border-b ${line} text-[15px] text-on-ink`}>
+                  <th scope="row" className="py-3 pr-4 font-normal">{m.sections[s.id]}</th>
+                  <td className="py-3 pr-4 text-right font-mono tabular-nums text-on-ink-muted">{fmtNum(locale, s.phrases)}</td>
+                  <td className="py-3 pr-4 text-right font-mono tabular-nums">{fmtNum(locale, s.right)}</td>
+                  <td className={`py-3 text-right font-mono tabular-nums ${s.right === s.phrases ? 'text-signal' : 'text-on-ink'}`}>{share(s.right, s.phrases)}</td>
+                </tr>
+              ))}
+              <tr className="border-b-2 border-on-ink/45 text-[15px] font-medium text-on-ink">
+                <th scope="row" className="py-3 pr-4 font-medium">{m.columns.total}</th>
+                <td className="py-3 pr-4 text-right font-mono tabular-nums">{v.lookPhrases}</td>
+                <td className="py-3 pr-4 text-right font-mono tabular-nums">{v.lookRight}</td>
+                <td className="py-3 text-right font-mono tabular-nums">{v.lookPct} %</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-3 text-[13.5px] leading-snug text-on-ink-muted">{fill(m.sectionsNote, v)}</p>
+        </div>
+      </div>
+
+      <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.9fr] lg:gap-12">
+        <h3 className="font-display text-[24px] leading-tight font-semibold text-on-ink">{m.levelTitle}</h3>
+        <div>
+          <p className="max-w-[68ch] text-[17px] leading-relaxed text-on-ink">{fill(m.level, v)}</p>
+          <ul className={`mt-6 border-t ${line}`}>
+            {m.limits.map((l) => (
+              <li key={l} className={`flex gap-4 border-b ${line} py-3.5 text-[16px] leading-snug text-on-ink`}>
+                <span className="mt-[11px] h-px w-4 shrink-0 bg-destructive" aria-hidden="true" />
+                {fill(l, v)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -205,7 +316,7 @@ export function Revisions({ t }: { t: Dict }) {
       </thead>
       <tbody>
         {p.rows.map((r) => (
-          <tr key={r.date} className={`border-b align-top ${line}`}>
+          <tr key={`${r.date} ${r.rev}`} className={`border-b align-top ${line}`}>
             <th scope="row" className="py-3.5 pr-4 font-mono text-[13px] font-normal whitespace-nowrap text-on-ink">
               {r.date}
               <span className="mt-1 block text-on-ink-muted sm:hidden">{r.rev === '—' ? '' : r.rev}</span>

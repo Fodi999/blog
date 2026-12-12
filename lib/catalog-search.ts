@@ -34,10 +34,16 @@ export function catalogSearch(params: URLSearchParams, maxLimit = MAX_LIMIT): { 
   const size = p('size');
   if (size) {
     if (/^km\s*\d+$/i.test(size)) filters.km = size.toUpperCase().replace(/\s+/g, '');
+    else if (/^mb\s*\d+$/i.test(size)) filters.mb = size.toUpperCase().replace(/\s+/g, '');
     else if (/^\d{4,5}$/.test(size)) filters.bearing = size;
-    else {
+    else if (/^\d+\s*[x×]\s*\d+(?:\s*[x×]\s*\d+(?:[.,]\d+)?)?$/i.test(size)) {
+      // a key: b × h, or b × h × l
+      const k = size.toLowerCase().replace(/×/g, 'x').replace(/\s+/g, '').split('x');
+      filters.key = `${k[0]}x${k[1]}`;
+      if (k[2]) filters.l = Number(k[2].replace(',', '.'));
+    } else {
       const m = /^(?:m|ø|d)?\s*\(?(\d+(?:[.,]\d+)?)\)?$/i.exec(size);
-      if (!m) return no('bad_size', 'size: M12, 12, 6204 or KM4');
+      if (!m) return no('bad_size', 'size: M12, 12, 6204, KM4, MB4 or a key 8x7x40');
       filters.d = Number(m[1].replace(',', '.'));
     }
   }

@@ -9,8 +9,10 @@ const buf = readFileSync(new URL('../data/downloads.json', import.meta.url));
 const sha256 = createHash('sha256').update(buf).digest('hex');
 const data = JSON.parse(buf.toString('utf8'));
 const fam = Object.values(data);
-const monge = fam.map((f) => f.version).sort().pop();
-const checked = fam.map((f) => f.checked).sort().pop();
+// the newest of the families and of the sizes added to them later (a size may carry its own version and day)
+const newest = (k) => fam.flatMap((f) => [f[k], ...f.pages.map((p) => p[k])]).filter(Boolean).sort().pop();
+const monge = newest('version');
+const checked = newest('checked');
 const models = fam.reduce((n, f) => n + f.pages.reduce((m, p) => m + p.options.length, 0), 0);
 const sizes = fam.reduce((n, f) => n + f.pages.length, 0);
 const v = { version: `${checked}.${sha256.slice(0, 8)}`, sha256, bytes: buf.length, key: `catalog/downloads-${sha256.slice(0, 12)}.json`, monge, checked, models, sizes };

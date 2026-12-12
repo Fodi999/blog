@@ -49,8 +49,9 @@ npm run deploy
 ## Таблицы стандартов
 
 `data/standards.json` — те же числа, по которым Monge строит библиотеку (`geometry_engine::standards`). Обновить:
-в окне Monge выполнить скрипт, который собирает `fastener_table(id)` всех таблиц в JSON-массив, сохранить его как
-`<папка>/standards.json`, затем `python3 scripts/standards-json.py <папка> data/standards.json`. Ссылки на копии
+в репозитории Monge `cargo run --release -p geometry_engine --example standards_json -- <папка>/standards.json`
+(все таблицы ядра одним JSON-массивом), затем `python3 scripts/standards-json.py <папка> <новый файл>` и перенести в
+`data/standards.json` только изменившиеся таблицы (у остальных источники поправлены вручную). Ссылки на копии
 текстов стандартов на сайт не попадают — только название документа или имя справочного сайта. Названия таблиц на трёх
 языках и единицы — `lib/standards.ts`.
 
@@ -68,6 +69,14 @@ npm run deploy
 затем `scripts/monge/export_library.py` → `scripts/monge/check_files.py` → `scripts/downloads-json.py` → загрузка
 `scripts/monge/put_r2.sh` (порядок и аргументы — в начале `export_library.py`). Публикуется только то, что прошло
 все проверки. Скачивания считаются в D1 `downloads` (`migrations/0003_downloads.sql`).
+
+Прежнего окна Monge (порт 9899, `doc.export_models`) больше нет, поэтому новые размеры добавляются без окна — ядром
+(с 11.12.2026, подшипники 604…635): `scripts/monge/export_kernel.py <репозиторий Monge> <размеры…>` (тела строит и
+проверяет ядро, STEP читается обратно; сетка в пределах 0,005 мм) → `scripts/monge/check_files.py` →
+`scripts/monge/render_sizes.py <папка> <slug>` (картинка каждого размера) → `MONGE_MERGE=1 python3
+scripts/downloads-json.py …` (новые размеры добавляются в каталог, остальные не меняются; у размера своя версия и
+дата) → загрузка `put_r2.sh` по `<папка>/upload.tsv`. 3MF новая программа пока не пишет — у таких размеров три
+файла. Тексты карточек живут и в D1: после правки `data/library.json` — `npm run db:seed`.
 
 ## Monge Catalog API и машиночитаемый каталог
 

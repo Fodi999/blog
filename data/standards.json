@@ -2315,9 +2315,9 @@
   "id": "ISO 15",
   "slug": "iso-15",
   "family": "bearings",
-  "title": "Rolling bearings — boundary dimensions: single row deep groove ball bearings, series 60, 62, 63, bores 10…100 mm",
-  "edition": "2026-11-15",
-  "checked": "2026-11-15",
+  "title": "Rolling bearings — boundary dimensions: single row deep groove ball bearings, series 60, 62, 63, bores 10…100 mm, and the small 604…609, 623…629, 634, 635",
+  "edition": "2026-12-11",
+  "checked": "2026-12-11",
   "columns": [
    "name",
    "d",
@@ -2326,6 +2326,48 @@
    "rs"
   ],
   "rows": [
+   {
+    "name": "604",
+    "d": 4.0,
+    "D": 12.0,
+    "B": 4.0,
+    "rs": 0.2
+   },
+   {
+    "name": "605",
+    "d": 5.0,
+    "D": 14.0,
+    "B": 5.0,
+    "rs": 0.2
+   },
+   {
+    "name": "606",
+    "d": 6.0,
+    "D": 17.0,
+    "B": 6.0,
+    "rs": 0.3
+   },
+   {
+    "name": "607",
+    "d": 7.0,
+    "D": 19.0,
+    "B": 6.0,
+    "rs": 0.3
+   },
+   {
+    "name": "608",
+    "d": 8.0,
+    "D": 22.0,
+    "B": 7.0,
+    "rs": 0.3
+   },
+   {
+    "name": "609",
+    "d": 9.0,
+    "D": 24.0,
+    "B": 7.0,
+    "rs": 0.3
+   },
    {
     "name": "6000",
     "d": 10.0,
@@ -2474,6 +2516,55 @@
     "rs": 1.5
    },
    {
+    "name": "623",
+    "d": 3.0,
+    "D": 10.0,
+    "B": 4.0,
+    "rs": 0.15
+   },
+   {
+    "name": "624",
+    "d": 4.0,
+    "D": 13.0,
+    "B": 5.0,
+    "rs": 0.2
+   },
+   {
+    "name": "625",
+    "d": 5.0,
+    "D": 16.0,
+    "B": 5.0,
+    "rs": 0.3
+   },
+   {
+    "name": "626",
+    "d": 6.0,
+    "D": 19.0,
+    "B": 6.0,
+    "rs": 0.3
+   },
+   {
+    "name": "627",
+    "d": 7.0,
+    "D": 22.0,
+    "B": 7.0,
+    "rs": 0.3
+   },
+   {
+    "name": "628",
+    "d": 8.0,
+    "D": 24.0,
+    "B": 8.0,
+    "rs": 0.3
+   },
+   {
+    "name": "629",
+    "d": 9.0,
+    "D": 26.0,
+    "B": 8.0,
+    "rs": 0.3
+   },
+   {
     "name": "6200",
     "d": 10.0,
     "D": 30.0,
@@ -2619,6 +2710,20 @@
     "D": 180.0,
     "B": 34.0,
     "rs": 2.1
+   },
+   {
+    "name": "634",
+    "d": 4.0,
+    "D": 16.0,
+    "B": 5.0,
+    "rs": 0.3
+   },
+   {
+    "name": "635",
+    "d": 5.0,
+    "D": 19.0,
+    "B": 6.0,
+    "rs": 0.3
    },
    {
     "name": "6300",
@@ -2771,7 +2876,8 @@
   "sources": [
    "SKF Rolling bearings 17000, product table 1.1",
    "Schaeffler HR 1 Rolling Bearings, pp. 196–217",
-   "NTN CAT. No. 2203/E, pp. B-22…B-29 (to d 85)"
+   "NTN CAT. No. 2203/E, pp. B-22…B-29 (to d 85)",
+   "the small ones: SKF Rolling bearings PUB BU/P1 17000/1 EN (2018), table 1.1, pp. 260–265 (605, 606: table 1.4, stainless W 605, W 606); Schaeffler HR 1, pp. 232–233"
   ],
   "usedBy": [
    "bearing-iso-15"
@@ -2782,8 +2888,8 @@
   "slug": "din-5418",
   "family": "bearings",
   "title": "Rolling bearings — mounting dimensions: the shaft's shoulder d_a min, the housing's D_a max, the fillet r_a max",
-  "edition": "2026-11-15",
-  "checked": "2026-11-15",
+  "edition": "2026-12-11",
+  "checked": "2026-12-11",
   "columns": [
    "name",
    "da_min",
@@ -2791,6 +2897,42 @@
    "ra"
   ],
   "rows": [
+   {
+    "name": "604",
+    "da_min": 5.4,
+    "Da_max": 10.6,
+    "ra": 0.2
+   },
+   {
+    "name": "605",
+    "da_min": 6.6,
+    "Da_max": 12.4,
+    "ra": 0.2
+   },
+   {
+    "name": "606",
+    "da_min": 8.0,
+    "Da_max": 15.0,
+    "ra": 0.3
+   },
+   {
+    "name": "607",
+    "da_min": 9.0,
+    "Da_max": 17.0,
+    "ra": 0.3
+   },
+   {
+    "name": "608",
+    "da_min": 10.0,
+    "Da_max": 20.0,
+    "ra": 0.3
+   },
+   {
+    "name": "609",
+    "da_min": 11.0,
+    "Da_max": 22.0,
+    "ra": 0.3
+   },
    {
     "name": "6000",
     "da_min": 12.0,
@@ -2918,6 +3060,48 @@
     "ra": 1.5
    },
    {
+    "name": "623",
+    "da_min": 4.4,
+    "Da_max": 8.6,
+    "ra": 0.1
+   },
+   {
+    "name": "624",
+    "da_min": 5.8,
+    "Da_max": 11.2,
+    "ra": 0.2
+   },
+   {
+    "name": "625",
+    "da_min": 7.4,
+    "Da_max": 13.6,
+    "ra": 0.3
+   },
+   {
+    "name": "626",
+    "da_min": 8.4,
+    "Da_max": 16.6,
+    "ra": 0.3
+   },
+   {
+    "name": "627",
+    "da_min": 9.4,
+    "Da_max": 19.6,
+    "ra": 0.3
+   },
+   {
+    "name": "628",
+    "da_min": 10.4,
+    "Da_max": 21.6,
+    "ra": 0.3
+   },
+   {
+    "name": "629",
+    "da_min": 11.4,
+    "Da_max": 23.6,
+    "ra": 0.3
+   },
+   {
     "name": "6200",
     "da_min": 14.2,
     "Da_max": 25.8,
@@ -3042,6 +3226,18 @@
     "da_min": 112.0,
     "Da_max": 168.0,
     "ra": 2.0
+   },
+   {
+    "name": "634",
+    "da_min": 6.4,
+    "Da_max": 13.6,
+    "ra": 0.3
+   },
+   {
+    "name": "635",
+    "da_min": 7.4,
+    "Da_max": 16.6,
+    "ra": 0.3
    },
    {
     "name": "6300",
@@ -3173,7 +3369,8 @@
   "sources": [
    "Schaeffler HR 1 (dimension tables; p. 156: shaft radii and shoulders after DIN 5418)",
    "SKF 17000 table 1.1 — where stricter (6006…6010, 6017, 6206) its value: a shoulder good for both",
-   "r_a by r_s: JTEKT Table 14-2 (JIS B 1566), SKF, NTN — 2.1 → 2.0 (Schaeffler 2.1)"
+   "r_a by r_s: JTEKT Table 14-2 (JIS B 1566), SKF, NTN — 2.1 → 2.0 (Schaeffler 2.1)",
+   "the small ones (604…609, 623…629, 634, 635): SKF 17000/1 pp. 260–265 and Schaeffler HR 1 p. 233 — the same but 623 (the stricter of each: 4.4 / 8.6 / r_a 0.1) and 605, 606 (SKF in stainless only: the stricter of the two)"
   ],
   "usedBy": [
    "bearing-iso-15"
@@ -3571,7 +3768,8 @@
    "cross-checks: HPC Europe KM.pdf, RECA 04-Matice.pdf, Mecmove; masses — Mädler (HPC agrees)"
   ],
   "usedBy": [
-   "lock-nut-din-981"
+   "lock-nut-din-981",
+   "tab-washer-din-5406"
   ]
  },
  {
@@ -3831,7 +4029,8 @@
    "s of MB16…20: 1.75 (SKF, Schaeffler, HPC, Aspen) — Mädler, PTI, NSK 1.8"
   ],
   "usedBy": [
-   "lock-nut-din-981"
+   "lock-nut-din-981",
+   "tab-washer-din-5406"
   ]
  },
  {
@@ -4741,7 +4940,9 @@
    "t2_tol",
    "l_min",
    "l_max",
-   "lengths"
+   "lengths",
+   "s_min",
+   "s_max"
   ],
   "rows": [
    {
@@ -4765,7 +4966,9 @@
      16.0,
      18.0,
      20.0
-    ]
+    ],
+    "s_min": 0.16,
+    "s_max": 0.25
    },
    {
     "size": "3x3",
@@ -4793,7 +4996,9 @@
      28.0,
      32.0,
      36.0
-    ]
+    ],
+    "s_min": 0.16,
+    "s_max": 0.25
    },
    {
     "size": "4x4",
@@ -4822,7 +5027,9 @@
      36.0,
      40.0,
      45.0
-    ]
+    ],
+    "s_min": 0.16,
+    "s_max": 0.25
    },
    {
     "size": "5x5",
@@ -4852,7 +5059,9 @@
      45.0,
      50.0,
      56.0
-    ]
+    ],
+    "s_min": 0.25,
+    "s_max": 0.4
    },
    {
     "size": "6x6",
@@ -4882,7 +5091,9 @@
      56.0,
      63.0,
      70.0
-    ]
+    ],
+    "s_min": 0.25,
+    "s_max": 0.4
    },
    {
     "size": "8x7",
@@ -4912,7 +5123,9 @@
      70.0,
      80.0,
      90.0
-    ]
+    ],
+    "s_min": 0.25,
+    "s_max": 0.4
    },
    {
     "size": "10x8",
@@ -4942,7 +5155,9 @@
      90.0,
      100.0,
      110.0
-    ]
+    ],
+    "s_min": 0.4,
+    "s_max": 0.6
    },
    {
     "size": "12x8",
@@ -4972,7 +5187,9 @@
      110.0,
      125.0,
      140.0
-    ]
+    ],
+    "s_min": 0.4,
+    "s_max": 0.6
    },
    {
     "size": "14x9",
@@ -5001,7 +5218,9 @@
      125.0,
      140.0,
      160.0
-    ]
+    ],
+    "s_min": 0.4,
+    "s_max": 0.6
    },
    {
     "size": "16x10",
@@ -5029,7 +5248,9 @@
      140.0,
      160.0,
      180.0
-    ]
+    ],
+    "s_min": 0.4,
+    "s_max": 0.6
    },
    {
     "size": "18x11",
@@ -5057,7 +5278,9 @@
      160.0,
      180.0,
      200.0
-    ]
+    ],
+    "s_min": 0.4,
+    "s_max": 0.6
    },
    {
     "size": "20x12",
@@ -5085,7 +5308,9 @@
      180.0,
      200.0,
      220.0
-    ]
+    ],
+    "s_min": 0.6,
+    "s_max": 0.8
    },
    {
     "size": "22x14",
@@ -5113,7 +5338,9 @@
      200.0,
      220.0,
      250.0
-    ]
+    ],
+    "s_min": 0.6,
+    "s_max": 0.8
    },
    {
     "size": "25x14",
@@ -5141,7 +5368,9 @@
      220.0,
      250.0,
      280.0
-    ]
+    ],
+    "s_min": 0.6,
+    "s_max": 0.8
    },
    {
     "size": "28x16",
@@ -5169,7 +5398,9 @@
      250.0,
      280.0,
      320.0
-    ]
+    ],
+    "s_min": 0.6,
+    "s_max": 0.8
    },
    {
     "size": "32x18",
@@ -5197,7 +5428,9 @@
      280.0,
      320.0,
      360.0
-    ]
+    ],
+    "s_min": 0.6,
+    "s_max": 0.8
    },
    {
     "size": "36x20",
@@ -5225,16 +5458,20 @@
      320.0,
      360.0,
      400.0
-    ]
+    ],
+    "s_min": 1.0,
+    "s_max": 1.2
    }
   ],
   "sources": [
    "Maryland Metrics",
    "fasten.it",
    "tolerances — mx.misumi-ec.com, mikipulley.co.jp, live-catalog.jwwinco.com",
-   "lengths: (320 and 360, as Misumi and ISO 2491 — fasten.it writes 315 / 355); 36 × 20: one source — engineersedge.com"
+   "lengths: (320 and 360, as Misumi and ISO 2491 — fasten.it writes 315 / 355); 36 × 20: one source — engineersedge.com",
+   "key chamfer s (45°): calibr.pro (Table 3) and the table of ISO/R 773:1969 (read, not linked) — the same five ranges, read 2026-12-12"
   ],
   "usedBy": [
+   "key-din-6885",
    "shaft"
   ]
  },

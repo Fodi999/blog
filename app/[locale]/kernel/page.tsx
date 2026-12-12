@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DirectContacts } from '@/components/DirectContacts';
-import { Protocol, SpecList } from '@/components/drawing';
+import { MindReport, Protocol, SpecList } from '@/components/drawing';
 import { LeadForm } from '@/components/LeadForm';
 import { PageHero, SectionHeading } from '@/components/sections';
 import { fill, getDict, isLocale } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
-import { statusValues } from '@/lib/statusText';
+import { mindValues, statusValues } from '@/lib/statusText';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -53,6 +53,13 @@ export default async function KernelPage({ params }: { params: Promise<{ locale:
         <SectionHeading id="protocol-title" title={t.protocol.title} lead={fill(t.protocol.lead, v)} />
         <div className="mt-10">
           <Protocol locale={locale} t={t} />
+        </div>
+      </section>
+
+      <section id="model" aria-labelledby="model-title" className="content-frame mt-16 scroll-mt-24 border-t-2 border-on-ink/45 pt-8">
+        <SectionHeading id="model-title" title={t.mind.title} lead={fill(t.mind.lead, mindValues(locale))} />
+        <div className="mt-10">
+          <MindReport locale={locale} t={t} />
         </div>
       </section>
 

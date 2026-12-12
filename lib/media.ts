@@ -14,3 +14,16 @@ export const shots: Record<'hero' | 'library' | 'words' | 'tree' | 'sketch' | 'c
 };
 
 export type ShotId = keyof typeof shots;
+
+/** The Monge chat of 0.15.235 (12.12.2026, test window, full screen, English interface, tasks typed in English):
+    the window cropped to the part and the chat. `words` — a part by words and a question about its mass,
+    `drawing` — the material and a drawing sheet in the chat, `library` — the ISO 4017 table and a bearing built
+    by the kernel, `abilities` — the answer to «what can you do?». */
+export const chatShots: Record<'words' | 'drawing' | 'library' | 'abilities', { src: string; w: number; h: number }> = {
+  words: { src: '/media/monge-chat-words.webp', w: 1600, h: 1249 },
+  drawing: { src: '/media/monge-chat-drawing.webp', w: 1600, h: 1249 },
+  library: { src: '/media/monge-chat-library.webp', w: 1600, h: 1249 },
+  abilities: { src: '/media/monge-chat-abilities.webp', w: 1600, h: 1249 },
+};
+
+export type ChatShotId = keyof typeof chatShots;

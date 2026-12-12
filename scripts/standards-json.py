@@ -1,6 +1,7 @@
 # Writes data/standards.json from a dump of the Monge standards registry (every table of geometry_engine::standards).
-# Dump: in a Monge window run  `let all = parse_json(`{"a":${fastener_table("")}}`).a; ...`  (see README, «Таблицы стандартов»)
-# and save the JSON array of fastener_table(id) for every id as <dir>/standards.json.
+# Dump: in the Monge repository  `cargo run --release -p geometry_engine --example standards_json -- <dir>/standards.json`
+# (the JSON array of every table; see README, «Таблицы стандартов»). Write to a new file and carry over only the tables
+# that changed: sources of the others were tidied by hand.
 # Usage: python3 scripts/standards-json.py <dir with standards.json> data/standards.json
 # Source links are cut to site names: links to copies of standard texts are never published.
 import json, re, sys
@@ -15,7 +16,7 @@ fam = {
 used = {
  'washer-iso-7089': ['ISO 7089'], 'nut-iso-4032': ['ISO 4032', 'ISO 261'], 'bolt-iso-4017': ['ISO 4017', 'ISO 261'],
  'screw-iso-4762': ['ISO 4762', 'ISO 261'], 'bolt-joint-iso-4017': ['ISO 4017', 'ISO 7089', 'ISO 4032', 'ISO 273', 'ISO 261'],
- 'bearing-iso-15': ['ISO 15', 'DIN 5418', 'ISO 492'], 'lock-nut-din-981': ['DIN 981', 'DIN 5406', 'ISO 261 fine'],
+ 'bearing-iso-15': ['ISO 15', 'DIN 5418', 'ISO 492'], 'lock-nut-din-981': ['DIN 981', 'DIN 5406', 'ISO 261 fine'], 'tab-washer-din-5406': ['DIN 5406', 'DIN 981'], 'key-din-6885': ['DIN 6885'],
  'shaft': ['ISO 286', 'DIN 471', 'DIN 509', 'DIN 6885', 'ISO 261', 'ISO 261 fine'],
  'rebar-en-10080': ['EN 10080', 'EN 10080 ribs', 'EN 1992-1-1 C.1', 'EN 1992-1-1 8.1N', 'EN 1992-1-1 8.5'],
 }

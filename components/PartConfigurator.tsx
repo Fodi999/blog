@@ -45,8 +45,9 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
   const router = useRouter();
   const [pid, setPid] = useState(pageId && pages.some((p) => p.id === pageId) ? pageId : pages[0].id);
   const page = pages.find((p) => p.id === pid) ?? pages[0];
-  // opens on the real thread (the print option is chosen on purpose), else the last option
-  const first = (p: DlPage) => (p.options.find((o) => o.id === 'exact') ?? p.options.filter((o) => o.id !== 'print').pop() ?? p.options[0]).id;
+  // opens on the real thread (the print option is chosen on purpose), a key on its form A (the size's picture), else the
+  // last option
+  const first = (p: DlPage) => (p.options.find((o) => o.id === 'exact' || o.id === 'a') ?? p.options.filter((o) => o.id !== 'print').pop() ?? p.options[0]).id;
   const [oid, setOid] = useState(first(page));
   // a link to one option (?option=exact — the catalogue's url of a model) opens on it
   useEffect(() => {

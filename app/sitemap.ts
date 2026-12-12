@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = ['', '/kernel', '/about', '/library', '/library/standards', '/library/print', '/library/textures', ...lattices, '/download', '/contact', '/privacy', '/license', '/developers', '/mcp', '/terms'];
   const items = await getItems();
   const paths = [...pages.map((p) => ({ p, d: undefined as string | undefined })), ...items.map((i) => ({ p: `/library/${i.slug}`, d: i.updated })), ...standards.map((s) => ({ p: `/library/standards/${s.slug}`, d: s.checked ?? undefined })), ...textures.map((x) => ({ p: `/library/textures/${x.slug}`, d: undefined as string | undefined })),
-    ...allPages().map(({ slug, page }) => ({ p: `/library/${slug}/${page.id}`, d: downloadsOf(slug)?.checked }))];
+    ...allPages().map(({ slug, page }) => ({ p: `/library/${slug}/${page.id}`, d: page.checked ?? downloadsOf(slug)?.checked }))];
   return paths.flatMap(({ p, d }) =>
     locales.map((locale) => ({
       url: `${SITE_URL}/${locale}${p}`,
