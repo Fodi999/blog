@@ -213,6 +213,7 @@ export function TexturePreview({ normal, roughness, colour, base, metal, tileMm,
           <button type="button" className={btn(shape === 'ball')} aria-pressed={shape === 'ball'} onClick={() => pick('ball')}>
             {labels.ball}
           </button>
+          {' '}
           <button type="button" className={btn(shape === 'plate')} aria-pressed={shape === 'plate'} onClick={() => pick('plate')}>
             {labels.plate}
           </button>

@@ -31,6 +31,7 @@ export function DirectContacts({ t, className = '' }: { t: Dict['contacts']; cla
   return (
     <div className={className}>
       <p className="text-[15px] text-on-ink-muted">{t.title}</p>
+      {' '}
       <ul className="mt-3 flex flex-wrap gap-3">
         {links.map((l) => (
           <li key={l.href}>

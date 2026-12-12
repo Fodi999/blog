@@ -7,6 +7,7 @@ import { LiveStats, Presence } from '@/components/LiveStats';
 import { Logo } from '@/components/Logo';
 import { siteButtonVariants } from '@/components/site/Button';
 import { localeNames, locales, localPath, type Dict, type Locale } from '@/lib/i18n';
+import { spaced } from '@/lib/spaced';
 
 type Props = { locale: Locale; nav: Dict['nav']; live: Dict['live'] };
 
@@ -67,7 +68,7 @@ export function Header({ locale, nav, live }: Props) {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {links.map((l) => (
+          {spaced(links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -78,14 +79,14 @@ export function Header({ locale, nav, live }: Props) {
             >
               {l.label}
             </Link>
-          ))}
+          )))}
         </nav>
 
         <div className="flex items-center gap-2">
           <Presence />
           <LiveStats locale={locale} t={live} compact className="mr-2 hidden xl:flex" />
           <div className="hidden items-center gap-0.5 sm:flex" aria-label={nav.language}>
-            {locales.map((l) => (
+            {spaced(locales.map((l) => (
               <Link
                 key={l}
                 href={switchLocale(pathname, l)}
@@ -97,8 +98,9 @@ export function Header({ locale, nav, live }: Props) {
               >
                 {l}
               </Link>
-            ))}
+            )))}
           </div>
+          {' '}
           <Link href={beta} className={`${siteButtonVariants({ variant: 'primary', size: 'sm' })} max-sm:hidden!`} data-ga-event="cta_header">
             {nav.cta}
           </Link>
@@ -127,14 +129,14 @@ export function Header({ locale, nav, live }: Props) {
         hidden={!open}
       >
         <nav aria-label="Mobile" className="content-frame flex flex-col py-3">
-          {links.map((l) => (
+          {spaced(links.map((l) => (
             <Link key={l.href} href={l.href} className="border-b border-hairline-ink py-3.5 text-[18px] font-medium text-on-ink">
               {l.label}
             </Link>
-          ))}
+          )))}
           <div className="flex items-center justify-between gap-3 pt-4">
             <div className="flex gap-1">
-              {locales.map((l) => (
+              {spaced(locales.map((l) => (
                 <Link
                   key={l}
                   href={switchLocale(pathname, l)}
@@ -143,8 +145,9 @@ export function Header({ locale, nav, live }: Props) {
                 >
                   {l}
                 </Link>
-              ))}
+              )))}
             </div>
+            {' '}
             <Link href={beta} className={siteButtonVariants({ variant: 'primary', size: 'sm' })}>
               {nav.cta}
             </Link>

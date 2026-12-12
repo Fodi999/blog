@@ -48,8 +48,10 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
                 {p.icon}
                 <h2 className="font-display text-[26px] font-semibold">{p.title}</h2>
               </span>
+              {' '}
               <span className={`text-[14px] ${p.first ? 'text-signal' : 'text-on-ink-muted'}`}>{p.state}</span>
             </div>
+            {' '}
             <p className="mt-5 text-[16px] leading-relaxed text-on-ink-muted">{p.text}</p>
           </div>
         ))}
@@ -57,6 +59,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
 
       <section className="content-frame mt-10">
         <h2 className="text-[15px] font-medium text-on-ink-muted">{d.reqTitle}</h2>
+        {' '}
         <ul className="mt-3 grid border-t border-hairline-ink-strong sm:grid-cols-3">
           {d.req.map((r) => (
             <li key={r} className="border-b border-hairline-ink-strong py-3.5 text-[16px] text-on-ink sm:pr-6">
@@ -72,6 +75,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
             <SectionHeading id="beta-title" title={d.formTitle} lead={t.updates.text} />
             <DirectContacts t={t.contacts} className="mt-8" />
           </div>
+          {' '}
           <div className="border-2 border-on-ink/45 p-6 md:p-8">
             <LeadForm locale={locale} t={t.form} beta context="download" />
           </div>

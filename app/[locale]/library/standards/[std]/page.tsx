@@ -60,11 +60,14 @@ export default async function StandardPage({ params }: { params: Promise<{ local
         <Link href={localPath(locale, '/library/standards')} className="inline-flex items-center gap-2 text-[14px] text-on-ink-muted transition-colors hover:text-on-ink">
           ← {t.standards.back}
         </Link>
+        {' '}
         <div className="mt-6 animate-reveal">
           <Eyebrow>{t.library.families[s.family]}</Eyebrow>
+          {' '}
           <h1 className="mt-3 font-display text-[clamp(34px,4.6vw,58px)] leading-[1.02] font-semibold tracking-[-.01em] text-balance text-on-ink">
             <span className="text-steel">{s.id}</span> <span className="block text-[.6em] leading-tight text-on-ink">{standardTitle(s, locale)}</span>
           </h1>
+          {' '}
           <p className="mt-4 max-w-[80ch] text-[15px] leading-relaxed text-on-ink-muted">{standardIntro(s, locale)}</p>
         </div>
 
@@ -77,6 +80,7 @@ export default async function StandardPage({ params }: { params: Promise<{ local
           ].map(([k, v]) => (
             <div key={k} className="bg-ink px-4 py-3">
               <dt className="text-[12.5px] text-on-ink-muted">{k}</dt>
+              {' '}
               <dd className="mt-1 font-mono text-[15px] text-on-ink tabular-nums">{v}</dd>
             </div>
           ))}
@@ -85,6 +89,7 @@ export default async function StandardPage({ params }: { params: Promise<{ local
 
       <section aria-label={s.id} className="content-frame mt-10">
         <p className="mb-3 text-[13px] text-on-ink-muted">{t.standards.unitsNote}</p>
+        {' '}
         <div className="overflow-x-auto rounded-xl border border-hairline-ink-strong">
           <table className="w-full border-collapse text-left font-mono text-[13px] tabular-nums">
             <thead className="sticky top-0 bg-ink-3">
@@ -94,7 +99,7 @@ export default async function StandardPage({ params }: { params: Promise<{ local
                   return (
                     <th key={c} scope="col" className="px-3 py-2.5 align-bottom font-medium whitespace-nowrap text-on-ink">
                       {columnLabel(c) || ' '}
-                      {unit ? <span className="ml-1 font-normal text-on-ink-muted">{unit}</span> : null}
+                      {unit ? <>{' '}<span className="font-normal text-on-ink-muted">{unit}</span></> : null}
                     </th>
                   );
                 })}
@@ -140,7 +145,9 @@ export default async function StandardPage({ params }: { params: Promise<{ local
           <h2 id="drawings-title" className="font-display text-[22px] font-semibold text-on-ink">
             {t.standards.drawings}
           </h2>
+          {' '}
           <p className="mt-3 max-w-[80ch] text-[14.5px] leading-relaxed text-on-ink-muted">{t.standards.drawingsLead}</p>
+          {' '}
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             {sheets.map((d) => {
               const name = fill(t.standards.drawingOf, { form: d.form, size: d.size.split('x').map((v) => formatCell(locale, Number(v))).join(' × ') });
@@ -150,12 +157,15 @@ export default async function StandardPage({ params }: { params: Promise<{ local
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={d.svg} alt={`${s.id} — ${name}`} width={d.width} height={d.height} loading="lazy" className="block h-auto w-full" />
                   </a>
+                  {' '}
                   <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                     <span className="text-[14.5px] text-on-ink">{name}</span>
+                    {' '}
                     <span className="flex gap-2">
                       <a href={d.svg} className="rounded-full border border-hairline-ink-strong px-3.5 py-1.5 font-mono text-[12.5px] text-on-ink-muted transition-colors hover:border-steel hover:text-steel">
                         {t.standards.openSvg}
                       </a>
+                      {' '}
                       <a href={d.pdf} download rel="nofollow" className="rounded-full border border-steel px-3.5 py-1.5 font-mono text-[12.5px] text-steel transition-colors hover:bg-steel/10">
                         {t.standards.downloadPdf}
                       </a>
@@ -165,8 +175,10 @@ export default async function StandardPage({ params }: { params: Promise<{ local
               );
             })}
           </div>
+          {' '}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-hairline-ink-strong bg-ink-2 px-5 py-4">
             <p className="max-w-[70ch] text-[14.5px] leading-relaxed text-on-ink-muted">{t.standards.drawingsCta}</p>
+            {' '}
             <Link href={`${localPath(locale, '/download')}#beta`} className={siteButtonVariants({ variant: 'primary' })} data-ga-event="cta_standard_drawing">
               {t.nav.cta}
             </Link>
@@ -177,20 +189,25 @@ export default async function StandardPage({ params }: { params: Promise<{ local
       <section className="content-frame mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 className="font-display text-[22px] font-semibold text-on-ink">{t.standards.sources}</h2>
+          {' '}
           <ol className="mt-4 border-t border-hairline-ink-strong">
             {s.sources.map((src, i) => (
               <li key={i} className="flex gap-4 border-b border-hairline-ink-strong py-3 text-[14.5px] leading-snug text-on-ink-muted">
                 <span className="font-mono text-[12px] text-steel">{i + 1}</span>
+                {' '}
                 {src}
               </li>
             ))}
           </ol>
+          {' '}
           <p className="mt-5 text-[13px] leading-relaxed text-on-ink-muted">{t.standards.notice}</p>
         </div>
+        {' '}
         <div className="grid content-start gap-8">
           {items.length ? (
             <div>
               <h2 className="font-display text-[22px] font-semibold text-on-ink">{t.standards.usedBy}</h2>
+              {' '}
               <ul className="mt-4 grid gap-2">
                 {items.map((i) => (
                   <li key={i.slug}>
@@ -207,6 +224,7 @@ export default async function StandardPage({ params }: { params: Promise<{ local
           {siblings.length ? (
             <div>
               <h2 className="font-display text-[22px] font-semibold text-on-ink">{t.library.families[s.family]}</h2>
+              {' '}
               <ul className="mt-4 flex flex-wrap gap-2">
                 {siblings.map((x) => (
                   <li key={x.id}>

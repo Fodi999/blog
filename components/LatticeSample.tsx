@@ -59,6 +59,7 @@ export function LatticeSample({ sample, name, locale, t }: { sample: Sample | un
             {facts.map(([k, v]) => (
               <div key={k} className="bg-ink/90 px-3 py-2.5">
                 <dt className="text-[12px] text-on-ink-muted">{k}</dt>
+                {' '}
                 <dd className="mt-0.5 font-mono text-[13.5px] text-on-ink">{v}</dd>
               </div>
             ))}
@@ -70,6 +71,7 @@ export function LatticeSample({ sample, name, locale, t }: { sample: Sample | un
                   <span className="font-mono text-[13px] text-on-ink">
                     {f.format.toUpperCase()} · {size(f.bytes)}
                   </span>
+                  {' '}
                   <a href={fileUrl(f.key, true)} download className="text-[13px] font-semibold text-signal hover:underline">
                     {s.download} {f.format.toUpperCase()}
                   </a>

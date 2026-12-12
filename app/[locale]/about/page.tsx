@@ -56,25 +56,31 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ),
           )}
         </div>
+        {' '}
         <aside>
           <figure className="mb-8 overflow-hidden rounded-xl border border-hairline-ink-strong bg-bone">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={PHOTO} alt={a.photo} width={720} height={960} decoding="async" className="aspect-[3/4] w-full object-cover" />
           </figure>
+          {' '}
           <SpecList items={a.facts} />
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={`mailto:${EMAIL}`} className={siteButtonVariants({ variant: 'primary' })} data-ga-event="email_developer">
               {a.write}: {EMAIL}
             </a>
+            {' '}
             <Link href={localPath(locale, '/contact?kind=other')} className={siteButtonVariants({ variant: 'ghost' })}>
               {t.nav.contact}
             </Link>
+            {' '}
             <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className={siteButtonVariants({ variant: 'quiet-light' })}>
               {a.youtube}
             </a>
+            {' '}
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={siteButtonVariants({ variant: 'quiet-light' })}>
               Instagram
             </a>
+            {' '}
             <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className={siteButtonVariants({ variant: 'quiet-light' })}>
               Telegram
             </a>

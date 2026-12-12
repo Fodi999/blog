@@ -45,6 +45,7 @@ export function LibrarySearch({ locale, t }: { locale: Locale; t: Labels }) {
       <label htmlFor="lib-search" className="sr-only">
         {t.label}
       </label>
+      {' '}
       <div className="relative">
         <input
           id="lib-search"
@@ -57,6 +58,7 @@ export function LibrarySearch({ locale, t }: { locale: Locale; t: Labels }) {
         />
         {busy ? <span className="absolute top-1/2 right-4 size-2 -translate-y-1/2 animate-ping rounded-full bg-signal" aria-hidden="true" /> : null}
       </div>
+      {' '}
       <p className="mt-2 flex flex-wrap gap-2 text-[12.5px] text-on-ink-muted">
         {t.examples.map((x) => (
           <button key={x} type="button" onClick={() => setQ(x)} className="rounded-full border border-hairline-ink px-2.5 py-0.5 font-mono hover:border-signal hover:text-on-ink">
@@ -69,6 +71,7 @@ export function LibrarySearch({ locale, t }: { locale: Locale; t: Labels }) {
           <p className={`text-[14px] ${a.match === 'exact' ? 'text-signal' : 'text-[#ffb648]'}`}>
             {a.match === 'exact' ? `${t.found}: ${a.total}` : a.results.length ? t.nearest : t.none}
           </p>
+          {' '}
           <ul className="mt-3 grid gap-2">
             {a.results.map((h) => (
               <li key={h.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-hairline-ink bg-ink px-3 py-2">
@@ -78,6 +81,7 @@ export function LibrarySearch({ locale, t }: { locale: Locale; t: Labels }) {
                   {h.name}
                   {h.differs ? <span className="block text-[12px] text-[#ffb648]">≠ {h.differs.join('; ')}</span> : null}
                 </Link>
+                {' '}
                 <span className="flex flex-wrap gap-1.5">
                   {h.files.map((f) => (
                     <a key={f.format} href={f.download_url} download className="rounded-md border border-hairline-ink-strong px-2 py-0.5 font-mono text-[11.5px] text-on-ink-muted uppercase hover:border-signal hover:text-on-ink" title={nf(f.bytes)}>

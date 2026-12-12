@@ -27,6 +27,7 @@ export function Faq({ t }: { t: Dict['faq'] }) {
               +
             </span>
           </summary>
+          {' '}
           <p className="max-w-[68ch] pb-6 text-[16px] leading-relaxed text-on-ink-muted">{item.a}</p>
         </details>
       ))}

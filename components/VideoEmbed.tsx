@@ -38,11 +38,13 @@ export function VideoEmbed({ id, title, meta, playLabel }: Props) {
         >
           <span className="blueprint absolute inset-0 opacity-70" aria-hidden="true" />
           <span className="relative text-[14px] text-on-ink-muted">{meta}</span>
+          {' '}
           <span className="relative grid size-20 place-items-center self-center rounded-full bg-signal text-ink transition-transform duration-hover group-hover:scale-105 md:size-24">
             <svg viewBox="0 0 24 24" className="ml-1 size-9" fill="currentColor" aria-hidden="true">
               <path d="M7 4.5v15l13-7.5z" />
             </svg>
           </span>
+          {' '}
           <span className="relative max-w-[26ch] font-display text-[clamp(24px,3vw,38px)] leading-[1.05] font-semibold text-on-ink">{title}</span>
         </button>
       )}

@@ -67,6 +67,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         {c.sections.map((s) => (
           <section key={s.title}>
             <h2>{s.title}</h2>
+            {' '}
             <p>{s.body}</p>
           </section>
         ))}

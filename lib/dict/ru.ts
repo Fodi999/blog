@@ -327,6 +327,7 @@ export const ru = {
       allSizes: 'Все размеры',
       dims: 'Размеры по стандарту',
       other: 'Другие варианты',
+      full: 'Полная таблица с примечаниями и источниками',
       pageTitle: '{name} {size} — {formats}',
       // the formats the size has (the kernel exporter writes no 3MF yet): «STEP, STL и GLB»
       and: 'и',

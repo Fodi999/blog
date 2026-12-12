@@ -47,10 +47,12 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
       <PageHero eyebrow="Monge Catalog API · v1" title={d.title} lead={d.lead} />
       <section className="content-frame">
         <h2 className={h2}>{d.endpoints}</h2>
+        {' '}
         <ul className="mt-5 grid gap-3">
           {endpoints.map(([sig, , href]) => (
             <li key={sig} className="grid gap-1.5">
               <code className="font-mono text-[13.5px] text-steel">{sig}</code>
+              {' '}
               <a href={href} className={`${code} hover:border-signal`}>
                 {href}
               </a>
@@ -58,14 +60,19 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
           ))}
         </ul>
       </section>
+      {' '}
       <section className={section}>
         <h2 className={h2}>{d.query}</h2>
+        {' '}
         <p className={p}>{d.queryText}</p>
       </section>
+      {' '}
       <section className={section}>
         <h2 className={h2}>{d.match}</h2>
+        {' '}
         <div className="grid gap-3">
           <p className={p}>{d.matchText}</p>
+          {' '}
           <pre className={code}>{`GET /api/v1/models?q=ISO 4017 M12x60 real thread STEP
 {
   "match": "exact",
@@ -86,28 +93,39 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
 }`}</pre>
         </div>
       </section>
+      {' '}
       <section className={section}>
         <h2 className={h2}>{d.record}</h2>
+        {' '}
         <p className={p}>{d.recordText}</p>
       </section>
+      {' '}
       <section className={section}>
         <h2 className={h2}>{d.checks}</h2>
+        {' '}
         <p className={p}>{d.checksText}</p>
       </section>
+      {' '}
       <section className={section}>
         <h2 className={h2}>{d.files}</h2>
+        {' '}
         <div className="grid gap-3">
           <p className={p}>{d.filesText}</p>
+          {' '}
           <pre className={code}>{`curl -I  ${SITE_URL}/api/files/downloads/bolt-iso-4017/m12-x-60/exact/bolt-iso-4017-m12-x-60-exact.step
 curl -OJ "${SITE_URL}/api/files/downloads/bolt-iso-4017/m12-x-60/exact/bolt-iso-4017-m12-x-60-exact.step?download=1"`}</pre>
         </div>
       </section>
+      {' '}
       <section className={section}>
         <h2 className={h2}>{d.limits}</h2>
+        {' '}
         <p className={p}>{d.limitsText}</p>
       </section>
+      {' '}
       <section className={section}>
         <h2 className={h2}>{d.ai}</h2>
+        {' '}
         <p className={p}>
           {d.aiText}{' '}
           <a href="/llms.txt" className="text-on-ink underline underline-offset-2 hover:text-signal">

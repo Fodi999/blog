@@ -15,8 +15,10 @@ export function StandardsFamilies({ locale, t }: { locale: Locale; t: Dict }) {
               <h3 id={`family-${f}`} className="font-display text-[21px] font-semibold text-on-ink">
                 {t.library.families[f]}
               </h3>
+              {' '}
               <span className="font-mono text-[12px] text-on-ink-muted">{list.length}</span>
             </div>
+            {' '}
             <ul className="mt-4 border-t border-hairline-ink">
               {list.map((s) => (
                 <li key={s.id} className="border-b border-hairline-ink">
@@ -25,7 +27,9 @@ export function StandardsFamilies({ locale, t }: { locale: Locale; t: Dict }) {
                     className="group grid grid-cols-[minmax(116px,auto)_1fr_auto] items-baseline gap-x-4 py-3 transition-colors hover:bg-white/[.03]"
                   >
                     <span className="font-mono text-[13px] whitespace-nowrap text-steel">{s.id}</span>
+                    {' '}
                     <span className="text-[14.5px] leading-snug text-on-ink group-hover:text-on-ink">{standardTitle(s, locale)}</span>
+                    {' '}
                     <span className="font-mono text-[12px] whitespace-nowrap text-on-ink-muted tabular-nums">
                       {fmtNum(locale, s.rows.length)} {t.standards.rows}
                     </span>

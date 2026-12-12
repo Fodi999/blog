@@ -5,6 +5,7 @@ import { DemoBadge } from '@/components/DemoBadge';
 import { LatticeSample } from '@/components/LatticeSample';
 import { LatticeWindow } from '@/components/LatticeWindow';
 import type { Dict, Locale } from '@/lib/i18n';
+import { spaced } from '@/lib/spaced';
 import {
   BUILD_NAMES,
   FAMILIES,
@@ -103,11 +104,13 @@ function Dash({ label }: { label: string }) {
 function Lines({ items }: { items: string[] }) {
   return (
     <span className="grid gap-0.5">
-      {items.map((x, i) => (
-        <span key={i} className="block whitespace-nowrap">
-          {x}
-        </span>
-      ))}
+      {spaced(
+        items.map((x, i) => (
+          <span key={i} className="block whitespace-nowrap">
+            {x}
+          </span>
+        )),
+      )}
     </span>
   );
 }
@@ -188,6 +191,7 @@ function Passport({ t, f, locale, kind, row, build, cellMm, profileAngle, profil
       <tr key={r.key} className="border-t border-hairline-ink">
         <th scope="row" className="px-3 py-2.5 align-top font-normal md:px-4">
           <span className="block text-on-ink">{name}</span>
+          {' '}
           <span className="mt-0.5 block text-[12px] leading-snug text-on-ink-muted">{fill(def, { meaning: t.meanings[kind.wall_meaning] })}</span>
         </th>
         <td className={cellCls}>{r.cells}</td>
@@ -285,8 +289,11 @@ function CriterionCard({ c, t, f, profile }: { c: Criterion; t: T; f: Fmt; profi
       </div>
       <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px]">
         <dt className="text-on-ink-muted">{t.verdict.measured}</dt>
+        {' '}
         <dd className="font-mono text-on-ink">{c.measured ? f.measured(c.measured) : '—'}</dd>
+        {' '}
         <dt className="text-on-ink-muted">{t.verdict.limit}</dt>
+        {' '}
         <dd className="text-on-ink">{limitText}</dd>
       </dl>
       <p className="mt-2 text-[13px] leading-snug text-on-ink-muted">{fill(t.verdict.why[c.why], values)}</p>
@@ -502,6 +509,7 @@ export function LatticeExplorer({ locale, t }: { locale: Locale; t: T }) {
             <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-[13px] text-on-ink-muted" aria-hidden="true">
               {inMm ? t.units.mm : 'τ'}
             </span>
+            {' '}
             <span id={id('wall-unit')} className="sr-only">
               {inMm ? t.explorer.wallMm : t.explorer.wallShare}
             </span>

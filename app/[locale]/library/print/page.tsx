@@ -54,8 +54,10 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
           {stats.map(([n, label]) => (
             <div key={label} className="bg-ink/90 px-5 py-4">
               <dt className="sr-only">{label}</dt>
+              {' '}
               <dd>
                 <span className="block font-mono text-[30px] leading-none font-medium text-on-ink tabular-nums">{n}</span>
+                {' '}
                 <span className="mt-2 block text-[13.5px] leading-snug text-on-ink-muted">{label}</span>
               </dd>
             </div>
@@ -67,15 +69,19 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
         <h2 id="how-title" className="font-display text-[clamp(28px,3.4vw,40px)] font-semibold text-on-ink">
           {p.howTitle}
         </h2>
+        {' '}
         <ol className="mt-6 grid gap-5 md:grid-cols-3">
           {p.how.map(([title, body], i) => (
             <li key={title} className="rounded-xl border border-hairline-ink-strong bg-ink-2/70 p-5">
               <span className="font-mono text-[12px] text-steel">0{i + 1}</span>
+              {' '}
               <h3 className="mt-2 font-display text-[20px] font-semibold text-on-ink">{title}</h3>
+              {' '}
               <p className="mt-2 text-[14.5px] leading-relaxed text-on-ink-muted">{body}</p>
             </li>
           ))}
         </ol>
+        {' '}
         <p className="mt-5 max-w-3xl text-[13.5px] text-on-ink-muted">{p.note}</p>
       </section>
 
@@ -84,6 +90,7 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
           <h2 id="list-title" className="font-display text-[clamp(26px,3vw,36px)] font-semibold text-on-ink">
             {p.listTitle}
           </h2>
+          {' '}
           <ul className="flex flex-wrap gap-4 text-[13px] text-on-ink-muted">
             {(['clean', 'support', 'thin'] as Mark[]).map((m) => (
               <li key={m} className="flex items-center gap-2">
@@ -93,6 +100,7 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
             ))}
           </ul>
         </div>
+        {' '}
         <div className="mt-6 grid gap-6">
           {parts.map(({ item, pages }) => (
             <section key={item.slug} aria-label={item.title[locale]} className="rounded-xl border border-hairline-ink-strong bg-ink-2/60 p-5">
@@ -102,8 +110,10 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
                 <Link href={localPath(locale, `/library/${item.slug}`)} className="font-display text-[20px] font-semibold text-on-ink hover:text-signal">
                   {item.title[locale]}
                 </Link>
+                {' '}
                 <span className="font-mono text-[12px] text-on-ink-muted">{pages.length}</span>
               </div>
+              {' '}
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {pages.map(({ pg, mark }) => (
                   <li key={pg.id}>

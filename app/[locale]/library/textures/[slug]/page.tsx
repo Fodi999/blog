@@ -48,9 +48,11 @@ export default async function TexturePage({ params }: { params: Promise<{ locale
           <Link href={localPath(locale, '/library/textures')} className="text-[14px] text-on-ink-muted hover:text-signal">
             ← {p.title}
           </Link>
+          {' '}
           <div className="mt-6">
             <Eyebrow>{tx.slug}</Eyebrow>
           </div>
+          {' '}
           <h1 className="mt-3 font-display text-[clamp(36px,5vw,64px)] leading-[1.02] font-semibold text-on-ink">{tx.name}</h1>
           {tx.finish ? <p className="mt-4 max-w-[70ch] text-[17px] leading-relaxed text-on-ink-muted">{tx.finish[locale]}</p> : null}
         </div>
@@ -74,35 +76,43 @@ export default async function TexturePage({ params }: { params: Promise<{ locale
 
         <div>
           <h2 className="font-display text-[24px] font-semibold text-on-ink">{p.download}</h2>
+          {' '}
           <p className="mt-1 text-[13.5px] text-on-ink-muted">{tx.colour ? p.filesColour : p.files}</p>
+          {' '}
           <ul className="mt-5 grid gap-3">
             {tx.files.map((f) => (
               <li key={f.res} className="rounded-xl border border-hairline-ink-strong bg-ink-2/60 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span>
                     <span className="font-mono text-[18px] font-medium text-on-ink">{f.res.toUpperCase()}</span>
+                    {' '}
                     <span className="ml-2 font-mono text-[12.5px] text-on-ink-muted">
                       {f.px} × {f.px} px · {fmtBytes(f.bytes)}
                     </span>
                   </span>
+                  {' '}
                   <a href={fileUrl(f.key, true)} download className={siteButtonVariants({ variant: 'primary' })}>
                     {p.download} ZIP
                   </a>
                 </div>
+                {' '}
                 <p className="mt-2 font-mono text-[11px] break-all text-on-ink-muted">
                   {p.sha} {f.sha256}
                 </p>
               </li>
             ))}
           </ul>
+          {' '}
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline-ink-strong bg-hairline-ink-strong">
             {facts.map(([k, v]) => (
               <div key={k} className="bg-ink/90 px-4 py-3">
                 <dt className="text-[12.5px] text-on-ink-muted">{k}</dt>
+                {' '}
                 <dd className="mt-1 font-mono text-[14px] text-on-ink">{v}</dd>
               </div>
             ))}
           </dl>
+          {' '}
           <p className="mt-5 text-[13.5px] text-on-ink-muted">
             {p.licence}{' '}
             <Link href={localPath(locale, '/license')} className="text-on-ink underline-offset-4 hover:text-signal hover:underline">
@@ -131,6 +141,7 @@ export default async function TexturePage({ params }: { params: Promise<{ locale
       <section className="content-frame mt-16 grid gap-10 lg:grid-cols-2">
         <div>
           <h2 className="font-display text-[24px] font-semibold text-on-ink">{p.measured}</h2>
+          {' '}
           <div className="mt-5 overflow-x-auto rounded-xl border border-hairline-ink-strong">
             <table className="w-full text-left text-[13.5px]">
               <thead className="bg-ink-2/80 text-on-ink-muted">
@@ -156,8 +167,10 @@ export default async function TexturePage({ params }: { params: Promise<{ locale
             </table>
           </div>
         </div>
+        {' '}
         <div>
           <h2 className="font-display text-[24px] font-semibold text-on-ink">{p.honestTitle}</h2>
+          {' '}
           <ul className="mt-5 grid gap-3">
             {p.honest.map((line) => (
               <li key={line} className="flex gap-3 text-[14.5px] leading-relaxed text-on-ink-muted">

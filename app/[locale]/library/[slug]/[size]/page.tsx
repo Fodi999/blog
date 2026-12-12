@@ -151,7 +151,9 @@ export default async function SizePage({ params }: { params: Promise<Params> }) 
           <Link href={localPath(locale, '/library')} className="hover:text-on-ink">
             {t.nav.library}
           </Link>
+          {' '}
           <span aria-hidden="true">/</span>
+          {' '}
           <Link href={localPath(locale, `/library/${slug}`)} className="hover:text-on-ink">
             {item.title[locale]}
           </Link>
@@ -172,14 +174,17 @@ export default async function SizePage({ params }: { params: Promise<Params> }) 
           licence={{ href: localPath(locale, '/license'), label: t.license.title, note: t.license.note }}
         >
           <Eyebrow>{t.library.categories[item.category]}</Eyebrow>
+          {' '}
           <h1 className="mt-4 font-display text-[clamp(30px,3.8vw,46px)] leading-[1.05] font-semibold tracking-[-.02em] text-balance text-on-ink">
             {name} <span className="text-steel">{label}</span>
           </h1>
+          {' '}
           <p className="mt-4 text-[15.5px] leading-relaxed text-on-ink-muted">{item.summary[locale]}</p>
           {times ? <p className="mt-2 font-mono text-[12.5px] text-on-ink-muted">↓ {fill(t.live.page, { n: new Intl.NumberFormat(locale).format(times) })}</p> : null}
           {tables.length ? (
             <div className="mt-6">
               <h2 className="text-[13px] font-medium text-on-ink-muted">{t.item.dl.dims}</h2>
+              {' '}
               <div className="mt-2 grid gap-3">
                 {tables.map(({ s, r }) => {
                   const cols = s.columns.filter((c) => !['size', 'name', 'lengths'].includes(c));
@@ -194,7 +199,7 @@ export default async function SizePage({ params }: { params: Promise<Params> }) 
                             {cols.map((c) => (
                               <th key={c} scope="col" className="px-2.5 py-1.5 text-left font-normal whitespace-nowrap text-on-ink-muted">
                                 {columnLabel(c) || c}
-                                {unitOf(s, c) ? <span className="ml-1 opacity-60">{unitOf(s, c)}</span> : null}
+                                {unitOf(s, c) ? <>{' '}<span className="opacity-60">{unitOf(s, c)}</span></> : null}
                               </th>
                             ))}
                           </tr>

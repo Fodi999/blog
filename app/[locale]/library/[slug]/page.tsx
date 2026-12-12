@@ -12,6 +12,7 @@ import { standardById, standardTitle } from '@/lib/standards';
 import { clientPages, downloadsOf, text as dlText } from '@/lib/downloads';
 import { downloadsBySlug } from '@/lib/stats';
 import { PartConfigurator } from '@/components/PartConfigurator';
+import { StandardSizes } from '@/components/StandardSizes';
 
 export const revalidate = 600;
 export const dynamicParams = true;
@@ -40,6 +41,9 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
   const stds = (item.standards ?? []).map(standardById).filter((s) => s !== undefined);
   const dl = downloadsOf(item.slug);
   const times = (await downloadsBySlug())[item.slug] ?? 0;
+  // the table every size of this part is built by (one per part); its whole size table goes on the page
+  const firstPage = dl?.pages.find((p) => p.id === item.defaultPage) ?? dl?.pages[0];
+  const sizeStd = firstPage?.std ? standardById(firstPage.std) : undefined;
 
   const specs: [string, string][] = [
     [t.item.material, item.material[locale]],
@@ -67,7 +71,9 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
   const info = (
     <>
       <Eyebrow>{t.library.categories[item.category]}</Eyebrow>
+      {' '}
       <h1 className="mt-4 font-display text-[clamp(28px,3.6vw,42px)] leading-[1.1] font-semibold tracking-[-.02em] text-balance text-on-ink">{item.title[locale]}</h1>
+      {' '}
       <p className="mt-5 text-[16.5px] leading-relaxed text-on-ink-muted">{item.summary[locale]}</p>
 
       {item.params?.length ? (
@@ -77,10 +83,11 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
               <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
               {t.item.generator}
             </span>
+            {' '}
             {item.configs ? (
               <span className="font-mono text-[12.5px] text-on-ink-muted">
                 {t.item.configs}: <span className="text-on-ink">{item.configs}</span>
-                {times ? <span className="ml-3">↓ {fill(t.live.item, { n: new Intl.NumberFormat(locale).format(times) })}</span> : null}
+                {times ? <span className="ml-2"> ↓ {fill(t.live.item, { n: new Intl.NumberFormat(locale).format(times) })}</span> : null}
               </span>
             ) : null}
           </div>
@@ -91,10 +98,12 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
             </p>
           ) : null}
           <h2 className="mt-5 text-[13px] font-medium text-on-ink-muted">{t.item.params}</h2>
+          {' '}
           <dl className="mt-2 divide-y divide-hairline-ink border-y border-hairline-ink">
             {item.params.map((p) => (
               <div key={p.name.en} className="grid grid-cols-[minmax(110px,.8fr)_1.6fr] gap-4 py-2.5 text-[14px]">
                 <dt className="text-on-ink-muted">{p.name[locale]}</dt>
+                {' '}
                 <dd className="font-mono text-[12.5px] leading-relaxed text-on-ink">{typeof p.values === 'string' ? p.values : p.values[locale]}</dd>
               </div>
             ))}
@@ -102,11 +111,13 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
           {stds.length ? (
             <>
               <h2 className="mt-5 text-[13px] font-medium text-on-ink-muted">{t.item.standards}</h2>
+              {' '}
               <ul className="mt-2 grid gap-1.5">
                 {stds.map((s) => (
                   <li key={s.id}>
                     <Link href={localPath(locale, `/library/standards/${s.slug}`)} className="group flex items-baseline gap-3 text-[14px] leading-snug">
                       <span className="shrink-0 font-mono text-[12.5px] text-steel group-hover:underline">{s.id}</span>
+                      {' '}
                       <span className="text-on-ink-muted group-hover:text-on-ink">{standardTitle(s, locale)}</span>
                     </Link>
                   </li>
@@ -168,6 +179,7 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
                   <img src={item.image} alt={item.title[locale]} className="absolute inset-0 size-full object-contain p-8" />
                 )}
               </div>
+              {' '}
               <p className="mt-3 text-center font-mono text-[11.5px] text-on-ink-muted">{t.item.viewerHint}</p>
             </div>
 
@@ -175,21 +187,25 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
               {info}
 
               <h2 className="mt-9 text-[15px] font-medium text-on-ink-muted">{t.item.specs}</h2>
+              {' '}
               <dl className="mt-3 divide-y divide-hairline-ink-strong border-y-2 border-on-ink/45">
                 {specs.map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-6 py-3.5 text-[15px]">
                     <dt className="text-on-ink-muted">{k}</dt>
+                    {' '}
                     <dd className="text-right text-on-ink">{v}</dd>
                   </div>
                 ))}
               </dl>
 
               <h2 className="mt-9 text-[15px] font-medium text-on-ink-muted">{t.item.downloads}</h2>
+              {' '}
               <ul className="mt-3 border-t-2 border-on-ink/45">
                 {item.files.map((f) => (
                   <li key={f.href} className="flex items-center justify-between gap-4 border-b border-hairline-ink-strong py-3.5">
                     <span className="flex items-center gap-3">
                       <span className="rounded-md border border-hairline-ink-strong px-2 py-0.5 font-mono text-[11px] text-on-ink">{f.format}</span>
+                      {' '}
                       <span className="text-[14px] text-on-ink-muted">{f.format === 'GLB' ? t.item.preview : f.access === 'free' ? t.item.free : t.item.getPro}</span>
                     </span>
                     {f.access === 'free' ? (
@@ -213,15 +229,19 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
         )}
       </section>
 
+      {sizeStd ? <StandardSizes s={sizeStd} locale={locale} title={t.item.dl.dims} unitsNote={t.standards.unitsNote} full={t.item.dl.full} /> : null}
+
       {dl && dl.pages.length > 1 ? (
         <section aria-labelledby="sizes-title" className="content-frame mt-20">
           <h2 id="sizes-title" className="font-display text-[24px] font-semibold text-on-ink">
             {t.item.dl.allSizes} <span className="font-mono text-[14px] font-normal text-on-ink-muted">{dl.pages.length}</span>
           </h2>
+          {' '}
           <div className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
             {Array.from(new Set(dl.pages.map((p) => dlText(p.group, locale)))).map((g) => (
               <div key={g} className="border-t border-hairline-ink pt-3">
                 <h3 className="font-mono text-[13px] text-steel">{g || item.short?.[locale]}</h3>
+                {' '}
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {dl.pages
                     .filter((p) => dlText(p.group, locale) === g)
@@ -242,6 +262,7 @@ export default async function ItemPage({ params }: { params: Promise<{ locale: s
       {related.length > 0 ? (
         <section className="content-frame mt-24">
           <h2 className="font-display text-[24px] font-semibold text-on-ink">{t.item.related}</h2>
+          {' '}
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <LibraryCard key={r.slug} item={r} locale={locale} categoryLabel={t.library.categories[r.category]} openLabel={t.library.open} configsLabel={t.library.configs} />

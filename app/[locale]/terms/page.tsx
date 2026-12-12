@@ -68,12 +68,14 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
         {c.sections.map((s) => (
           <section key={s.title}>
             <h2>{s.title}</h2>
+            {' '}
             <p>{s.body}</p>
           </section>
         ))}
         <p>
           <Link href={localPath(locale, '/license')}>{c.license} →</Link>
         </p>
+        {' '}
         <p className="mt-10 font-mono text-[12px]">2026-11-22</p>
       </article>
     </>

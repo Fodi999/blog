@@ -33,6 +33,7 @@ export default async function KernelPage({ params }: { params: Promise<{ locale:
         <h2 id="what" className={h2}>
           {k.whatTitle}
         </h2>
+        {' '}
         <div className="grid max-w-[68ch] gap-5">
           {k.what.map((p) => (
             <p key={p} className="text-[17px] leading-relaxed text-on-ink">
@@ -46,6 +47,7 @@ export default async function KernelPage({ params }: { params: Promise<{ locale:
         <h2 id="caps" className={h2}>
           {k.capsTitle}
         </h2>
+        {' '}
         <SpecList items={k.caps} />
       </section>
 
@@ -67,6 +69,7 @@ export default async function KernelPage({ params }: { params: Promise<{ locale:
         <h2 id="memory" className={h2}>
           {k.memoryTitle}
         </h2>
+        {' '}
         <p className="max-w-[68ch] text-[17px] leading-relaxed text-on-ink">{fill(k.memory, v)}</p>
       </section>
 
@@ -74,6 +77,7 @@ export default async function KernelPage({ params }: { params: Promise<{ locale:
         <h2 id="limits" className={h2}>
           {k.limitsTitle}
         </h2>
+        {' '}
         <ul className="border-t border-hairline-ink-strong">
           {k.limits.map((l) => (
             <li key={l} className="flex gap-4 border-b border-hairline-ink-strong py-3.5 text-[16px] leading-snug text-on-ink">
@@ -88,6 +92,7 @@ export default async function KernelPage({ params }: { params: Promise<{ locale:
         <h2 id="method" className={h2}>
           {k.methodTitle}
         </h2>
+        {' '}
         <div className="grid max-w-[68ch] gap-4">
           {k.method.map((m) => (
             <p key={m} className="text-[16.5px] leading-relaxed text-on-ink-muted">
@@ -103,6 +108,7 @@ export default async function KernelPage({ params }: { params: Promise<{ locale:
             <SectionHeading id="beta-title" title={t.updates.title} lead={t.updates.text} />
             <DirectContacts t={t.contacts} className="mt-8" />
           </div>
+          {' '}
           <LeadForm locale={locale} t={t.form} beta context="kernel" />
         </div>
       </section>

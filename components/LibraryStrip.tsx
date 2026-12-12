@@ -19,6 +19,7 @@ export function LibraryStrip({ items, locale }: { items: LibraryItem[]; locale: 
               <img src={item.image} alt={item.title[locale]} width={600} height={450} loading="lazy" decoding="async" className="size-full object-contain p-3 transition-transform duration-[700ms] ease-premium group-hover:scale-[1.06]" />
               <span className="absolute top-2 left-2 rounded-full bg-ink/75 px-2 py-0.5 font-mono text-[10.5px] text-steel backdrop-blur-sm">{item.standards?.[0]}</span>
             </div>
+            {' '}
             <p className="line-clamp-2 min-h-[3.4em] border-t border-hairline-ink px-3 py-2.5 text-[13px] leading-snug text-on-ink-muted group-hover:text-on-ink">{item.title[locale]}</p>
           </Link>
         </li>

@@ -328,6 +328,7 @@ export const en: Dict = {
       allSizes: 'All sizes',
       dims: 'Dimensions by the standard',
       other: 'Other variants',
+      full: 'Full table with notes and sources',
       pageTitle: '{name} {size} — {formats}',
       // the formats the size has (the kernel exporter writes no 3MF yet): «STEP, STL и GLB»
       and: 'and',

@@ -151,34 +151,41 @@ export function LatticeCalibration({ locale, t }: { locale: Locale; t: T }) {
                       <span aria-hidden="true"> ↗</span>
                       <span className="sr-only"> ({t.newTab})</span>
                     </a>
+                    {' '}
                     <span className="mt-0.5 block text-[12px] text-on-ink-muted" lang="en">
                       {c.source_title}
                     </span>
                   </td>
                   <td className="px-3 py-2.5 text-on-ink-muted">
                     <span className="block font-mono text-on-ink">{c.process}</span>
+                    {' '}
                     <span className="block" lang="en">
                       {c.material}
                     </span>
+                    {' '}
                     {c.machine ? (
                       <span className="block" lang="en">
                         {c.machine}
                       </span>
                     ) : null}
+                    {' '}
                     <span className="block">{c.layer_um !== null ? s.layer.replace('{um}', String(c.layer_um)) : r.overall ? s.layerProfile : s.layerNone}</span>
                   </td>
                   <td className="px-3 py-2.5 text-on-ink-muted">
                     <span className="block text-on-ink">{kind ? kind.names[locale] : <span lang="en">{c.lattice_as_named}</span>}</span>
+                    {' '}
                     <span className="block font-mono">
                       {[
                         ...(c.cell_mm !== null ? [s.cell.replace('{cell}', num(c.cell_mm, 2))] : []),
                         ...(c.wall_mm !== null ? [s.wall.replace('{wall}', num(c.wall_mm, 3))] : c.share !== null ? [s.share.replace('{share}', num(c.share * 100, 1))] : []),
                       ].join(' · ') || '—'}
                     </span>
+                    {' '}
                     {r.overall && r.tau !== null ? <span className="block font-mono">τ = {num(r.tau, 3)} · {c.build}</span> : null}
                   </td>
                   <td className="px-3 py-2.5">
                     <span className="block font-medium text-on-ink">{s.outcome[c.outcome]}</span>
+                    {' '}
                     <span className="mt-0.5 block text-[12px] text-on-ink-muted" lang="en">
                       “{c.outcome_words}” — {c.where}
                     </span>
@@ -187,8 +194,11 @@ export function LatticeCalibration({ locale, t }: { locale: Locale; t: T }) {
                     {r.overall ? (
                       <>
                         <span className="block font-medium text-on-ink">{t.verdict.overall[r.overall]}</span>
+                        {' '}
                         {r.failing.length ? <span className="block">{s.failing.replace('{list}', names(r.failing))}</span> : null}
+                        {' '}
                         {r.unknown.length ? <span className="block">{s.unknownBy.replace('{list}', names(r.unknown))}</span> : null}
+                        {' '}
                         <span className="block text-[12px]">{s.profile.replace('{profile}', profileOf(c.profile ?? '')?.title[locale] ?? '—')}</span>
                       </>
                     ) : (
@@ -197,6 +207,7 @@ export function LatticeCalibration({ locale, t }: { locale: Locale; t: T }) {
                   </td>
                   <td className="px-3 py-2.5">
                     <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-[12px] font-medium whitespace-nowrap ${AGREE_TONE[r.agree]}`}>{s.agree[r.agree]}</span>
+                    {' '}
                     {c.note?.[locale] ? <span className="mt-1.5 block text-[12px] leading-snug text-on-ink-muted">{c.note[locale]}</span> : null}
                   </td>
                 </tr>

@@ -39,6 +39,7 @@ export default async function ContactPage({
         <div className="max-w-3xl border-2 border-on-ink/45 p-6 md:p-10">
           <LeadForm locale={locale} t={t.form} initialKind={kind} context={context} />
         </div>
+        {' '}
         <DirectContacts t={t.contacts} className="mt-8" />
       </section>
     </>

@@ -247,8 +247,10 @@ export function CookieConsent() {
           >
             ◌
           </div>
+          {' '}
           <div>
             <h2 className="m-0 font-display text-2xl font-medium">{copy.title}</h2>
+            {' '}
             <p className="mt-2.5 text-sm leading-[1.55] text-on-ink-muted">{copy.body}</p>
             <a
               className="mt-3 inline-block border-b border-gold text-[13px] font-bold text-on-ink transition-colors duration-hover ease-premium hover:text-gold"
@@ -257,9 +259,12 @@ export function CookieConsent() {
               {copy.privacy}
             </a>
           </div>
+          {' '}
           <div className="col-span-full grid grid-cols-2 gap-2.5 max-[420px]:grid-cols-1">
             <button type="button" className={cookieButtonBase} onClick={acceptAll}>{copy.acceptAll}</button>
+            {' '}
             <button type="button" className={cookieButtonOutline} onClick={rejectOptional}>{copy.rejectOptional}</button>
+            {' '}
             <button type="button" className={`${cookieQuietLink} col-span-full justify-self-start`} onClick={openSettingsFromBanner}>{copy.settings}</button>
           </div>
         </section>
@@ -273,6 +278,7 @@ export function CookieConsent() {
           <div className="mb-[22px] flex items-start justify-between gap-[18px] border-b border-hairline-ink pb-[18px]">
             <div>
               <span className="font-sans text-[11px] font-bold tracking-[.16em] text-gold uppercase">MONGE</span>
+              {' '}
               <DialogTitle className="mt-1.5 font-display text-[clamp(28px,4vw,40px)] font-medium">
                 {copy.settingsTitle}
               </DialogTitle>
@@ -290,8 +296,10 @@ export function CookieConsent() {
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 border-b border-hairline-ink py-[18px] max-[580px]:grid-cols-1 max-[580px]:gap-3">
             <div>
               <h3 className="m-0 font-sans text-base font-bold">{copy.necessaryTitle}</h3>
+              {' '}
               <p className="mt-2.5 text-sm leading-[1.55] text-on-ink-muted">{copy.necessaryDescription}</p>
             </div>
+            {' '}
             <strong className="whitespace-nowrap text-xs font-bold text-gold uppercase">{copy.alwaysActive}</strong>
           </div>
 
@@ -316,7 +324,9 @@ export function CookieConsent() {
 
           <div className="mt-6 grid grid-cols-3 gap-2.5 max-[580px]:grid-cols-1">
             <button type="button" className={cookieButtonBase} onClick={() => save(categories)}>{copy.saveSettings}</button>
+            {' '}
             <button type="button" className={cookieButtonOutline} onClick={acceptAll}>{copy.acceptAll}</button>
+            {' '}
             <button type="button" className={cookieButtonOutline} onClick={rejectOptional}>{copy.rejectOptional}</button>
           </div>
         </DialogContent>
@@ -330,8 +340,10 @@ function CookieToggle({ title, description, checked, onChange }: { title: string
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 border-b border-hairline-ink py-[18px] max-[580px]:grid-cols-1 max-[580px]:gap-3">
       <div>
         <h3 className="m-0 font-sans text-base font-bold">{title}</h3>
+        {' '}
         <p className="mt-2.5 text-sm leading-[1.55] text-on-ink-muted">{description}</p>
       </div>
+      {' '}
       <Switch variant="brand" size="brand" checked={checked} onCheckedChange={onChange} className="cursor-pointer" />
     </div>
   );

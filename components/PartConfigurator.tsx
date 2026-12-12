@@ -96,6 +96,7 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
             {page.options.length > 1 ? ` · ${opt.label[locale]}` : ''}
           </span>
         </div>
+        {' '}
         <p className="mt-3 text-center font-mono text-[11.5px] text-on-ink-muted">{t.viewerHint}</p>
       </div>
 
@@ -111,6 +112,7 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
             {groups.length > 1 ? (
               <label className="block text-[13px] text-on-ink-muted">
                 {d.size_} <span className="font-mono text-[12px]">({groups.length})</span>
+                {' '}
                 <select value={group} onChange={(e) => pick(pages.find((p) => groupOf(p) === e.target.value)!)} className={selectCls}>
                   {groups.map((g) => (
                     <option key={g} value={g}>
@@ -123,6 +125,7 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
             {inGroup.length > 1 ? (
               <label className="block text-[13px] text-on-ink-muted">
                 {d.variant} <span className="font-mono text-[12px]">({inGroup.length})</span>
+                {' '}
                 <select value={page.id} onChange={(e) => pick(pages.find((p) => p.id === e.target.value)!)} className={selectCls}>
                   {inGroup.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -137,6 +140,7 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
           {page.options.length > 1 ? (
             <fieldset className="mt-3">
               <legend className="text-[13px] text-on-ink-muted">{d.option}</legend>
+              {' '}
               <div className="mt-1.5 flex flex-wrap gap-2">
                 {page.options.map((o) => (
                   <button
@@ -156,10 +160,13 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
           <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-hairline-ink bg-hairline-ink text-[13px]">
             <div className="bg-ink px-3 py-2">
               <dt className="text-on-ink-muted">{d.size}</dt>
+              {' '}
               <dd className="mt-0.5 font-mono text-on-ink">{opt.sizeMm.map((v) => nf(v, 1)).join(' × ')} mm</dd>
             </div>
+            {' '}
             <div className="bg-ink px-3 py-2">
               <dt className="text-on-ink-muted">{d.mass}</dt>
+              {' '}
               <dd className="mt-0.5 font-mono text-on-ink">≈ {mass}</dd>
             </div>
           </dl>
@@ -175,17 +182,21 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
               <p className="font-medium text-on-ink">
                 {d.print.title}: {d.print.lies[opt.print.up as '-y' | 'y'] ?? ''}
               </p>
+              {' '}
               <ul className="mt-1.5 grid gap-1 text-on-ink-muted">
                 <li className="flex items-start gap-2">
                   {opt.print.ok ? tick : <span className="mt-1 size-2 shrink-0 rounded-full bg-[#ffb648]" aria-hidden="true" />}
                   {opt.print.ok ? d.print.ok : fill(d.print.needs, { reach: nf(opt.print.reach, 1) })}
                 </li>
+                {' '}
                 <li className="flex items-start gap-2">
                   {opt.print.wall >= 0.8 ? tick : <span className="mt-1 size-2 shrink-0 rounded-full bg-[#ffb648]" aria-hidden="true" />}
                   {opt.print.wall >= 0.8 ? fill(d.print.wall, { wall: nf(opt.print.wall, 2) }) : fill(d.print.thin, { wall: nf(opt.print.wall, 2) })}
                 </li>
+                {' '}
                 <li className="pl-5 font-mono text-[12.5px] text-on-ink">{fill(d.print.pla, { pla: nf(opt.print.pla, 1) })}</li>
               </ul>
+              {' '}
               <p className="mt-2 text-[12px] text-on-ink-muted">
                 {d.print.clearance} {d.print.profile}
               </p>
@@ -208,8 +219,10 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-12 rounded-md bg-on-ink/10 py-0.5 text-center font-mono text-[11.5px] font-medium text-on-ink uppercase">{f}</span>
+                    {' '}
                     <span className="text-[13.5px] text-on-ink-muted group-hover:text-on-ink">{d.formats[f]}</span>
                   </span>
+                  {' '}
                   <span className="flex items-center gap-2 font-mono text-[12px] text-on-ink-muted">
                     {size(locale, opt.bytes[i] ?? 0)}
                     <span className="text-[15px] text-on-ink group-hover:text-signal" aria-hidden="true">

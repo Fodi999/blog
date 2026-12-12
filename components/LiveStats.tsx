@@ -65,6 +65,7 @@ export function LiveStats({ locale, t, compact = false, className = '' }: { loca
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60" />
             <span className="relative inline-flex size-2 rounded-full bg-signal" />
           </span>
+          {' '}
           <span className="text-on-ink tabular-nums">{nf.format(Math.max(1, s.online))}</span>
           {compact ? null : <span>{t.online}</span>}
         </span>
@@ -72,6 +73,7 @@ export function LiveStats({ locale, t, compact = false, className = '' }: { loca
       {s.downloads != null ? (
         <span className="inline-flex items-center gap-1.5" title={t.downloads}>
           <span aria-hidden="true">↓</span>
+          {' '}
           <span className="text-on-ink tabular-nums">{nf.format(s.downloads)}</span>
           {compact ? null : <span>{t.downloads}</span>}
         </span>

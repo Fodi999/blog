@@ -67,6 +67,7 @@ function Shot({ id, alt, caption, n, fig, priority = false }: { id: ShotId; alt:
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={s.src} width={s.w} height={s.h} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" className="aspect-[16/10] w-full object-cover transition-transform duration-[900ms] ease-premium group-hover:scale-[1.03]" />
       </a>
+      {' '}
       <figcaption className="mt-3 max-w-[70ch] text-[14.5px] leading-snug text-on-ink-muted">
         <span className="text-on-ink">
           {fig} {n}.
@@ -104,16 +105,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* The words stay short and to the side: the first screen belongs to the program's window. */}
           <div className="grid animate-reveal gap-x-14 gap-y-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <h1 className="font-display text-[clamp(38px,5.1vw,74px)] leading-[.97] font-semibold tracking-[-.015em] text-balance text-on-ink">{t.hero.title}</h1>
+            {' '}
             <div>
               <p className="max-w-[56ch] text-[17px] leading-relaxed text-pretty text-on-ink-muted">{t.hero.lead}</p>
+              {' '}
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link href={`${localPath(locale)}#beta`} className={siteButtonVariants({ variant: 'primary', size: 'lg' })} data-ga-event="cta_hero">
                   {t.hero.primary}
                 </Link>
+                {' '}
                 <Link href={`${localPath(locale)}#protocol`} className={siteButtonVariants({ variant: 'ghost', size: 'lg' })}>
                   {t.hero.secondary}
                 </Link>
               </div>
+              {' '}
               <p className="mt-4 text-[14px] text-on-ink-muted">{t.hero.note}</p>
             </div>
           </div>
@@ -135,28 +140,34 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 className="block h-auto w-full"
               />
             </a>
+            {' '}
             <figcaption className="mt-4 text-[14px] leading-snug text-on-ink-muted">
               <span className="text-on-ink">{fill(t.hero.viewerLabel, v)}</span> {t.hero.windowCaption}
             </figcaption>
+            {' '}
             <ul className="mt-6 grid gap-px overflow-hidden rounded-xl border border-hairline-ink-strong bg-hairline-ink-strong md:grid-cols-3">
               {t.hero.windowNotes.map(([name, text]) => (
                 <li key={name} className="bg-ink px-5 py-4">
                   <span className="block font-display text-[19px] font-semibold text-on-ink">{name}</span>
+                  {' '}
                   <span className="mt-1.5 block text-[14.5px] leading-snug text-on-ink-muted">{text}</span>
                 </li>
               ))}
             </ul>
           </figure>
         </div>
+        {' '}
         <div className="content-frame relative mt-8">
           <TitleBlock locale={locale} t={t} className="animate-reveal [animation-delay:240ms] lg:ml-auto lg:max-w-[900px]" />
         </div>
+        {' '}
         <div className="content-frame relative mt-10">
           <ul className="grid animate-reveal grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline-ink-strong bg-hairline-ink-strong [animation-delay:320ms] lg:grid-cols-4">
             {kpis.map((k) => (
               <li key={k.label}>
                 <Link href={k.href} className="group flex h-full flex-col justify-between gap-3 bg-ink px-5 py-5 transition-colors hover:bg-ink-2">
                   <span className="font-mono text-[clamp(26px,3vw,36px)] leading-none font-medium text-on-ink tabular-nums group-hover:text-signal">{k.n}</span>
+                  {' '}
                   <span className="text-[13.5px] leading-snug text-on-ink-muted">{k.label}</span>
                 </Link>
               </li>
@@ -179,22 +190,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 ].map(([n, l], i) => (
                   <div key={l} className={`py-4 ${i ? 'border-l border-hairline-ink-strong pl-4' : ''}`}>
                     <dt className="sr-only">{l}</dt>
+                    {' '}
                     <dd>
                       <span className="block font-mono text-[26px] leading-none text-on-ink tabular-nums">{n}</span>
+                      {' '}
                       <span className="mt-1.5 block text-[13px] leading-snug text-on-ink-muted">{l}</span>
                     </dd>
                   </div>
                 ))}
               </dl>
+              {' '}
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={localPath(locale, '/library')} className={siteButtonVariants({ variant: 'primary' })} data-ga-event="cta_library">
                   {t.libraryHome.link}
                 </Link>
+                {' '}
                 <Link href={localPath(locale, '/library/standards')} className={siteButtonVariants({ variant: 'ghost' })}>
                   {t.libraryHome.tables}
                 </Link>
               </div>
             </div>
+            {' '}
             <LibraryStrip items={generators.slice(0, 9)} locale={locale} />
           </div>
         </section>
@@ -207,12 +223,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <VideoEmbed id={VIDEO.id} title={t.now.videoTitle} meta={t.now.videoMeta} playLabel={t.now.play} />
           <div>
             <p className="max-w-[44ch] text-[17px] leading-relaxed text-on-ink">{t.now.videoText}</p>
+            {' '}
             <a href={VIDEO.url} target="_blank" rel="noopener noreferrer" className={`${siteButtonVariants({ variant: 'ghost' })} mt-6`} data-ga-event="video_open">
               {t.now.open}
             </a>
+            {' '}
             <p className="mt-4 text-[13.5px] text-on-ink-muted">{t.now.videoPrivacy}</p>
           </div>
         </div>
+        {' '}
         <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {gallery.map((key, i) => (
             <Shot key={key} id={key} alt={shot(key).alt} caption={shot(key).caption} n={i + 1} fig={t.now.fig} />
@@ -228,6 +247,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {t.directions.items.map((d) => (
               <li key={d.title} className="grid gap-2 border-b border-hairline-ink-strong py-6 sm:grid-cols-[minmax(190px,.8fr)_1.4fr] sm:gap-8">
                 <h3 className="font-display text-[23px] leading-tight font-semibold text-on-ink">{d.title}</h3>
+                {' '}
                 <p className="text-[16.5px] leading-relaxed text-on-ink-muted">{d.text}</p>
               </li>
             ))}
@@ -245,11 +265,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {t.kernel.link}
             </Link>
           </div>
+          {' '}
           <figure className="lg:sticky lg:top-28">
             <div className="overflow-hidden rounded-xl border border-hairline-ink-strong bg-ink-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={shots.ribs.src} width={shots.ribs.w} height={shots.ribs.h} alt={shot('ribs').alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
             </div>
+            {' '}
             <figcaption className="mt-3 text-[14.5px] leading-snug text-on-ink-muted">{t.kernel.figure}</figcaption>
           </figure>
         </div>
@@ -261,6 +283,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="mt-10">
           <Protocol locale={locale} t={t} />
         </div>
+        {' '}
         <Link href={localPath(locale, '/kernel')} className={`${siteButtonVariants({ variant: 'ghost' })} mt-6`}>
           {t.protocol.link}
         </Link>
@@ -273,12 +296,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <SectionHeading id="progress-title" title={t.progress.title} />
             <SpecList items={t.progress.stage} className="mt-8" />
           </div>
+          {' '}
           <div>
             <h3 className="font-display text-[26px] font-semibold text-on-ink">{t.progress.historyTitle}</h3>
+            {' '}
             <div className="mt-4">
               <Revisions t={t} />
             </div>
+            {' '}
             <h3 className="mt-12 font-display text-[26px] font-semibold text-on-ink">{t.progress.nextTitle}</h3>
+            {' '}
             <ul className="mt-4 border-t border-hairline-ink-strong">
               {t.progress.next.map((n) => (
                 <li key={n} className="flex gap-4 border-b border-hairline-ink-strong py-3.5 text-[16px] leading-snug text-on-ink">
@@ -299,21 +326,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <img src="/media/dima-fomin-square.webp" alt={t.about.photo} width={400} height={400} loading="lazy" decoding="async" className="size-24 shrink-0 rounded-xl border border-hairline-ink-strong object-cover md:size-28" />
             <div>
               <p className="text-[14px] font-medium text-steel">{t.developer.title}</p>
+              {' '}
               <h2 id="developer-title" className="mt-2 font-display text-[clamp(34px,4vw,48px)] leading-none font-semibold text-on-ink">
                 {t.developer.name}
               </h2>
+              {' '}
               <p className="mt-3 text-[16px] text-on-ink-muted">{t.developer.role}</p>
+              {' '}
               <a href={`mailto:${EMAIL}`} className="mt-2 inline-block font-mono text-[14px] text-on-ink underline underline-offset-4 hover:text-signal">
                 {EMAIL}
               </a>
             </div>
           </div>
+          {' '}
           <div>
             <p className="max-w-[64ch] text-[17.5px] leading-relaxed text-on-ink">{t.developer.text}</p>
+            {' '}
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href={localPath(locale, '/about')} className={siteButtonVariants({ variant: 'ghost' })}>
                 {t.developer.link}
               </Link>
+              {' '}
               <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className={siteButtonVariants({ variant: 'quiet-light' })}>
                 {t.updates.youtube}
               </a>
@@ -329,6 +362,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <SectionHeading id="beta-title" title={t.updates.title} lead={t.updates.text} />
             <DirectContacts t={t.contacts} className="mt-8" />
           </div>
+          {' '}
           <div className="border-2 border-on-ink/45 p-6 md:p-8">
             <LeadForm locale={locale} t={t.form} beta context="home" />
           </div>

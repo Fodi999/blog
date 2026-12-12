@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Dict, Locale } from '@/lib/i18n';
 import { evaluate, type BuildName, type LatticeKind, type Overall, type Profile } from '@/lib/lattices';
+import { spaced } from '@/lib/spaced';
 
 /* THE PRINT WINDOW of a kind: every (cell, wall) pair in mm checked against the chosen process — the same pure
    evaluate() the explorer uses, nothing of its own. The wall and the cell depend on each other: the passport is read
@@ -155,14 +156,16 @@ export function LatticeWindow({
   return (
     <figure className="mt-4">
       <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-on-ink-muted" aria-hidden="true">
-        {legend.map(([k, label]) => (
-          <span key={k} className="inline-flex items-center gap-1.5">
-            <svg viewBox="0 0 14 14" className="size-3.5">
-              <rect x="0.5" y="0.5" width="13" height="13" rx="2" fill={FILL[k]} stroke="#3a4350" />
-            </svg>
-            {label}
-          </span>
-        ))}
+        {spaced(
+          legend.map(([k, label]) => (
+            <span key={k} className="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 14 14" className="size-3.5">
+                <rect x="0.5" y="0.5" width="13" height="13" rx="2" fill={FILL[k]} stroke="#3a4350" />
+              </svg>
+              {label}
+            </span>
+          )),
+        )}
       </div>
       <div ref={boxRef} className="relative mt-2">
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full touch-pan-y select-none" role="img" aria-label={w.aria} aria-describedby={`${uid}-table`}>

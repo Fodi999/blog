@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { LibraryItem } from '@/lib/library';
 import { localPath, type Locale } from '@/lib/i18n';
+import { spaced } from '@/lib/spaced';
 
 type Props = { item: LibraryItem; locale: Locale; categoryLabel: string; openLabel: string; configsLabel?: string; priority?: boolean };
 
@@ -31,30 +32,37 @@ export function LibraryCard({ item, locale, categoryLabel, openLabel, configsLab
         <span className="absolute top-3 left-3 rounded-full border border-hairline-ink-strong bg-ink/70 px-2.5 py-1 text-[12px] text-on-ink-muted backdrop-blur-sm">
           {categoryLabel}
         </span>
+        {' '}
         {item.configs && configsLabel ? (
           <span className="absolute top-3 right-3 rounded-full bg-signal/12 px-2.5 py-1 font-mono text-[11.5px] text-signal">
             {item.configs} {configsLabel}
           </span>
         ) : null}
       </div>
+      {' '}
       <div className="flex flex-1 flex-col gap-3 border-t border-hairline-ink p-5">
         <h3 className="font-display text-[19px] leading-snug font-semibold text-on-ink">{item.title[locale]}</h3>
+        {' '}
         <p className="line-clamp-2 text-[14px] leading-relaxed text-on-ink-muted">{item.summary[locale]}</p>
+        {' '}
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <div className="flex flex-wrap gap-1.5">
-            {chips.map((c) => (
+            {spaced(chips.map((c) => (
               <span key={c} className="rounded-md border border-hairline-ink px-2 py-0.5 font-mono text-[10.5px] whitespace-nowrap text-on-ink-muted">
                 {c}
               </span>
-            ))}
+            )))}
+            {' '}
             {more ? <span className="px-1 py-0.5 font-mono text-[10.5px] text-on-ink-muted">+{more}</span> : null}
           </div>
+          {' '}
           <span className="flex shrink-0 items-center gap-3">
             {item.downloads ? (
               <span className="font-mono text-[11.5px] text-on-ink-muted tabular-nums" title="↓">
                 ↓ {new Intl.NumberFormat(locale).format(item.downloads)}
               </span>
             ) : null}
+            {' '}
             <span className="text-[14px] font-semibold text-on-ink transition-colors group-hover:text-signal">{openLabel} →</span>
           </span>
         </div>

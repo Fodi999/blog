@@ -11,6 +11,10 @@ import { SITE_URL } from '@/lib/seo';
      on it. One switch: ALLOW_TRAINING. */
 const ALLOW_TRAINING = false;
 const TRAINING = ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot', 'Applebot-Extended', 'Meta-ExternalAgent', 'Bytespider'];
+/* AI search and assistants that fetch a page for a person. The `*` group already lets them in; they are named
+   here as well, with the same rules, so that nobody reading robots.txt takes the training block for a block on AI
+   search (a named group replaces `*` for that bot, so it must carry the full rules). */
+const AI_SEARCH = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'DuckAssistBot', 'MistralAI-User'];
 
 export default function robots(): MetadataRoute.Robots {
   const shared = {
@@ -18,7 +22,7 @@ export default function robots(): MetadataRoute.Robots {
     disallow: ['/api/lead', '/api/presence', '/api/templates', '/api/files/models/', '/api/health'],
   };
   return {
-    rules: [{ userAgent: '*', ...shared }, ...(ALLOW_TRAINING ? [] : [{ userAgent: TRAINING, disallow: ['/'] }])],
+    rules: [{ userAgent: '*', ...shared }, { userAgent: AI_SEARCH, ...shared }, ...(ALLOW_TRAINING ? [] : [{ userAgent: TRAINING, disallow: ['/'] }])],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };

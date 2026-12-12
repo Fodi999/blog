@@ -26,8 +26,8 @@ export function LibraryGrid({ items, locale, t }: Props) {
               filter === c ? 'border-on-ink bg-on-ink text-ink' : 'border-hairline-ink-strong text-on-ink-muted hover:border-on-ink/50 hover:text-on-ink'
             }`}
           >
-            {c === 'all' ? t.all : t.categories[c]}
-            <span className="ml-2 font-mono text-[11px] opacity-60">{c === 'all' ? items.length : items.filter((i) => i.category === c).length}</span>
+            {c === 'all' ? t.all : t.categories[c]}{' '}
+            <span className="ml-1 font-mono text-[11px] opacity-60">{c === 'all' ? items.length : items.filter((i) => i.category === c).length}</span>
           </button>
         ))}
       </div>

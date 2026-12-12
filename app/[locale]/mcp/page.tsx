@@ -41,11 +41,14 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
 
       <section className="content-frame">
         <h2 className="text-[13.5px] text-on-ink-muted">{d.endpoint}</h2>
+        {' '}
         <code className="mt-2 inline-block rounded-lg border border-signal/45 bg-ink-2 px-4 py-2.5 font-mono text-[18px] text-signal select-all">{MCP_URL}</code>
+        {' '}
         <dl className="mt-6 grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-hairline-ink-strong bg-hairline-ink-strong sm:grid-cols-2">
           {d.facts.map(([k, v]) => (
             <div key={k} className="bg-ink/90 px-5 py-3.5">
               <dt className="text-[12.5px] text-on-ink-muted">{k}</dt>
+              {' '}
               <dd className="mt-1 text-[15px] text-on-ink">{v}</dd>
             </div>
           ))}
@@ -54,10 +57,12 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
 
       <section className={section}>
         <h2 className={h2}>{d.toolsTitle}</h2>
+        {' '}
         <ul className="grid gap-5">
           {d.tools.map(([name, text]) => (
             <li key={name}>
               <code className="font-mono text-[15px] text-steel">{name}</code>
+              {' '}
               <p className={`${p} mt-1.5`}>{text}</p>
             </li>
           ))}
@@ -66,8 +71,10 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
 
       <section className={section}>
         <h2 className={h2}>{d.tryTitle}</h2>
+        {' '}
         <div>
           <p className={p}>{d.tryLead}</p>
+          {' '}
           <ul className="mt-3 grid gap-2">
             {d.asks.map((a) => (
               <li key={a} className="rounded-lg border border-hairline-ink px-4 py-2.5 text-[15px] text-on-ink">
@@ -80,16 +87,20 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
 
       <section className={section}>
         <h2 className={h2}>{d.connectTitle}</h2>
+        {' '}
         <div className="grid gap-6">
           {d.connect.map(([client, how, cfg]) => (
             <div key={client} className="grid gap-2">
               <h3 className="text-[17px] font-semibold text-on-ink">{client}</h3>
+              {' '}
               <p className={p}>{how}</p>
+              {' '}
               <pre className={code}>{cfg}</pre>
             </div>
           ))}
           <div className="grid gap-2">
             <p className={p}>{d.stdioNote}</p>
+            {' '}
             <pre className={code}>{MCP_STDIO}</pre>
           </div>
         </div>
@@ -97,15 +108,19 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
 
       <section className={section}>
         <h2 className={h2}>{d.checkTitle}</h2>
+        {' '}
         <div className="grid gap-3">
           <p className={p}>{d.checkLead}</p>
+          {' '}
           <pre className={code}>{MCP_INSPECTOR}</pre>
+          {' '}
           <pre className={code}>{MCP_CURL}</pre>
         </div>
       </section>
 
       <section className={section}>
         <h2 className={h2}>{d.rulesTitle}</h2>
+        {' '}
         <ul className="grid list-disc gap-2 pl-5 marker:text-on-ink-muted">
           {d.rules.map((r) => (
             <li key={r} className={p}>
@@ -130,8 +145,10 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
 
       <section className={section}>
         <h2 className={h2}>{d.registryTitle}</h2>
+        {' '}
         <div className="grid gap-3">
           <p className={p}>{d.registry}</p>
+          {' '}
           <p className={p}>
             <Link href={localPath(locale, '/developers')} className={link}>
               {d.apiLink} →

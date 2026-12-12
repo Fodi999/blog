@@ -34,10 +34,13 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-5 text-[15px] leading-relaxed text-on-ink-muted">{t.footer.tagline}</p>
+          {' '}
           <LiveStats locale={locale} t={t.live} className="mt-5" />
         </div>
+        {' '}
         <div>
           <h2 className="text-[14px] font-medium text-on-ink-muted">{t.footer.program}</h2>
+          {' '}
           <ul className="mt-4 space-y-2.5">
             {program.map((l) => (
               <li key={l.href}>
@@ -48,8 +51,10 @@ export function Footer({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </div>
+        {' '}
         <div>
           <h2 className="text-[14px] font-medium text-on-ink-muted">{t.footer.site}</h2>
+          {' '}
           <ul className="mt-4 space-y-2.5">
             {site.map((l) => (
               <li key={l.href}>
@@ -75,10 +80,12 @@ export function Footer({ locale }: { locale: Locale }) {
           </ul>
         </div>
       </div>
+      {' '}
       <div className="content-frame flex flex-wrap items-center justify-between gap-3 border-t border-hairline-ink-strong py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-[13px] text-on-ink-muted">
         <span>
           © 2026 Dmytro Fomin. {t.footer.rights}
         </span>
+        {' '}
         <span className="font-mono text-[12px]">{fill(t.footer.status, v)}</span>
       </div>
     </footer>

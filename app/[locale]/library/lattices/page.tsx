@@ -78,6 +78,7 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
               </svg>
               {p.demoTitle}
             </h2>
+            {' '}
             <p className="mt-2 max-w-[82ch] text-[15px] leading-relaxed text-on-ink">{p.demoText}</p>
           </div>
         </section>
@@ -87,6 +88,7 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
             <h2 id="status-title" className="font-display text-[21px] font-semibold text-on-ink">
               {p.statusTitle}
             </h2>
+            {' '}
             <ul className="mt-3 grid max-w-[90ch] gap-2">
               {p.statusItems.map((x) => (
                 <li key={x} className="flex gap-2.5 text-[14.5px] leading-relaxed text-on-ink-muted">
@@ -106,10 +108,12 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
             <h2 id="explorer-title" className="font-display text-[clamp(28px,3.4vw,40px)] font-semibold text-on-ink">
               {p.explorer.title}
             </h2>
+            {' '}
             <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-on-ink-muted">{p.explorer.lead}</p>
           </div>
           {isDemo ? <DemoBadge label={p.demoBadge} /> : null}
         </div>
+        {' '}
         <div className="mt-6">
           <LatticeExplorer locale={locale} t={p} />
         </div>
@@ -119,7 +123,9 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
         <h2 id="calibration-title" className="font-display text-[clamp(26px,3vw,36px)] font-semibold text-on-ink">
           {p.calibration.title}
         </h2>
+        {' '}
         <p className="mt-2 max-w-[82ch] text-[14.5px] leading-relaxed text-on-ink-muted">{p.calibration.lead}</p>
+        {' '}
         <LatticeCalibration locale={locale} t={p} />
       </section>
 
@@ -130,7 +136,9 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
           </h2>
           {isDemo ? <DemoBadge label={p.demoBadge} /> : null}
         </div>
+        {' '}
         <p className="mt-2 max-w-[80ch] text-[14.5px] leading-relaxed text-on-ink-muted">{p.kindsLead}</p>
+        {' '}
         <div role="region" aria-labelledby="kinds-title" tabIndex={0} className="mt-5 overflow-x-auto rounded-xl border border-hairline-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal">
           <table className="w-full text-left text-[13.5px]">
             <caption className="sr-only">
@@ -153,6 +161,7 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
                   <tr key={k.kind} className="border-t border-hairline-ink">
                     <th scope="row" className="px-4 py-2.5 font-normal">
                       <span className="block text-on-ink">{k.names[locale]}</span>
+                      {' '}
                       <span className="font-mono text-[11.5px] text-on-ink-muted">{k.kind}</span>
                     </th>
                     <td className="px-4 py-2.5 text-on-ink-muted">{p.families[k.family]}</td>
@@ -173,10 +182,12 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
         <h2 id="how-title" className="font-display text-[clamp(26px,3vw,36px)] font-semibold text-on-ink">
           {p.howTitle}
         </h2>
+        {' '}
         <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-hairline-ink-strong bg-hairline-ink-strong md:grid-cols-2">
           {p.how.map(([term, text]) => (
             <div key={term} className="bg-ink/90 p-5">
               <dt className="font-display text-[19px] font-semibold text-on-ink">{term}</dt>
+              {' '}
               <dd className="mt-2 text-[14.5px] leading-relaxed text-on-ink-muted">{text}</dd>
             </div>
           ))}
@@ -190,17 +201,23 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
           </h2>
           {isDemo ? <DemoBadge label={p.demoBadge} /> : null}
         </div>
+        {' '}
         <p className="mt-2 max-w-[82ch] text-[14.5px] leading-relaxed text-on-ink-muted">{p.sourcesLead}</p>
+        {' '}
         <ol className="mt-6 border-t border-hairline-ink-strong">
           {sources.map((s, i) => (
             <li key={s.url} className="flex gap-4 border-b border-hairline-ink-strong py-3 text-[14px] leading-snug text-on-ink-muted">
               <span className="w-6 shrink-0 font-mono text-[12px] text-steel tabular-nums">{i + 1}</span>
+              {' '}
               <span className="min-w-0">
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-on-ink underline-offset-4 hover:text-signal hover:underline">
                   <span lang="en">{s.title}</span>
+                  {' '}
                   <span aria-hidden="true"> ↗</span>
+                  {' '}
                   <span className="sr-only"> ({p.newTab})</span>
                 </a>
+                {' '}
                 <span className="mt-1 block text-[12.5px]">
                   {p.usedBy}:{' '}
                   {[

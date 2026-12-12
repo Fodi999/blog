@@ -15,6 +15,7 @@ import { standards, totalRows } from '@/lib/standards';
 import { downloadsBySlug } from '@/lib/stats';
 import { LiveStats } from '@/components/LiveStats';
 import { LibrarySearch } from '@/components/LibrarySearch';
+import { spaced } from '@/lib/spaced';
 
 export const revalidate = 600;
 
@@ -45,18 +46,23 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
         <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="content-frame relative animate-reveal">
           <h1 className="max-w-4xl font-display text-[clamp(40px,5.8vw,76px)] leading-[1] font-semibold tracking-[-.015em] text-balance text-on-ink">{t.library.title}</h1>
+          {' '}
           <p className="mt-6 max-w-[64ch] text-[18px] leading-relaxed text-pretty text-on-ink-muted">{t.library.lead}</p>
+          {' '}
           <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline-ink-strong bg-hairline-ink-strong md:grid-cols-4">
             {stats.map(([n, label]) => (
               <div key={label} className="bg-ink/90 px-5 py-4">
                 <dt className="sr-only">{label}</dt>
+                {' '}
                 <dd>
                   <span className="block font-mono text-[30px] leading-none font-medium text-on-ink tabular-nums">{n}</span>
+                  {' '}
                   <span className="mt-2 block text-[13.5px] text-on-ink-muted">{label}</span>
                 </dd>
               </div>
             ))}
           </dl>
+          {' '}
           <LiveStats locale={locale} t={t.live} className="mt-4" />
         </div>
       </section>
@@ -69,8 +75,10 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
         >
           <span>
             <span className="block font-display text-[20px] font-semibold text-on-ink">{t.printPage.title}</span>
+            {' '}
             <span className="mt-1 block max-w-[80ch] text-[14px] text-on-ink-muted">{t.printPage.how[0][1]}</span>
           </span>
+          {' '}
           <span className="font-semibold text-on-ink group-hover:text-signal">{t.library.open} →</span>
         </Link>
         <Link
@@ -79,8 +87,10 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
         >
           <span>
             <span className="block font-display text-[20px] font-semibold text-on-ink">{t.texturesPage.title}</span>
+            {' '}
             <span className="mt-1 block max-w-[80ch] text-[14px] text-on-ink-muted">{t.texturesPage.cardLead}</span>
           </span>
+          {' '}
           <span className="font-semibold text-on-ink group-hover:text-signal">{t.library.open} →</span>
         </Link>
         <Link
@@ -92,10 +102,13 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
               {t.latticesPage.title}
               {latticesDemo ? <DemoBadge label={t.latticesPage.demoShort} className="font-sans" /> : null}
             </span>
+            {' '}
             <span className="mt-1 block max-w-[80ch] text-[14px] text-on-ink-muted">{t.latticesPage.cardLead}</span>
           </span>
+          {' '}
           <span className="font-semibold text-on-ink group-hover:text-signal">{t.library.open} →</span>
         </Link>
+        {' '}
         <LibraryGrid items={items} locale={locale} t={t.library} />
       </section>
 
@@ -106,6 +119,7 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
             {t.library.standardsLink} →
           </Link>
         </div>
+        {' '}
         <div className="mt-10">
           <StandardsFamilies locale={locale} t={t} />
         </div>
@@ -114,12 +128,13 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
       <section className="content-frame mt-16">
         <div className="rounded-xl border border-dashed border-hairline-ink-strong p-7">
           <h2 className="text-[15px] font-medium text-steel">{t.library.soonTitle}</h2>
+          {' '}
           <div className="mt-4 flex flex-wrap gap-2">
-            {t.library.soon.map((s) => (
+            {spaced(t.library.soon.map((s) => (
               <span key={s} className="rounded-full border border-hairline-ink px-4 py-2 text-[14px] text-on-ink-muted">
                 {s}
               </span>
-            ))}
+            )))}
           </div>
         </div>
       </section>

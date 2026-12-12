@@ -67,6 +67,7 @@ export function LeadForm({
       {beta ? null : (
         <fieldset>
           <legend className={label}>{t.kind}</legend>
+          {' '}
           <div className="flex flex-wrap gap-2">
             {kinds.map((k) => (
               <button
@@ -89,12 +90,15 @@ export function LeadForm({
           <label htmlFor={`${id}-name`} className={label}>
             {t.name}
           </label>
+          {' '}
           <input id={`${id}-name`} name="name" required maxLength={120} autoComplete="name" className={field} />
         </div>
+        {' '}
         <div>
           <label htmlFor={`${id}-email`} className={label}>
             {t.email}
           </label>
+          {' '}
           <input id={`${id}-email`} name="email" type="email" required maxLength={200} autoComplete="email" className={field} />
         </div>
       </div>
@@ -104,12 +108,15 @@ export function LeadForm({
             <label htmlFor={`${id}-company`} className={label}>
               {t.company}
             </label>
+            {' '}
             <input id={`${id}-company`} name="company" maxLength={160} autoComplete="organization" className={field} />
           </div>
+          {' '}
           <div>
             <label htmlFor={`${id}-message`} className={label}>
               {t.message}
             </label>
+            {' '}
             <textarea id={`${id}-message`} name="message" rows={4} maxLength={4000} placeholder={t.messagePlaceholder} className={`${field} resize-y`} />
           </div>
         </>
@@ -125,6 +132,7 @@ export function LeadForm({
           </Link>
           .
         </p>
+        {' '}
         <button type="submit" disabled={status === 'sending'} className={siteButtonVariants({ variant: 'primary', size: 'lg' })}>
           {status === 'sending' ? t.sending : beta ? t.betaSubmit : t.submit}
         </button>

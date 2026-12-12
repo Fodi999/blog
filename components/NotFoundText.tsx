@@ -24,7 +24,9 @@ export function NotFoundText({ texts, fallback }: { texts: Record<string, Text>;
   return (
     <>
       <h1 className="relative mt-5 max-w-[16ch] font-display text-[clamp(40px,7vw,88px)] leading-[1.02] font-semibold tracking-[-.03em] text-on-ink">{t.title}</h1>
+      {' '}
       <p className="relative mt-5 text-[18px] text-on-ink-muted">{t.text}</p>
+      {' '}
       <Link className={`${siteButtonVariants({ variant: 'primary' })} relative mt-9 w-max`} href={`/${locale}`}>
         {t.cta}
       </Link>
