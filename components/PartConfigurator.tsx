@@ -65,6 +65,9 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
   const groups = Array.from(new Set(pages.map(groupOf)));
   const group = groupOf(page);
   const inGroup = pages.filter((p) => groupOf(p) === group);
+  /* M(3.5), M(14) … — ISO 261 second choice (data/standards.json, table ISO 261, column `second`); the line under the
+     pickers says what the brackets mean, only for families that have such sizes. */
+  const secondChoice = pages.some((p) => /\bM\(/.test(text(p.label, 'en')));
 
   const pick = (next: DlPage) => {
     // keep the option when the new size has it (the thread stays real when the length changes)
@@ -136,6 +139,12 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
               </label>
             ) : null}
           </div>
+          {secondChoice ? (
+            <>
+              {' '}
+              <p className="mt-2 text-[12.5px] leading-snug text-on-ink-muted">{d.second}</p>
+            </>
+          ) : null}
 
           {page.options.length > 1 ? (
             <fieldset className="mt-3">

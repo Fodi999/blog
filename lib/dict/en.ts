@@ -329,6 +329,7 @@ export const en: Dict = {
       dims: 'Dimensions by the standard',
       other: 'Other variants',
       full: 'Full table with notes and sources',
+      second: 'Sizes in brackets are the second choice of ISO 261: where you can, pick a size without brackets.',
       pageTitle: '{name} {size} — {formats}',
       // the formats the size has (the kernel exporter writes no 3MF yet): «STEP, STL и GLB»
       and: 'and',
@@ -669,7 +670,7 @@ export const en: Dict = {
   },
   mind: {
     title: 'Monge’s own model',
-    lead: 'Tasks said in words are read in Monge not by someone else’s neural network but by its own: rules and a small model, written and trained here. It runs on the computer, offline — phrases go nowhere. The exam of {measured} on version {rev}: Monge rules {rules}, model {reader}.',
+    lead: 'Tasks said in words are read in Monge not by someone else’s neural network but by its own: rules and a small model, written and trained here. It runs on the computer, offline — phrases go nowhere. The exam of {measured} on version {rev}: Monge rules {rules}, model {reader} (training run {run}).',
     tiles: {
       look: { n: '{lookRight}', noun: 'of {lookPhrases}', rest: 'phrases of the open half of the exam read right — {lookPct} %; in the other {lookAsked} Monge refused or asked' },
       sealed: { n: '{sealedRight}', noun: 'of {sealedPhrases}', rest: 'phrases of the sealed half — {sealedPct} %. We do not read its phrases and do not tune on it: only the total is taken' },

@@ -45,6 +45,7 @@ export function mindValues(locale: Locale): Record<string, string> {
     enKinds: n(mind.english.kinds),
     allKinds: n(mind.english.all),
     reader: mind.reader,
+    run: mind.reader.match(/(\d+)$/)?.[1] ?? '—',
     rev: mind.rev,
     measured: dateShort(locale, mind.measured),
     weights: n(mind.weightsMln, 2),

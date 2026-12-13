@@ -329,6 +329,7 @@ export const pl: Dict = {
       dims: 'Wymiary wg normy',
       other: 'Inne warianty',
       full: 'Pełna tabela z uwagami i źródłami',
+      second: 'Rozmiary w nawiasach to drugi wybór wg ISO 261: jeśli można, wybierz rozmiar bez nawiasów.',
       pageTitle: '{name} {size} — {formats}',
       // the formats the size has (the kernel exporter writes no 3MF yet): «STEP, STL и GLB»
       and: 'i',
@@ -669,7 +670,7 @@ export const pl: Dict = {
   },
   mind: {
     title: 'Własny model Monge',
-    lead: 'Zadania słowami czyta w Monge nie cudza sieć neuronowa, lecz własna: reguły i mały model, napisane i wyuczone tutaj. Działa na komputerze, bez internetu — zdania nigdzie nie wychodzą. Egzamin z {measured} na wersji {rev}: reguły Monge {rules}, model {reader}.',
+    lead: 'Zadania słowami czyta w Monge nie cudza sieć neuronowa, lecz własna: reguły i mały model, napisane i wyuczone tutaj. Działa na komputerze, bez internetu — zdania nigdzie nie wychodzą. Egzamin z {measured} na wersji {rev}: reguły Monge {rules}, model {reader} (przebieg uczenia nr {run}).',
     tiles: {
       look: { n: '{lookRight}', noun: 'z {lookPhrases}', rest: 'zdań otwartej połowy egzaminu odczytano poprawnie — {lookPct} %; w pozostałych {lookAsked} Monge odmówił albo dopytał' },
       sealed: { n: '{sealedRight}', noun: 'z {sealedPhrases}', rest: 'zdań zamkniętej połowy — {sealedPct} %. Jej zdań nie czytamy i według niej nie stroimy: bierzemy tylko wynik' },
