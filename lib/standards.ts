@@ -5,8 +5,8 @@ import tables from '@/data/standards.json';
    (geometry_engine::standards in the Monge repository: every table checked against two sources, edition pinned).
    data/standards.json is written from the program; titles in three languages and units live here. */
 
-export type Family = 'fasteners' | 'bearings' | 'shafts' | 'reinforcement';
-export const families: Family[] = ['reinforcement', 'fasteners', 'bearings', 'shafts'];
+export type Family = 'fasteners' | 'bearings' | 'shafts' | 'reinforcement' | 'steel';
+export const families: Family[] = ['reinforcement', 'fasteners', 'bearings', 'shafts', 'steel'];
 
 type Cell = string | number | boolean | null | number[] | string[];
 
@@ -151,6 +151,96 @@ export const standardTitles: Record<string, L10n> = {
     pl: 'Zakotwienie strzemion — prosty koniec za odgięciem (rysunek 8.5)',
     en: 'Anchorage of links — the straight end after the bend (Figure 8.5)',
   },
+  'ISO 4014': {
+    ru: 'Болты с шестигранной головкой и стержнем, классы точности A и B',
+    pl: 'Śruby z łbem sześciokątnym z trzpieniem, klasy dokładności A i B',
+    en: 'Hexagon head bolts with a shank, product grades A and B',
+  },
+  'ISO 7380-1': {
+    ru: 'Винты с полукруглой головкой и шестигранным углублением',
+    pl: 'Śruby z łbem półkulistym i gniazdem sześciokątnym',
+    en: 'Hexagon socket button head screws',
+  },
+  'ISO 4026': {
+    ru: 'Установочные винты с шестигранным углублением и плоским концом',
+    pl: 'Wkręty dociskowe z gniazdem sześciokątnym i końcem płaskim',
+    en: 'Hexagon socket set screws with flat point',
+  },
+  'ISO 4027': {
+    ru: 'Установочные винты с шестигранным углублением и коническим концом',
+    pl: 'Wkręty dociskowe z gniazdem sześciokątnym i końcem stożkowym',
+    en: 'Hexagon socket set screws with cone point',
+  },
+  'ISO 4028': {
+    ru: 'Установочные винты с шестигранным углублением и цапфой',
+    pl: 'Wkręty dociskowe z gniazdem sześciokątnym i czopem',
+    en: 'Hexagon socket set screws with dog point',
+  },
+  'ISO 4029': {
+    ru: 'Установочные винты с шестигранным углублением и засверлённым концом',
+    pl: 'Wkręty dociskowe z gniazdem sześciokątnym i końcem wklęsłym',
+    en: 'Hexagon socket set screws with cup point',
+  },
+  'ISO 2338': {
+    ru: 'Штифты цилиндрические из незакалённой и нержавеющей стали',
+    pl: 'Kołki walcowe ze stali niehartowanej i nierdzewnej',
+    en: 'Parallel pins of unhardened and stainless steel',
+  },
+  'DIN 471 ring': {
+    ru: 'Кольца стопорные для валов — размеры кольца',
+    pl: 'Pierścienie osadcze sprężynujące na wałki — wymiary pierścienia',
+    en: 'Retaining rings for shafts — the ring itself',
+  },
+  'DIN 472': {
+    ru: 'Кольца стопорные для отверстий и их канавки',
+    pl: 'Pierścienie osadcze sprężynujące do otworów i ich rowki',
+    en: 'Retaining rings for bores and their grooves',
+  },
+  'EN 10210-2': {
+    ru: 'Трубы профильные горячедеформированные — квадратные и прямоугольные',
+    pl: 'Kształtowniki zamknięte wykończone na gorąco — kwadratowe i prostokątne',
+    en: 'Hot finished square and rectangular hollow sections',
+  },
+  'EN 10365 IPE': {
+    ru: 'Двутавры IPE с параллельными гранями полок',
+    pl: 'Dwuteowniki IPE o równoległych półkach',
+    en: 'IPE beams with parallel flanges',
+  },
+  'EN 10365 HEA': {
+    ru: 'Широкополочные двутавры HE A, лёгкий ряд',
+    pl: 'Dwuteowniki szerokostopowe HE A, szereg lekki',
+    en: 'HE A wide flange beams, light series',
+  },
+  'EN 10365 HEB': {
+    ru: 'Широкополочные двутавры HE B',
+    pl: 'Dwuteowniki szerokostopowe HE B',
+    en: 'HE B wide flange beams',
+  },
+  'DIN 1026-2': {
+    ru: 'Швеллеры UPE с параллельными гранями полок',
+    pl: 'Ceowniki UPE o równoległych półkach',
+    en: 'UPE channels with parallel flanges',
+  },
+  'EN 10056-1': {
+    ru: 'Уголки стальные равнополочные',
+    pl: 'Kątowniki stalowe równoramienne',
+    en: 'Equal leg steel angles',
+  },
+  'EN 10131': {
+    ru: 'Лист холоднокатаный — допуски толщины',
+    pl: 'Blachy walcowane na zimno — tolerancje grubości',
+    en: 'Cold rolled sheet — thickness tolerances',
+  },
+  'EN 10143': {
+    ru: 'Лист с покрытием горячим способом (оцинкованный) — допуски толщины',
+    pl: 'Blachy powlekane ogniowo (ocynkowane) — tolerancje grubości',
+    en: 'Hot-dip coated (galvanised) sheet — thickness tolerances',
+  },
+  'EN 10051': {
+    ru: 'Лист горячекатаный — допуски толщины',
+    pl: 'Blachy walcowane na gorąco — tolerancje grubości',
+    en: 'Hot rolled sheet — thickness tolerances',
+  },
 };
 
 export function standardTitle(s: StandardTable, locale: Locale): string {
@@ -163,6 +253,21 @@ const standardIntros: Record<string, L10n> = {
     ru: 'Канавки для выхода шлифовального круга форм E и F на валах и в отверстиях: радиус r, глубина t1 и ширина f; у формы F ещё ширина g и глубина t2 в торец заплечика. Для каждого размера — диаметры валов при обычных нагрузках и при повышенных знакопеременных нагрузках.',
     pl: 'Podcięcia obróbkowe form E i F na wałach i w otworach: promień r, głębokość t1 i szerokość f; w formie F także szerokość g i głębokość t2 w powierzchni czołowej odsadzenia. Dla każdego wymiaru — średnice wałów przy zwykłych obciążeniach i przy podwyższonych obciążeniach zmiennych.',
     en: 'Relief grooves (undercuts) of forms E and F on shafts and in holes: radius r, depth t1 and width f; form F also has the width g and the depth t2 into the shoulder face. For each size — the shaft diameters under normal loads and under higher alternating loads.',
+  },
+  'EN 10131': {
+    ru: 'Допуск толщины ± (мм) по группе предела текучести, толщине и ширине листа; обычный класс и особый класс S. Марка находит свою группу по числу в имени: DC01…DC07 — первая, HC300LA — вторая.',
+    pl: 'Tolerancja grubości ± (mm) według grupy granicy plastyczności, grubości i szerokości blachy; klasa zwykła i klasa specjalna S. Gatunek trafia do grupy według liczby w nazwie: DC01…DC07 — pierwsza, HC300LA — druga.',
+    en: 'Thickness tolerance ± (mm) by yield strength group, thickness and sheet width; normal and special class S. A grade finds its group by the number in its name: DC01…DC07 — the first, HC300LA — the second.',
+  },
+  'EN 10143': {
+    ru: 'Допуск толщины ± (мм) листа с покрытием горячим способом (оцинкованного) по группе предела текучести, толщине и ширине листа; обычный класс и особый класс S. DX51D и S550GD стоят во второй группе по имени. «—» — источники расходятся или число есть только в одном, здесь его нет.',
+    pl: 'Tolerancja grubości ± (mm) blach powlekanych ogniowo (ocynkowanych) według grupy granicy plastyczności, grubości i szerokości; klasa zwykła i klasa specjalna S. DX51D i S550GD stoją w drugiej grupie z nazwy. «—» — źródła się różnią albo liczbę podaje tylko jedno, więc jej tu nie ma.',
+    en: 'Thickness tolerance ± (mm) of hot-dip coated (galvanised) sheet by yield strength group, thickness and width; normal and special class S. DX51D and S550GD stand in the second group by name. «—» — the sources differ or only one gives the number, so it is not here.',
+  },
+  'EN 10051': {
+    ru: 'Допуск толщины ± (мм) горячекатаного листа по категории A…D (по пределу текучести) и для марок DD11…DD14 по EN 10111; толщина до 12,5 мм, ширина до 1800 мм — то, в чём два источника совпали.',
+    pl: 'Tolerancja grubości ± (mm) blach walcowanych na gorąco według kategorii A…D (granica plastyczności) i dla gatunków DD11…DD14 wg EN 10111; grubość do 12,5 mm, szerokość do 1800 mm — tam, gdzie dwa źródła się zgadzają.',
+    en: 'Thickness tolerance ± (mm) of hot rolled sheet by category A…D (yield strength) and for the grades DD11…DD14 of EN 10111; up to 12.5 mm thick and 1800 mm wide — where two sources agree.',
   },
 };
 
@@ -254,8 +359,14 @@ const columnUnit: Record<string, Record<string, string>> = {
   'DIN 981': { mass_g: 'g' },
   'ISO 286': { d_to: 'mm' },
   'ISO 492': { over: 'mm', to: 'mm' },
+  'EN 10210-2': { m: 'kg/m' },
+  'EN 10365 IPE': { m: 'kg/m' },
+  'EN 10365 HEA': { m: 'kg/m' },
+  'EN 10365 HEB': { m: 'kg/m' },
+  'DIN 1026-2': { m: 'kg/m' },
+  'EN 10056-1': { m: 'kg/m' },
 };
-const unitless = new Set(['size', 'name', 'metric', 'grade', 'class', 'ring', 'what', 'unit', 'bars', 'mandrel', 'bend', 'end', 'preferred', 'fabric_only', 'source', 'second', 'choice', 'series', 'l_from', 'tabs', 'k_min', 'k_max', 'k_min_below_8', 'lengths']);
+const unitless = new Set(['size', 'name', 'metric', 'grade', 'class', 'ring', 'what', 'unit', 'bars', 'mandrel', 'bend', 'end', 'preferred', 'fabric_only', 'source', 'second', 'choice', 'series', 'l_from', 'tabs', 'k_min', 'k_max', 'k_min_below_8', 'lengths', 'short_lengths', 'group', 't_over', 't_to']);
 
 export function unitOf(s: StandardTable, column: string): string {
   if (columnUnit[s.id]?.[column]) return columnUnit[s.id][column];
@@ -267,6 +378,11 @@ export function unitOf(s: StandardTable, column: string): string {
 export function columnLabel(column: string): string {
   const named: Record<string, string> = {
     size: '', name: '', metric: 'M', tap_drill: 'Ø', d_to: '≤ d', d_from: '> d', mass_g: 'm', fabric_only: 'mesh', l_from: 'l', mass: 'm/l', area: 'As',
+    // (sheet: the thickness band and the tolerance ± by the sheet's width, S — the special class)
+    group: '', t_over: 't >, mm', t_to: 't ≤, mm', w1200: 'w ≤ 1200', w1500: '1200 < w ≤ 1500', wide: 'w > 1500', w1800: '1500 < w ≤ 1800',
+    s_w1200: 'S: w ≤ 1200', s_w1500: 'S: 1200 < w ≤ 1500', s_wide: 'S: w > 1500', short_lengths: 'l (short)',
+    // (ISO 4014: the thread's length b by the bolt's length)
+    b_125: 'b (l ≤ 125)', b_200: 'b (125 < l ≤ 200)', b_long: 'b (l > 200)', dl: 'dL',
   };
   if (column in named) return named[column];
   return column

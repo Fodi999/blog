@@ -5,14 +5,14 @@ import type { Locale } from '@/lib/i18n';
    Texts around the numbers live in lib/dict/*. */
 export const status = {
   /** The newest build of the program and its date (the app's «Что нового»). */
-  version: '0.15.237',
-  versionDate: '2026-12-12',
+  version: '0.15.248',
+  versionDate: '2026-12-14',
   /** The build and the day the home page's screenshots of the window were taken on. */
   shots: { version: '0.15.202', date: '2026-12-04' },
   /** When the numbers below were taken. */
-  checked: '2026-12-12',
+  checked: '2026-12-14',
   /** The full kernel check: every test of the kernel, the document, materials and saved failures. */
-  tests: { passed: 1742, failed: 0, seconds: 395 },
+  tests: { passed: 1793, failed: 0, seconds: 539 },
   /** Kernel failures saved from real work: fixed ones are replayed on every check; open ones wait (the inbox of
       `python3 tools/cases.py`): fillets and chamfers, Booleans (boolean, subtract, perforate), everything else. */
   cases: { fixed: 252, open: 123, openRounding: 61, openBoolean: 47, openOther: 15 },
@@ -98,7 +98,10 @@ export type Bench = {
   fresh?: boolean;
 };
 
-/** 12.12.2026, Monge 0.15.237 (DIN 6885 parallel keys built by the kernel): the full check — 1742 passed, 0 failed, 43
+/** 14.12.2026, Monge 0.15.248 (sheet-metal parts and the sheet tables EN 10131 / 10143 / 10051; since 0.15.237 also pins,
+    set screws, retaining rings, ISO 4014 and ISO 7380-1 bolts and screws, hollow sections and rolled beams): the full check —
+    1793 passed, 0 failed, 52 ignored, 539 s; the bridge's tests — 206, 98 s. Before that,
+    12.12.2026, Monge 0.15.237 (DIN 6885 parallel keys built by the kernel): the full check — 1742 passed, 0 failed, 43
     ignored, 395 s; the bridge's tests — 195, 86 s; new row: the keys (`--test key_build`: 228 sizes × forms A and B,
     3 tests, 0.26 s). Before that, 0.15.236 (tab washers MB built by the kernel): the full check — 1738 passed, 0 failed, 43
     ignored, 388 s; the bridge's tests — 194, 84 s; new row: the tab washers (`--test tab_washer_build`: 21 sizes,
@@ -130,7 +133,7 @@ export const benchmarks: Bench[] = [
   { id: 'stepExam', group: 'exam', ok: true, rev: '0.15.234', fresh: true },
   { id: 'stepCorpus', group: 'exam', ok: false, time: [16], rev: '0.15.234', fresh: true },
   { id: 'chamfer', group: 'exam', ok: false, time: [0.62], rev: '0.15.196' },
-  { id: 'bridge', group: 'window', ok: true, time: [86], rev: '0.15.237', fresh: true },
+  { id: 'bridge', group: 'window', ok: true, time: [98], rev: '0.15.248', fresh: true },
   { id: 'words', group: 'window', ok: true, rev: '0.15.202' },
   { id: 'libraryPut', group: 'window', ok: true, time: [0.7, 2.3], join: 'range', rev: '0.15.202' },
   { id: 'bearings', group: 'models', ok: true, time: [2.0], rev: '0.15.234', fresh: true },
