@@ -167,7 +167,13 @@
    "bolt-iso-4017",
    "screw-iso-4762",
    "bolt-joint-iso-4017",
-   "shaft"
+   "shaft",
+   "bolt-iso-4014",
+   "screw-iso-7380-1",
+   "set-screw-iso-4026",
+   "set-screw-iso-4027",
+   "set-screw-iso-4028",
+   "set-screw-iso-4029"
   ]
  },
  {
@@ -1817,7 +1823,8 @@
   ],
   "usedBy": [
    "bolt-iso-4017",
-   "bolt-joint-iso-4017"
+   "bolt-joint-iso-4017",
+   "bolt-iso-4014"
   ]
  },
  {
@@ -2075,7 +2082,9 @@
    "westfieldfasteners.co.uk (Tables 1, 2 — b)",
    "b in the three (M60, 125 < l ≤ 200: none in two, 132 on fasten.it — none taken); the length ranges in the first only, each end row checked by its own lg = l − b and ls = lg − 5 P; ISO 4014:2022 not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "bolt-iso-4014"
+  ]
  },
  {
   "id": "ISO 4032",
@@ -2682,7 +2691,9 @@
    "boellhoff.com (Böllhoff data sheets — dk, k, s, t to M12; the lengths in stock)",
    "dk, k, s in the three (M16 in two); t in two (M16 in one — not built); rf (the middle of max and min) and dL in the second only — reference sizes; the lengths: the span both the first list and the maker's stock show, in the preferred lengths 6…60; the standard's own length ranges and its thread length b not seen in two sources — every screw is threaded to the head; ISO 7380-1:2022 (changed least head sizes and lengths) not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "screw-iso-7380-1"
+  ]
  },
  {
   "id": "ISO 4026",
@@ -3005,7 +3016,9 @@
    "IS 6094 (Part 1):2006, identical with ISO 4026:2003 — Table 1 with the stepped line of the commercial lengths and the shaded short lengths",
    "fasten.it (DIN EN ISO 4026: d, P, the point, s, e, t, the commercial lengths)"
   ],
-  "usedBy": []
+  "usedBy": [
+   "set-screw-iso-4026"
+  ]
  },
  {
   "id": "ISO 4027",
@@ -3332,7 +3345,9 @@
    "IS 6094 (Part 2):2006, identical with ISO 4027:2003 — Table 1 with the stepped line of the commercial lengths and the shaded short lengths",
    "fasten.it (DIN EN ISO 4027: d, P, the point, s, e, t, the commercial lengths)"
   ],
-  "usedBy": []
+  "usedBy": [
+   "set-screw-iso-4027"
+  ]
  },
  {
   "id": "ISO 4028",
@@ -3685,7 +3700,9 @@
    "IS 6094 (Part 3):2006, identical with ISO 4028:2003 — Table 1 with the stepped line of the commercial lengths and the shaded short lengths",
    "fasten.it (DIN EN ISO 4028: d, P, the point, s, e, t, the commercial lengths)"
   ],
-  "usedBy": []
+  "usedBy": [
+   "set-screw-iso-4028"
+  ]
  },
  {
   "id": "ISO 4029",
@@ -4009,7 +4026,9 @@
    "IS 6094 (Part 4):2006, identical with ISO 4029:2003 — Table 1 with the stepped line of the commercial lengths and the shaded short lengths",
    "fasten.it (DIN EN ISO 4029: d, P, the point, s, e, t, the commercial lengths)"
   ],
-  "usedBy": []
+  "usedBy": [
+   "set-screw-iso-4029"
+  ]
  },
  {
   "id": "ISO 15",
@@ -6420,7 +6439,8 @@
    "the 1981 / 2011 values; DIN 471:2026-05 not seen"
   ],
   "usedBy": [
-   "shaft"
+   "shaft",
+   "retaining-ring-din-471"
   ]
  },
  {
@@ -6951,7 +6971,9 @@
    "fasten.it (DIN 471:2011)",
    "all 56 rows in the three; five single slips settled two against one: 42 a = 6.5 (fasten.it 6.2), 56 d3 = 51.8 and 58 d3 = 53.8 (Westfield 51.5, 53.5), 68 d3 = 63.5 (fasten.it 53.5), 82 d3 = 76.5 (fasten.it 78.5); DIN 471:2026-05 not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "retaining-ring-din-471"
+  ]
  },
  {
   "id": "DIN 472",
@@ -7584,7 +7606,9 @@
    "Seeger-Orbis, Katalog Seeger-Ringe, 8th ed., charts J 8 – J 150",
    "all 55 rows in the three; eight single slips settled two against one: 14 b = 1.9, 20 a = 4.2, 24 a = 4.4, 31 b = 3.2, 78 a = 8.5 (the catalogue 1.8, 4.1, 4.3, 3.1; fasten.it 7.9 at 78), 31 and 32 s = 1.2 (Westfield 1.5), 37 b = 3.6 (fasten.it 3.7); a newer edition of DIN 472 not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "retaining-ring-din-472"
+  ]
  },
  {
   "id": "DIN 509",
@@ -8778,7 +8802,9 @@
    "engineeringhardware.com (d, c, the range of lengths)",
    "fullerfasteners.com (d with its m6 and h8 limits, c)"
   ],
-  "usedBy": []
+  "usedBy": [
+   "pin-iso-2338"
+  ]
  },
  {
   "id": "EN 10080",
@@ -10651,7 +10677,9 @@
    "staticstools.eu (every section’s page: a, b, t, r, A, G; standard EN 10210-2)",
    "the 217 sizes both list are taken (the first lists 200 more — not taken); in every one the outer radius 1.5 t, the area and the mass agree, and the area of the outline here agrees with them within 0.6 %; the standard's own text not seen; cold formed sections (EN 10219, thin walls from 20 × 20) are another table — not here yet"
   ],
-  "usedBy": []
+  "usedBy": [
+   "hollow-section-en-10210-2"
+  ]
  },
  {
   "id": "EN 10365 IPE",
@@ -10838,7 +10866,9 @@
    "staticstools.eu (every beam's page: h, b, tf, tw, r1, A, G; standards DIN 1025-5, Euronorm 19-57)",
    "all 18 beams in both, every size equal; the area of the outline here agrees with the printed one within 0.6 %; the standard's own text not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "beam-ipe-en-10365"
+  ]
  },
  {
   "id": "EN 10365 HEA",
@@ -11081,7 +11111,9 @@
    "eurocodeapplied.com (names EN 10365 as the standard that superseded Euronorm 53-62 and DIN 1025-3, and says it does not give the root radius)",
    "all 24 beams in three sources, every size and mass equal; the area of the outline here agrees with the printed one within 0.6 %; the standard's own text not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "beam-hea-en-10365"
+  ]
  },
  {
   "id": "EN 10365 HEB",
@@ -11323,7 +11355,9 @@
    "britishsteel.co.uk (a second mill: mass, h, b, tw, tf the same in all 24; its own root radius differs in seven numbers — the radius here is the one of the first two sources)",
    "all 24 beams in three sources, every size and mass equal; the area of the outline here agrees with the printed one within 0.6 %; the standard's own text not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "beam-heb-en-10365"
+  ]
  },
  {
   "id": "DIN 1026-2",
@@ -11474,7 +11508,9 @@
    "staticstools.eu (every channel's page: h, b, tf, tw, r, A, G; standard DIN 1026-2)",
    "all 14 channels in both, every size and mass equal; the area of the outline here agrees with the printed one within 0.6 %; the standard's own text not seen. The channels with sloped flanges (UPN, DIN 1026-1) are not here: the slope rule was not read in two sources"
   ],
-  "usedBy": []
+  "usedBy": [
+   "channel-upe-din-1026-2"
+  ]
  },
  {
   "id": "EN 10056-1",
@@ -12354,7 +12390,9 @@
    "staticstools.eu (every angle's page: b, t, r1, r2, A, G; standard EN 10056-1)",
    "115 sizes stand in both; 107 agree in every number and are here; eight differ in a radius and are left out until a third source settles them: 25 × 3, 25 × 4, 45 × 3, 63 × 5, 63 × 6, 70 × 5, 75 × 4, 90 × 6. Sizes one source alone has (77 of the mill, 19 of the other) are not here. The area of the outline agrees with the printed one within 0.6 %; the standard's own text not seen"
   ],
-  "usedBy": []
+  "usedBy": [
+   "angle-en-10056-1"
+  ]
  },
  {
   "id": "EN 10131",

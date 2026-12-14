@@ -22,7 +22,13 @@ export function parseId(id: string): { slug: string; page: string; option: strin
   return m ? { slug: m[1], page: m[2], option: m[3] } : null;
 }
 
-type Facts = { d?: number; pitch?: number; l?: number; grip?: number; D?: number; B?: number; thread?: string; allowance?: number; seals?: string; balls?: boolean; shape?: string; ribs?: string; thread_size?: string; a?: number; b?: number; c?: number; s?: number; tabs?: number; h?: number; chamfer?: number; shaft?: [number, number]; form?: string };
+type Facts = { d?: number; pitch?: number; l?: number; grip?: number; D?: number; B?: number; thread?: string; allowance?: number; seals?: string; balls?: boolean; shape?: string; ribs?: string; thread_size?: string; a?: number; b?: number; c?: number; s?: number; tabs?: number; h?: number; chamfer?: number; shaft?: [number, number]; form?: string;
+  /** a set screw's point: flat (ISO 4026), cone (4027), dog (4028), cup (4029) */
+  point?: string;
+  /** a retaining ring: as supplied («free») or «seated» in its groove; for a shaft (DIN 471) or a bore (DIN 472); the groove's diameter */
+  state?: string; for?: 'shaft' | 'bore'; d2?: number;
+  /** a steel section: its designation, wall, web, flange, the mass of a metre by the table */
+  section?: string; t?: number; tw?: number; tf?: number; m_per_m?: number };
 
 export type Entry = { item: LibraryItem; page: DlPage; opt: DlOption & { facts?: Facts; sha?: (string | null)[]; params?: Record<string, unknown> } };
 
@@ -85,7 +91,7 @@ export function record(e: Entry, locale: Locale, full = false) {
       : null,
     standards: (item.standards ?? []).map((sid) => standardById(sid)).filter((s) => s !== undefined).map((s) => ({ id: s.id, table_url: `${SITE_URL}/${locale}/library/standards/${s.slug}` })),
     dimensions: {
-      ...(f.d != null ? { nominal_diameter_mm: f.d } : {}),
+      ...(f.d != null && !f.for ? { nominal_diameter_mm: f.d } : {}),
       ...(f.pitch != null ? { thread_pitch_mm: f.pitch } : {}),
       ...(f.thread_size ? { thread_size: f.thread_size } : {}),
       ...(f.l != null ? { length_mm: f.l } : {}),
@@ -97,6 +103,9 @@ export function record(e: Entry, locale: Locale, full = false) {
       ...(f.c != null ? { c_mm: f.c } : {}),
       ...(f.s != null ? { thickness_mm: f.s } : {}),
       ...(f.h != null ? { height_mm: f.h } : {}),
+      ...(f.t != null ? { wall_mm: f.t } : {}),
+      ...(f.tw != null ? { web_mm: f.tw } : {}),
+      ...(f.tf != null ? { flange_mm: f.tf } : {}),
       ...(f.chamfer != null ? { chamfer_mm: f.chamfer } : {}),
       overall_mm: opt.sizeMm,
     },
@@ -119,6 +128,22 @@ export function record(e: Entry, locale: Locale, full = false) {
           },
         }
       : {}),
+    // a set screw's point; a retaining ring's shaft or bore and its state; a steel section's designation and the
+    // mass of a metre the table gives (the files are a piece of one length)
+    ...(f.point ? { set_screw: { point: f.point, standard: page.std ?? null } } : {}),
+    ...(f.for
+      ? {
+          retaining_ring: {
+            for: f.for,
+            [f.for === 'shaft' ? 'shaft_diameter_mm' : 'bore_diameter_mm']: f.d ?? null,
+            groove_diameter_mm: f.d2 ?? null,
+            state: f.state ?? null,
+            state_means: f.state === 'seated' ? (f.for === 'shaft' ? 'opened to the groove diameter, as it sits on the shaft' : 'pressed to the groove diameter, as it sits in the bore') : 'as supplied (free)',
+            outline: "Monge's own rule — the standard leaves the ring's shape to the maker",
+          },
+        }
+      : {}),
+    ...(f.section ? { section: { designation: f.section, length_mm: f.l ?? null, mass_kg_per_m: f.m_per_m ?? null, any_length_in_monge: '1 … 12 000 mm' } } : {}),
     material: item.material[locale],
     mass: { kg: opt.massKg, estimated: true, basis: 'mesh volume × 7850 kg/m³ (steel)' },
     bodies: opt.bodies,
@@ -178,7 +203,56 @@ const FAMILY_RAW: [string, string[]][] = [
   [String.raw`\b(?:shafts?|axles?|вал\p{L}*|ос[ьи]|wał\p{L}*|wal\p{L}*|oś)\b`, ['shaft']],
   [String.raw`\b(?:en\s*10080|rebars?|reinforc\p{L}*|арматур\p{L}*|pręt\p{L}*|pret\p{L}*|zbroj\p{L}*|b500[abc]?)\b`, ['rebar-en-10080']],
   [String.raw`\b(?:bolted\s*joints?|joints?|соединени\p{L}*|połączeni\p{L}*|polaczeni\p{L}*)\b`, ['bolt-joint-iso-4017']],
+  // a bolt with a plain shank: named by its standard (DIN 931) or by its partial thread
+  [String.raw`\b(?:iso\s*4014|din\s*931|part(?:ly|ial(?:ly)?)?[\s-]*thread\p{L}*|неполн\p{L}*\s+резьб\p{L}*|niepełn\p{L}*\s+gwint\p{L}*|niepeln\p{L}*\s+gwint\p{L}*|gwint\p{L}*\s+częściow\p{L}*|gwint\p{L}*\s+czesciow\p{L}*)\b`, ['bolt-iso-4014']],
+  [String.raw`\b(?:iso\s*7380(?:-1)?|button[\s-]*head\p{L}*|полукругл\p{L}*|półokrągł\p{L}*|polokragl\p{L}*|soczewkow\p{L}*|półkulist\p{L}*|polkulist\p{L}*)\b`, ['screw-iso-7380-1']],
+  [String.raw`\b(?:iso\s*402[6-9]|din\s*91[3-6]|set[\s-]*screws?|grub[\s-]*screws?|установочн\p{L}*|dociskow\p{L}*|bez\s*łbow\p{L}*|bez\s*lbow\p{L}*)\b`, ['set-screw-iso-4026', 'set-screw-iso-4027', 'set-screw-iso-4028', 'set-screw-iso-4029']],
+  [String.raw`\b(?:iso\s*2338|din\s*7|dowel[\s-]*pins?|parallel[\s-]*pins?|pins?|штифт\p{L}*|kołk\p{L}*|kolk\p{L}*|kołek|kolek)\b`, ['pin-iso-2338']],
+  // a retaining ring (not a bearing's ring, not the tab washer «стопорная шайба»)
+  [String.raw`\b(?:din\s*47[12]|retaining[\s-]*rings?|circlips?|snap[\s-]*rings?|стопорн\p{L}*\s+кольц\p{L}*|кольц\p{L}*\s+стопорн\p{L}*|pierście\p{L}*\s+osadcz\p{L}*|pierscie\p{L}*\s+osadcz\p{L}*|seeger\p{L}*|segering\p{L}*)\b`, ['retaining-ring-din-471', 'retaining-ring-din-472']],
+  [String.raw`\b(?:en\s*10210(?:-2)?|hollow[\s-]*sections?|rhs|shs|профильн\p{L}*|profil\p{L}*\s+zamkni\p{L}*|kształtownik\p{L}*\s+zamkni\p{L}*|ksztaltownik\p{L}*\s+zamkni\p{L}*|rur\p{L}*\s+(?:kwadrat|prostok)\p{L}*)\b`, ['hollow-section-en-10210-2']],
+  [String.raw`\b(?:ipe\s*\d*)\b`, ['beam-ipe-en-10365']],
+  [String.raw`\b(?:hea\s*\d*|he\s*\d+\s*a)\b`, ['beam-hea-en-10365']],
+  [String.raw`\b(?:heb\s*\d*|he\s*\d+\s*b)\b`, ['beam-heb-en-10365']],
+  [String.raw`\b(?:en\s*10365|i[\s-]*beams?|h[\s-]*beams?|wide[\s-]*flange\p{L}*|двутавр\p{L}*|dwuteown\p{L}*)\b`, ['beam-ipe-en-10365', 'beam-hea-en-10365', 'beam-heb-en-10365']],
+  [String.raw`\b(?:upe\s*\d*|din\s*1026(?:-2)?|channels?|швеллер\p{L}*|ceownik\p{L}*)\b`, ['channel-upe-din-1026-2']],
+  [String.raw`\b(?:en\s*10056(?:-1)?|equal[\s-]*(?:leg[\s-]*)?angles?|angles?|уголок|уголк\p{L}*|kątownik\p{L}*|katownik\p{L}*)\b`, ['angle-en-10056-1']],
 ];
+
+const SECTIONS = ['hollow-section-en-10210-2', 'beam-ipe-en-10365', 'beam-hea-en-10365', 'beam-heb-en-10365', 'channel-upe-din-1026-2', 'angle-en-10056-1'];
+const SET_SCREWS = ['set-screw-iso-4026', 'set-screw-iso-4027', 'set-screw-iso-4028', 'set-screw-iso-4029'];
+const RINGS = ['retaining-ring-din-471', 'retaining-ring-din-472'];
+/** The old DIN numbers of the ISO standards the parts are built by. */
+const DIN_AS_ISO: Record<string, string> = { 'DIN 933': 'ISO 4017', 'DIN 931': 'ISO 4014', 'DIN 912': 'ISO 4762', 'DIN 934': 'ISO 4032', 'DIN 125': 'ISO 7089', 'DIN 913': 'ISO 4026', 'DIN 914': 'ISO 4027', 'DIN 915': 'ISO 4028', 'DIN 916': 'ISO 4029' };
+/** A part's standard is the one asked: the same, its part («ISO 7380» → ISO 7380-1, «EN 10210» → EN 10210-2), or the
+    family of one table of it («EN 10365» → EN 10365 IPE / HEA / HEB). */
+const stdIs = (sid: string, asked: string) => {
+  const n = sid.replace(/\s+/g, ' ').toUpperCase();
+  return n === asked || n.startsWith(`${asked}-`) || n.replace(/ (?:IPE|HEA|HEB)$/, '') === asked;
+};
+/** A section's designation as the pages' rows have it: «IPE 200», «HEB 300», «100 × 100 × 5», «L 50 × 50 × 5». */
+export function sectionOf(s: string, families: string[]): string | undefined {
+  const be = /(?<![\p{L}])(ipe|hea|heb|upe)\s*(\d{2,4})(?![\p{N}])/u.exec(s);
+  if (be) return `${be[1].toUpperCase()} ${be[2]}`;
+  const he = /(?<![\p{L}])he\s*(\d{2,4})\s*([ab])(?![\p{L}])/u.exec(s);
+  if (he) return `HE${he[2].toUpperCase()} ${he[1]}`;
+  const n = (x: string) => String(num(x));
+  if (families.includes('angle-en-10056-1')) {
+    const a = /(?<![\p{N}.])(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)(?:\s*x\s*(\d+(?:\.\d+)?))?(?![\p{N}])/u.exec(s);
+    if (a && a[3]) return `L ${n(a[1])} × ${n(a[2])} × ${n(a[3])}`;
+    // «50x5» — a leg and its thickness; «50x50» — both legs, any thickness
+    if (a) return num(a[1]) === num(a[2]) ? `L ${n(a[1])} × ${n(a[2])} ×` : `L ${n(a[1])} × ${n(a[1])} × ${n(a[2])}`;
+  }
+  if (families.includes('hollow-section-en-10210-2')) {
+    const h = /(?<![\p{N}.])(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)(?:\s*x\s*(\d+(?:\.\d+)?))?(?![\p{N}])/u.exec(s);
+    // the table puts the larger side first; without a wall — every wall of that outline
+    if (h) {
+      const [a, b] = [num(h[1]), num(h[2])].sort((x, y) => y - x);
+      return h[3] ? `${a} × ${b} × ${n(h[3])}` : `${a} × ${b} ×`;
+    }
+  }
+  return undefined;
+}
 
 const FAMILY_WORDS: [RegExp, string[]][] = FAMILY_RAW.map(([src, fams]) => [new RegExp(`(?<![\\p{L}\\p{N}])(?:${src.replace(/\\b/g, '')})(?![\\p{L}\\p{N}])`, 'iu'), fams]);
 
@@ -197,6 +271,12 @@ export type Query = {
   form?: 'A' | 'B';
   /** the shaft a key is asked for (mm) */
   shaft?: number;
+  /** a set screw's point */
+  point?: 'flat' | 'cone' | 'dog' | 'cup';
+  /** a retaining ring as supplied or seated in its groove */
+  state?: 'free' | 'seated';
+  /** a steel section's designation as the pages' rows have it («IPE 200», «100 × 100 × 5»; ending «×» — any wall) */
+  section?: string;
   thread?: 'cosmetic' | 'exact' | 'print';
   format?: DlFormat;
   standard?: string;
@@ -225,6 +305,27 @@ export function parseQuery(raw: string, filters: Partial<Query> = {}): Query {
   if (q.families.includes('bearing-iso-15') && !brgWord && q.families.length > 1) q.families = q.families.filter((f) => f !== 'bearing-iso-15');
   const std = /\b(iso|din|en)\s*(\d{2,5}(?:-\d)?)\b/.exec(s);
   if (std) q.standard = `${std[1].toUpperCase()} ${std[2]}`;
+  if (q.standard && DIN_AS_ISO[q.standard]) q.standard = DIN_AS_ISO[q.standard];
+  // a bolt with a partial thread named: not the fully threaded ISO 4017 (unless that is named too)
+  if (q.families.includes('bolt-iso-4014')) q.families = q.families.filter((f) => f !== 'bolt-iso-4017' || /4017|933/.test(s));
+  // a button head or a set screw named: not the cap screw or the bolt of the plain «screw» / «винт» / «śruba»
+  if (q.families.some((f) => f === 'screw-iso-7380-1' || SET_SCREWS.includes(f))) q.families = q.families.filter((f) => !['screw-iso-4762', 'bolt-iso-4017'].includes(f) || /4762|912|4017|933|cap[\s-]*screw|łbem\s+walc|lbem\s+walc/.test(s));
+  if (q.families.some((f) => SET_SCREWS.includes(f))) {
+    const pt = /плоск|flat|płask|plask|4026|din\s*913/.test(s) ? 'flat' : /коническ|конус|cone|stożk|stozk|4027|din\s*914/.test(s) ? 'cone' : /цапф|dog|czop|4028|din\s*915/.test(s) ? 'dog' : /засверл|cup|wgłęb|wgleb|4029|din\s*916/.test(s) ? 'cup' : undefined;
+    if (pt) {
+      q.point = pt;
+      const keep = `set-screw-iso-${4026 + ['flat', 'cone', 'dog', 'cup'].indexOf(pt)}`;
+      q.families = q.families.filter((f) => !SET_SCREWS.includes(f) || f === keep);
+    }
+  }
+  // a retaining ring: DIN 471 on a shaft, DIN 472 in a bore; the shaft named is the one it goes on
+  if (q.families.some((f) => RINGS.includes(f))) {
+    if (/472|bore|hole|internal|отверст|внутрен|otwor|wewn/.test(s) && !/471/.test(s)) q.families = q.families.filter((f) => f !== 'retaining-ring-din-471');
+    else if (/471|shaft|external|вал|наружн|wał|zewn/.test(s)) q.families = q.families.filter((f) => f !== 'retaining-ring-din-472');
+    q.families = q.families.filter((f) => f !== 'shaft');
+    if (/канавк|seated|installed|w\s+rowku|osadzon/.test(s)) q.state = 'seated';
+    else if (/свободн|free|supplied|swobodn/.test(s)) q.state = 'free';
+  }
   // M12x60, M12 x 60, M12-60, M12 60, M(14)x40
   // the length is a number of its own: «M24 3MF» has none (the 3 is the format's)
   const m = /(?<![\p{L}\p{N}])[mм]\s*\(?(\d+(?:\.\d+)?)\)?(?:\s*(?:x|-|\s)\s*(\d+(?:\.\d+)?)(?![\p{L}\p{N}.]))?/u.exec(s);
@@ -281,12 +382,42 @@ export function parseQuery(raw: string, filters: Partial<Query> = {}): Query {
     const len = /\b(300|6000|12000)\b/.exec(s);
     if (len) q.l = num(len[1]);
   }
+  // the numbers of a part without a thread: the standards' own numbers and a pin's tolerance (m6, h8) are not sizes
+  const bare = s.replace(/\b(?:iso|din|en)\s*\d{1,5}(?:-\d)?\b/g, ' ').replace(/(?<![\p{L}])[mh]\s*\d+(?![\p{N}.x])/gu, ' ');
+  if (q.families.includes('pin-iso-2338')) {
+    // a pin: d × l («штифт 6x30», «pin Ø6 x 20», «kołek 8 m6 x 40»)
+    const pm = /(?<![\p{L}\p{N}.])(?:ø|⌀|d)?\s*(\d+(?:\.\d+)?)(?:\s*x\s*(\d+(?:\.\d+)?))?(?![\p{N}])/u.exec(bare);
+    if (pm) {
+      q.d = num(pm[1]);
+      q.l = pm[2] ? num(pm[2]) : undefined;
+    }
+  }
+  if (q.families.some((f) => RINGS.includes(f))) {
+    // a ring: the shaft's or the bore's diameter («кольцо DIN 471 20», «circlip 20x1.2», «на вал 25»)
+    const rd = /(?<![\p{L}\p{N}.])(?:ø|⌀|d)?\s*(\d+(?:\.\d+)?)(?![\p{N}])/u.exec(bare);
+    q.d = rd ? num(rd[1]) : undefined;
+    q.l = undefined;
+  }
+  if (q.families.length && q.families.every((f) => SECTIONS.includes(f))) {
+    // a section: its designation; the files are one length (Monge cuts any), so a length asked is not a difference
+    q.section = sectionOf(s, q.families);
+    q.d = undefined;
+    q.l = undefined;
+  }
   if (/печат|druk|print|\b3d\b|fdm/.test(s)) q.thread = 'print';
   else if (/настоящ|реальн|rzeczywist|\breal\b|exact|model(?:l)?ed thread|helical/.test(s)) q.thread = 'exact';
   else if (/условн|umown|cosmetic|simplif|plain thread/.test(s)) q.thread = 'cosmetic';
   const fmt = /\b(step|stp|stl|3mf|glb|gltf)\b/.exec(s);
   if (fmt) q.format = (fmt[1] === 'stp' ? 'step' : fmt[1] === 'gltf' ? 'glb' : fmt[1]) as DlFormat;
-  return { ...q, ...Object.fromEntries(Object.entries(filters).filter(([, v]) => v !== undefined && v !== '')) } as Query;
+  const out = { ...q, ...Object.fromEntries(Object.entries(filters).filter(([, v]) => v !== undefined && v !== '')) } as Query;
+  if (out.standard && DIN_AS_ISO[out.standard]) out.standard = DIN_AS_ISO[out.standard];
+  // a size b × h (× l) given for a section family is its outline, not a key's section
+  if (out.key && out.families.length && out.families.every((f) => SECTIONS.includes(f))) {
+    out.section = sectionOf(`${out.key}${out.l != null ? `x${out.l}` : ''}`, out.families);
+    out.key = undefined;
+    out.l = undefined;
+  }
+  return out;
 }
 
 const SIZE_FAMILIES = ['bolt-iso-4017', 'screw-iso-4762', 'nut-iso-4032', 'washer-iso-7089', 'bolt-joint-iso-4017'];
@@ -298,7 +429,7 @@ function compare(e: Entry, q: Query): { ok: boolean; diff: string[]; score: numb
   let score = 0;
   const slug = e.item.slug;
   if (q.families.length && !q.families.includes(slug)) return { ok: false, diff: ['other part'], score: -1e9 };
-  if (q.standard && !(e.item.standards ?? []).some((s) => s.replace(/\s+/g, ' ').toUpperCase() === q.standard)) return { ok: false, diff: ['other standard'], score: -1e9 };
+  if (q.standard && !(e.item.standards ?? []).some((s) => stdIs(s, q.standard!))) return { ok: false, diff: ['other standard'], score: -1e9 };
   if (q.d != null) {
     if (f.d === q.d) score += 10;
     else diff.push(f.d != null ? `diameter ${f.d} instead of ${q.d}` : 'no diameter');
@@ -331,6 +462,19 @@ function compare(e: Entry, q: Query): { ok: boolean; diff: string[]; score: numb
     if (f.shaft && q.shaft > f.shaft[0] && q.shaft <= f.shaft[1]) score += 10;
     else diff.push(f.shaft ? `for shafts over ${f.shaft[0]} up to ${f.shaft[1]} mm, not Ø${q.shaft}` : 'no shaft range');
   }
+  if (q.point) {
+    if (f.point === q.point) score += 6;
+    else diff.push(f.point ? `point ${f.point} instead of ${q.point}` : 'no point');
+  }
+  if (q.state) {
+    if (f.state === q.state) score += 3;
+    else diff.push(f.state ? `${f.state} instead of ${q.state}` : 'no free / seated state');
+  }
+  if (q.section) {
+    const row = e.page.row ?? '';
+    if (row === q.section || (q.section.endsWith('×') && row.startsWith(q.section))) score += 10;
+    else diff.push(row ? `${row} instead of ${q.section.replace(/ ×$/, '')}` : 'no section');
+  }
   if (q.seals) {
     if (f.seals?.toLowerCase() === q.seals || (q.seals === 'open' && f.seals === 'open')) score += 4;
     else diff.push(`seals ${f.seals} instead of ${q.seals}`);
@@ -352,6 +496,7 @@ function compare(e: Entry, q: Query): { ok: boolean; diff: string[]; score: numb
   if (!q.thread) score += f.thread === 'exact' ? 0.3 : f.thread === 'cosmetic' ? 0.2 : f.thread === 'print' ? 0 : 0.25;
   if (!q.seals && f.seals) score += f.seals === '2Z' ? 0.2 : 0;
   if (!q.form && f.form) score += f.form === 'A' ? 0.1 : 0;
+  if (!q.state && f.state) score += f.state === 'free' ? 0.1 : 0;
   // among the nearest: the closest size and length first (M12 × 61 → M12 × 60, M12 × 65; M13 × 60 → M12, M14)
   const kb = q.key ? q.key.split('x').map(Number) : null;
   const far =
@@ -367,14 +512,14 @@ export type SearchResult = { match: 'exact' | 'not_found' | 'browse'; query: Que
 /** Exact geometries first; with none — `not_found` and the nearest, each with what differs. */
 export function search(q: Query): SearchResult {
   const notes: string[] = [];
-  const asked = q.d != null || q.l != null || q.bearing || q.km || q.mb || q.key || q.form || q.shaft != null || q.thread || q.seals || q.format || q.families.length || q.standard;
+  const asked = q.d != null || q.l != null || q.bearing || q.km || q.mb || q.key || q.form || q.shaft != null || q.thread || q.seals || q.format || q.families.length || q.standard || q.section || q.point || q.state;
   if (!asked) return { match: 'browse', query: q, total: 0, results: [], notes: ['Nothing in the query names a part or a size: try «ISO 4017 M12x60», «6204-2RS», «rebar Ø16».'] };
   let pool = allEntries();
   if (!q.families.length && q.d != null && !q.bearing && !q.km && !q.mb) pool = pool.filter((e) => SIZE_FAMILIES.includes(e.item.slug));
   // a standard alone names the part it is the main standard of (ISO 4017 → the bolt, not the joint that also uses it);
   // a standard that is no part's main one (ISO 261, ISO 7089 in a joint) still finds every part built by it
   if (q.standard && !q.families.length) {
-    const main = pool.filter((e) => (e.item.standards?.[0] ?? '').replace(/\s+/g, ' ').toUpperCase() === q.standard);
+    const main = pool.filter((e) => stdIs(e.item.standards?.[0] ?? '', q.standard!));
     if (main.length) pool = main;
   }
   const scored = pool.map((e) => ({ entry: e, ...compare(e, q) })).filter((x) => x.score > -1e8);

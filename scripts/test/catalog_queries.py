@@ -51,6 +51,25 @@ CASES = [
     ('/api/v1/models?standard=ISO%204017&size=M12&length=60&thread=exact&format=step', 'exact', 'bolt-iso-4017--m12-x-60--exact'),
     ('/api/v1/models?size=6204&category=bearing-iso-15', 'exact', 'bearing-iso-15--6204--2z'),
     ('/api/v1/models?q=M12x60&thread=print&format=step', 'not_found', lambda r: r.get('differs')),
+    ('DIN 933 M12x60', 'exact', 'bolt-iso-4017--m12-x-60--exact'),
+    # the families of 0.15.238–246 (exported from the kernel's tables 2026-12-14)
+    ('болт M12x100 с неполной резьбой', 'exact', 'bolt-iso-4014--m12-x-100--exact'),
+    ('partially threaded hex bolt M12x100 cosmetic', 'exact', 'bolt-iso-4014--m12-x-100--cosmetic'),
+    ('śruba DIN 931 M16x120 STEP', 'exact', 'bolt-iso-4014--m16-x-120--exact'),
+    ('button head screw M8x20', 'exact', 'screw-iso-7380-1--m8-x-20--exact'),
+    ('ISO 7380-1 M16x30', 'not_found', None),
+    ('установочный винт M6x10 с плоским концом', 'exact', 'set-screw-iso-4026--m6-x-10--exact'),
+    ('set screw cone point M5x8', 'exact', 'set-screw-iso-4027--m5-x-8--exact'),
+    ('DIN 916 M6x8', 'exact', 'set-screw-iso-4029--m6-x-8--exact'),
+    ('штифт 6x30', 'exact', 'pin-iso-2338--d6-x-30--std'),
+    ('dowel pin 8 m6 x 40', 'exact', 'pin-iso-2338--d8-x-40--std'),
+    ('стопорное кольцо для вала 20', 'exact', 'retaining-ring-din-471--d20--free'),
+    ('circlip DIN 472 40 seated', 'exact', 'retaining-ring-din-472--d40--seated'),
+    ('двутавр HEB 300', 'exact', 'beam-heb-en-10365--heb-300--std'),
+    ('профильная труба 100x100x5', 'exact', 'hollow-section-en-10210-2--100x100x5--std'),
+    ('kątownik 50x5', 'exact', 'angle-en-10056-1--l50x50x5--std'),
+    ('/api/v1/models?size=IPE%20200', 'exact', 'beam-ipe-en-10365--ipe-200--std'),
+    ('/api/v1/models?size=100x100x5&category=hollow-section-en-10210-2', 'exact', 'hollow-section-en-10210-2--100x100x5--std'),
 ]
 ok = 0
 for q, want, first in CASES:

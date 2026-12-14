@@ -6,6 +6,9 @@ plan.json + results.json in the shape of plan_library.py / export_full.py, so ch
 go on as before. No 3MF: the new program does not write it yet — those sizes have three files.
 
 Usage: MONGE_EXPORT=<dir> python3 scripts/monge/export_kernel.py <Monge repository> 604 605 608 … MB0 MB1 … 8x7x40 …
+       (or whole families of 0.15.238–246: bolt-iso-4014 screw-iso-7380-1 set-screw-iso-4026 … 4029 pin-iso-2338
+        retaining-ring-din-471 / 472 hollow-section-en-10210-2 beam-ipe-en-10365 beam-hea-… beam-heb-… channel-upe-din-1026-2
+        angle-en-10056-1; one page: bolt-iso-4014/m10-x-50)
 Then:  MONGE_EXPORT=<dir> python3 scripts/monge/check_files.py
        python3 scripts/monge/render_sizes.py <dir> bearing-iso-15            (a picture of every size; tab-washer-din-5406, key-din-6885)
        MONGE_MERGE=1 python3 scripts/downloads-json.py <dir> data/downloads.json <version> <date> <standards dump>"""
@@ -25,6 +28,18 @@ WASHER = [('std', L('', '', ''), {})]
 KEYS = [('a', L('форма A, скруглённые концы', 'forma A, zaokrąglone końce', 'form A, round ends'), {'form': 'A'}),
         ('b', L('форма B, прямые концы', 'forma B, proste końce', 'form B, square ends'), {'form': 'B'})]
 OPTIONS = {SLUG: BEAR, MB: WASHER, KEY: KEYS}
+# the families the exporter names whole (`bolt-iso-4014`, or one page `bolt-iso-4014/m10-x-50`): it says each page's
+# label, group, row and standard itself (`meta`), so their plan is made from its lines
+THREADS = [('cosmetic', L('условная резьба', 'gwint umowny', 'cosmetic thread'), {'threads': 'cosmetic'}),
+           ('exact', L('настоящая резьба', 'gwint rzeczywisty', 'real thread'), {'threads': 'exact'})]
+RINGS = [('free', L('свободное, как поставляют', 'swobodny, jak dostarczany', 'free, as supplied'), {'state': 'free'}),
+         ('seated', L('в канавке', 'w rowku', 'seated in the groove'), {'state': 'seated'})]
+ONE = [('std', L('', '', ''), {})]
+FAMILIES = {'bolt-iso-4014': THREADS, 'screw-iso-7380-1': THREADS, 'set-screw-iso-4026': THREADS, 'set-screw-iso-4027': THREADS,
+            'set-screw-iso-4028': THREADS, 'set-screw-iso-4029': THREADS, 'pin-iso-2338': ONE, 'retaining-ring-din-471': RINGS,
+            'retaining-ring-din-472': RINGS, 'hollow-section-en-10210-2': ONE, 'beam-ipe-en-10365': ONE, 'beam-hea-en-10365': ONE,
+            'beam-heb-en-10365': ONE, 'channel-upe-din-1026-2': ONE, 'angle-en-10056-1': ONE}
+OPTIONS.update(FAMILIES)
 def key_parts(n):
     p = n.lower().split('x')
     return (p[0], p[1], float(p[2])) if len(p) == 3 else None
@@ -37,6 +52,8 @@ if run.returncode != 0:
 plan = {}
 results = {}
 for n in names:
+    if n.split('/')[0] in FAMILIES:
+        continue
     if key_parts(n):
         b, h, l = key_parts(n); size = f'{b}x{h}'; ln = f'{l:g}'
         plan.setdefault(KEY, []).append({'id': n.lower(), 'group': f'{b} × {h}', 'label': f'{b} × {h} × {ln}', 'params': {'size': size, 'length': l},
@@ -56,9 +73,20 @@ for line in run.stdout.splitlines():
     r = json.loads(line)
     key = f"{r['slug']}/{r['page']}/{r['opt']}"
     opt = next(o for o in OPTIONS[r['slug']] if o[0] == r['opt'])
+    m = r.get('meta')
+    if m and not any(p['id'] == r['page'] for p in plan.get(r['slug'], [])):
+        plan.setdefault(r['slug'], []).append({'id': r['page'], 'group': m['group'], 'label': m['label'], 'params': m['params'],
+                                               'options': [{'id': o[0], 'label': o[1], 'params': {**m['params'], **o[2]}} for o in FAMILIES[r['slug']]],
+                                               'row': m['row'], 'std': m['std']})
+    if 'error' in r:
+        print('REFUSED', key, r['error'], flush=True)
+        results[key] = {'slug': r['slug'], 'page': r['page'], 'opt': r['opt'], 'params': {**m['params'], **opt[2]}, 'ok': False, 'error': r['error']}
+        continue
     base = f"{OUT}/{key}/{r['slug']}-{r['page']}-{r['opt']}"
     files = {e: os.path.getsize(f'{base}.{e}') for e in ('step', 'stl', 'glb') if os.path.exists(f'{base}.{e}')}
-    if r['slug'] == KEY:
+    if m:
+        who = m['params']
+    elif r['slug'] == KEY:
         b, h, l = key_parts(r['page']); who = {'size': f'{b}x{h}', 'length': l}
     else:
         who = {'size': r['page'].upper()} if r['slug'] == MB else {'name': r['page']}

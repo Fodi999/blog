@@ -626,6 +626,534 @@
     "defaultPage": "m10-x-40"
   },
   {
+    "slug": "bolt-iso-4014",
+    "category": "fasteners",
+    "title": {
+      "ru": "Болт с шестигранной головкой и неполной резьбой ISO 4014",
+      "pl": "Śruba z łbem sześciokątnym z niepełnym gwintem ISO 4014",
+      "en": "Hexagon head bolt, partly threaded, ISO 4014"
+    },
+    "summary": {
+      "ru": "29 резьб от M1,6 до M64 во всех длинах ряда — 289 размеров, каждый с условной и с настоящей винтовой резьбой. Длина резьбы b — по таблице ISO 4014 в трёх ступенях длины болта (до 125, 125…200 и свыше 200 мм); головка — как у ISO 4017. Длины резьбы сверены в трёх источниках, ряды длин — в одном, и каждый конец ряда проверен по напечатанному lg = l − b. Своё правило Monge: сбег резьбы 30° от среднего диаметра к стержню, выше — гладкий стержень Ø d; размеры номинальные, без допусков. Издание ISO 4014:2022 не читалось.",
+      "pl": "29 gwintów od M1,6 do M64 we wszystkich długościach szeregu — 289 rozmiarów, każdy z gwintem umownym i rzeczywistym śrubowym. Długość gwintu b — z tablicy ISO 4014 w trzech przedziałach długości śruby (do 125, 125…200 i ponad 200 mm); łeb — jak w ISO 4017. Długości gwintu sprawdzone w trzech źródłach, szeregi długości — w jednym, a każdy koniec szeregu — przez wydrukowane lg = l − b. Własna reguła Monge: wybieg gwintu 30° od średnicy podziałowej do trzpienia, wyżej gładki trzpień Ø d; wymiary nominalne, bez tolerancji. Wydania ISO 4014:2022 nie czytano.",
+      "en": "29 threads from M1.6 to M64 in every length of the series — 289 sizes, each with a cosmetic and a real helical thread. The thread length b by the ISO 4014 table in its three steps of bolt length (up to 125, 125…200 and over 200 mm); the head as ISO 4017's. Thread lengths checked in three sources, the length series in one, each end of a series against the printed lg = l − b. Monge's own rule: a 30° thread run-out from the pitch diameter to the shank, above it a plain Ø d shank; sizes nominal, without tolerances. The 2022 edition of ISO 4014 was not read."
+    },
+    "material": {
+      "ru": "Сталь; для крепежа — также нержавеющая A2 и A4",
+      "pl": "Stal; elementy złączne także ze stali nierdzewnej A2 i A4",
+      "en": "Steel; fasteners also in stainless A2 and A4"
+    },
+    "dimensions": "M12 × 100",
+    "massKg": 0.09988,
+    "version": "0.15.248",
+    "image": "/library/bolt-iso-4014/render.webp",
+    "model": "/library/bolt-iso-4014/model.glb",
+    "finish": "steel",
+    "view": [
+      -35,
+      18
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/bolt-iso-4014/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "ISO 4014",
+      "ISO 4017",
+      "ISO 261"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "M1.6 … M64 (29)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "12 … 500 мм, ряд ISO 4014",
+          "pl": "12 … 500 mm, szereg ISO 4014",
+          "en": "12 … 500 mm, the ISO 4014 series"
+        }
+      },
+      {
+        "name": {
+          "ru": "Резьба",
+          "pl": "Gwint",
+          "en": "Thread"
+        },
+        "values": {
+          "ru": "условная · настоящая винтовая",
+          "pl": "umowny · rzeczywisty śrubowy",
+          "en": "cosmetic · real helix"
+        }
+      }
+    ],
+    "configs": 289,
+    "shown": {
+      "ru": "M12 × 100, настоящая резьба",
+      "pl": "M12 × 100, gwint rzeczywisty",
+      "en": "M12 × 100, real thread"
+    },
+    "short": {
+      "ru": "Болт ISO 4014",
+      "pl": "Śruba ISO 4014",
+      "en": "Bolt ISO 4014"
+    },
+    "defaultPage": "m12-x-100",
+    "rotate": [
+      0,
+      0,
+      -70
+    ]
+  },
+  {
+    "slug": "screw-iso-7380-1",
+    "category": "fasteners",
+    "title": {
+      "ru": "Винт с полукруглой головкой и внутренним шестигранником ISO 7380-1",
+      "pl": "Śruba z łbem soczewkowym i gniazdem sześciokątnym ISO 7380-1",
+      "en": "Hexagon socket button head screw ISO 7380-1"
+    },
+    "summary": {
+      "ru": "M3…M12 в длинах от 6 до 60 мм — 68 размеров, каждый с условной и с настоящей резьбой. Головка dk, k и шестигранник s — по таблице ISO 7380-1, сверены в трёх источниках, глубина шестигранника t — в двух. Длины — не ряд стандарта (его нет в двух источниках), а те, что есть сразу в двух списках поставки. Купол — сфера радиусом rf с площадкой dL вокруг шестигранника (справочные числа одного источника). Резьба до головки: длина резьбы по стандарту в двух источниках не найдена. M16 не построен — его длины и глубина t есть только в одном источнике. Размеры номинальные, без допусков; издание 2022 года не читалось.",
+      "pl": "M3…M12 w długościach od 6 do 60 mm — 68 rozmiarów, każdy z gwintem umownym i rzeczywistym. Łeb dk, k i gniazdo s z tablicy ISO 7380-1, sprawdzone w trzech źródłach, głębokość gniazda t — w dwóch. Długości to nie szereg normy (nie ma go w dwóch źródłach), lecz te, które są jednocześnie w dwóch listach dostaw. Kopułka — sfera o promieniu rf z płaskim polem dL wokół gniazda (liczby pomocnicze z jednego źródła). Gwint do łba: długości gwintu wg normy nie znaleziono w dwóch źródłach. M16 nie zbudowano — jego długości i głębokość t są tylko w jednym źródle. Wymiary nominalne, bez tolerancji; wydania z 2022 roku nie czytano.",
+      "en": "M3…M12 in lengths 6 to 60 mm — 68 sizes, each with a cosmetic and a real thread. Head dk, k and socket s by the ISO 7380-1 table, checked in three sources, the socket depth t in two. The lengths are not the standard's series (two sources do not have it) but those in two supply lists at once. The dome is a sphere of radius rf with a flat dL round the socket (reference numbers of one source). Threaded to the head: the standard's thread length was not found in two sources. M16 is not built — its lengths and depth t are in one source only. Sizes nominal, without tolerances; the 2022 edition was not read."
+    },
+    "material": {
+      "ru": "Сталь; для крепежа — также нержавеющая A2 и A4",
+      "pl": "Stal; elementy złączne także ze stali nierdzewnej A2 i A4",
+      "en": "Steel; fasteners also in stainless A2 and A4"
+    },
+    "dimensions": "M8 × 20",
+    "massKg": 0.00989,
+    "version": "0.15.248",
+    "image": "/library/screw-iso-7380-1/render.webp",
+    "model": "/library/screw-iso-7380-1/model.glb",
+    "finish": "steel",
+    "view": [
+      -35,
+      28
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/screw-iso-7380-1/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "ISO 7380-1",
+      "ISO 261"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "M3 … M12 (7)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "6 … 60 мм",
+          "pl": "6 … 60 mm",
+          "en": "6 … 60 mm"
+        }
+      },
+      {
+        "name": {
+          "ru": "Резьба",
+          "pl": "Gwint",
+          "en": "Thread"
+        },
+        "values": {
+          "ru": "условная · настоящая винтовая",
+          "pl": "umowny · rzeczywisty śrubowy",
+          "en": "cosmetic · real helix"
+        }
+      }
+    ],
+    "configs": 68,
+    "shown": {
+      "ru": "M8 × 20, настоящая резьба",
+      "pl": "M8 × 20, gwint rzeczywisty",
+      "en": "M8 × 20, real thread"
+    },
+    "short": {
+      "ru": "Винт ISO 7380-1",
+      "pl": "Śruba ISO 7380-1",
+      "en": "Button head screw ISO 7380-1"
+    },
+    "defaultPage": "m8-x-20"
+  },
+  {
+    "slug": "set-screw-iso-4026",
+    "category": "fasteners",
+    "title": {
+      "ru": "Установочный винт с шестигранным углублением и плоским концом ISO 4026",
+      "pl": "Wkręt dociskowy z gniazdem sześciokątnym i płaskim końcem ISO 4026",
+      "en": "Hexagon socket set screw with flat point ISO 4026"
+    },
+    "summary": {
+      "ru": "M1,6…M24 в длинах таблицы (2…60 мм) — 112 размеров, каждый с условной и с настоящей резьбой. Конец, ключ s, глубина углубления t — по таблице ISO 4026; числа сверены в двух источниках, а «короткие» винты (закрашенные клетки таблицы: угол 120° и мельче углубление) — по одному. Конец: конус 45° до плоской площадки dp; у M5 конец — Ø3,46: это конец резьбы, он уже внутри допуска dp (3,2…3,5). Своё правило Monge: дно углубления плоское, без конуса от сверла; размеры номинальные, без допусков. Издания 2026 года (добавлен M30) не читались.",
+      "pl": "M1,6…M24 w długościach tablicy (2…60 mm) — 112 rozmiarów, każdy z gwintem umownym i rzeczywistym. Koniec, klucz s, głębokość gniazda t z tablicy ISO 4026; liczby sprawdzone w dwóch źródłach, a wkręty „krótkie” (zacieniowane pola tablicy: kąt 120° i płytsze gniazdo) — w jednym. Koniec: stożek 45° do płaskiego czoła dp; przy M5 koniec ma Ø3,46: to koniec gwintu, mieści się już w tolerancji dp (3,2…3,5). Własna reguła Monge: dno gniazda płaskie, bez stożka od wiertła; wymiary nominalne, bez tolerancji. Wydań z 2026 roku (dodano M30) nie czytano.",
+      "en": "M1.6…M24 in the table's lengths (2…60 mm) — 112 sizes, each with a cosmetic and a real thread. The point, socket s, socket depth t by the ISO 4026 table; numbers checked in two sources, the «short» screws (the table's shaded cells: a 120° angle and a shallower socket) in one. The point: a 45° cone to the flat dp; at M5 the end is Ø3.46 — the end of the thread, already within dp's tolerance (3.2…3.5). Monge's own rule: the socket's bottom is flat, without a drill cone; sizes nominal, without tolerances. The 2026 editions (M30 added) were not read."
+    },
+    "material": {
+      "ru": "Сталь",
+      "pl": "Stal",
+      "en": "Steel"
+    },
+    "dimensions": "M8 × 12",
+    "massKg": 0.00317,
+    "version": "0.15.248",
+    "image": "/library/set-screw-iso-4026/render.webp",
+    "model": "/library/set-screw-iso-4026/model.glb",
+    "finish": "steel",
+    "view": [
+      -35,
+      28
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/set-screw-iso-4026/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "ISO 4026",
+      "ISO 261"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "M1.6 … M24 (13)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "2 … 60 мм, ряд ISO 4026",
+          "pl": "2 … 60 mm, szereg ISO 4026",
+          "en": "2 … 60 mm, the ISO 4026 series"
+        }
+      },
+      {
+        "name": {
+          "ru": "Резьба",
+          "pl": "Gwint",
+          "en": "Thread"
+        },
+        "values": {
+          "ru": "условная · настоящая винтовая",
+          "pl": "umowny · rzeczywisty śrubowy",
+          "en": "cosmetic · real helix"
+        }
+      }
+    ],
+    "configs": 112,
+    "shown": {
+      "ru": "M8 × 12, настоящая резьба",
+      "pl": "M8 × 12, gwint rzeczywisty",
+      "en": "M8 × 12, real thread"
+    },
+    "short": {
+      "ru": "Установочный винт ISO 4026",
+      "pl": "Wkręt dociskowy ISO 4026",
+      "en": "Set screw ISO 4026"
+    },
+    "defaultPage": "m8-x-12"
+  },
+  {
+    "slug": "set-screw-iso-4027",
+    "category": "fasteners",
+    "title": {
+      "ru": "Установочный винт с шестигранным углублением и коническим концом ISO 4027",
+      "pl": "Wkręt dociskowy z gniazdem sześciokątnym i końcem stożkowym ISO 4027",
+      "en": "Hexagon socket set screw with cone point ISO 4027"
+    },
+    "summary": {
+      "ru": "M1,6…M24 в длинах таблицы (2…60 мм) — 112 размеров, каждый с условной и с настоящей резьбой. Конец, ключ s, глубина углубления t — по таблице ISO 4027; числа сверены в двух источниках, а «короткие» винты (закрашенные клетки таблицы: угол 120° и мельче углубление) — по одному. Конец: конус 90° (у коротких винтов 120°) до площадки dt. Своё правило Monge: дно углубления плоское, без конуса от сверла; размеры номинальные, без допусков. Издания 2026 года (добавлен M30) не читались.",
+      "pl": "M1,6…M24 w długościach tablicy (2…60 mm) — 112 rozmiarów, każdy z gwintem umownym i rzeczywistym. Koniec, klucz s, głębokość gniazda t z tablicy ISO 4027; liczby sprawdzone w dwóch źródłach, a wkręty „krótkie” (zacieniowane pola tablicy: kąt 120° i płytsze gniazdo) — w jednym. Koniec: stożek 90° (w krótkich wkrętach 120°) do czoła dt. Własna reguła Monge: dno gniazda płaskie, bez stożka od wiertła; wymiary nominalne, bez tolerancji. Wydań z 2026 roku (dodano M30) nie czytano.",
+      "en": "M1.6…M24 in the table's lengths (2…60 mm) — 112 sizes, each with a cosmetic and a real thread. The point, socket s, socket depth t by the ISO 4027 table; numbers checked in two sources, the «short» screws (the table's shaded cells: a 120° angle and a shallower socket) in one. The point: a 90° cone (120° on short screws) to the flat dt. Monge's own rule: the socket's bottom is flat, without a drill cone; sizes nominal, without tolerances. The 2026 editions (M30 added) were not read."
+    },
+    "material": {
+      "ru": "Сталь",
+      "pl": "Stal",
+      "en": "Steel"
+    },
+    "dimensions": "M8 × 12",
+    "massKg": 0.00278,
+    "version": "0.15.248",
+    "image": "/library/set-screw-iso-4027/render.webp",
+    "model": "/library/set-screw-iso-4027/model.glb",
+    "finish": "steel",
+    "view": [
+      -35,
+      28
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/set-screw-iso-4027/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "ISO 4027",
+      "ISO 261"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "M1.6 … M24 (13)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "2 … 60 мм, ряд ISO 4027",
+          "pl": "2 … 60 mm, szereg ISO 4027",
+          "en": "2 … 60 mm, the ISO 4027 series"
+        }
+      },
+      {
+        "name": {
+          "ru": "Резьба",
+          "pl": "Gwint",
+          "en": "Thread"
+        },
+        "values": {
+          "ru": "условная · настоящая винтовая",
+          "pl": "umowny · rzeczywisty śrubowy",
+          "en": "cosmetic · real helix"
+        }
+      }
+    ],
+    "configs": 112,
+    "shown": {
+      "ru": "M8 × 12, настоящая резьба",
+      "pl": "M8 × 12, gwint rzeczywisty",
+      "en": "M8 × 12, real thread"
+    },
+    "short": {
+      "ru": "Установочный винт ISO 4027",
+      "pl": "Wkręt dociskowy ISO 4027",
+      "en": "Set screw ISO 4027"
+    },
+    "defaultPage": "m8-x-12"
+  },
+  {
+    "slug": "set-screw-iso-4028",
+    "category": "fasteners",
+    "title": {
+      "ru": "Установочный винт с шестигранным углублением и цапфой ISO 4028",
+      "pl": "Wkręt dociskowy z gniazdem sześciokątnym i czopem ISO 4028",
+      "en": "Hexagon socket set screw with dog point ISO 4028"
+    },
+    "summary": {
+      "ru": "M1,6…M24 в длинах таблицы (2…60 мм) — 106 размеров, каждый с условной и с настоящей резьбой. Конец, ключ s, глубина углубления t и длина цапфы z — по таблице ISO 4028; числа сверены в двух источниках, а «короткие» винты (закрашенные клетки таблицы: угол 120° и мельче углубление) — по одному. Конец: цапфа Ø dp длиной z после конуса 45°; у M5 цапфа — Ø3,46: это конец резьбы, он уже внутри допуска dp (3,2…3,5). Своё правило Monge: дно углубления плоское, без конуса от сверла; размеры номинальные, без допусков. Издания 2026 года (добавлен M30) не читались.",
+      "pl": "M1,6…M24 w długościach tablicy (2…60 mm) — 106 rozmiarów, każdy z gwintem umownym i rzeczywistym. Koniec, klucz s, głębokość gniazda t i długość czopa z z tablicy ISO 4028; liczby sprawdzone w dwóch źródłach, a wkręty „krótkie” (zacieniowane pola tablicy: kąt 120° i płytsze gniazdo) — w jednym. Koniec: czop Ø dp o długości z za stożkiem 45°; przy M5 czop ma Ø3,46: to koniec gwintu, mieści się już w tolerancji dp (3,2…3,5). Własna reguła Monge: dno gniazda płaskie, bez stożka od wiertła; wymiary nominalne, bez tolerancji. Wydań z 2026 roku (dodano M30) nie czytano.",
+      "en": "M1.6…M24 in the table's lengths (2…60 mm) — 106 sizes, each with a cosmetic and a real thread. The point, socket s, socket depth t and dog length z by the ISO 4028 table; numbers checked in two sources, the «short» screws (the table's shaded cells: a 120° angle and a shallower socket) in one. The point: a dog Ø dp of length z after a 45° cone; at M5 the dog is Ø3.46 — the end of the thread, already within dp's tolerance (3.2…3.5). Monge's own rule: the socket's bottom is flat, without a drill cone; sizes nominal, without tolerances. The 2026 editions (M30 added) were not read."
+    },
+    "material": {
+      "ru": "Сталь",
+      "pl": "Stal",
+      "en": "Steel"
+    },
+    "dimensions": "M8 × 12",
+    "massKg": 0.00263,
+    "version": "0.15.248",
+    "image": "/library/set-screw-iso-4028/render.webp",
+    "model": "/library/set-screw-iso-4028/model.glb",
+    "finish": "steel",
+    "view": [
+      -35,
+      28
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/set-screw-iso-4028/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "ISO 4028",
+      "ISO 261"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "M1.6 … M24 (13)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "2 … 60 мм, ряд ISO 4028",
+          "pl": "2 … 60 mm, szereg ISO 4028",
+          "en": "2 … 60 mm, the ISO 4028 series"
+        }
+      },
+      {
+        "name": {
+          "ru": "Резьба",
+          "pl": "Gwint",
+          "en": "Thread"
+        },
+        "values": {
+          "ru": "условная · настоящая винтовая",
+          "pl": "umowny · rzeczywisty śrubowy",
+          "en": "cosmetic · real helix"
+        }
+      }
+    ],
+    "configs": 106,
+    "shown": {
+      "ru": "M8 × 12, настоящая резьба",
+      "pl": "M8 × 12, gwint rzeczywisty",
+      "en": "M8 × 12, real thread"
+    },
+    "short": {
+      "ru": "Установочный винт ISO 4028",
+      "pl": "Wkręt dociskowy ISO 4028",
+      "en": "Set screw ISO 4028"
+    },
+    "defaultPage": "m8-x-12"
+  },
+  {
+    "slug": "set-screw-iso-4029",
+    "category": "fasteners",
+    "title": {
+      "ru": "Установочный винт с шестигранным углублением и засверленным концом ISO 4029",
+      "pl": "Wkręt dociskowy z gniazdem sześciokątnym i końcem wklęsłym ISO 4029",
+      "en": "Hexagon socket set screw with cup point ISO 4029"
+    },
+    "summary": {
+      "ru": "M1,6…M24 в длинах таблицы (2…60 мм) — 112 размеров, каждый с условной и с настоящей резьбой. Конец, ключ s, глубина углубления t — по таблице ISO 4029; числа сверены в двух источниках, а «короткие» винты (закрашенные клетки таблицы: угол 120° и мельче углубление) — по одному. Конец: конус 45° до кромки dz и лунка 120°; на кромке — площадка 0,02 d (своё правило Monge: через неё точный конус лунки стыкуется с резьбой). Своё правило Monge: дно углубления плоское, без конуса от сверла; размеры номинальные, без допусков. Издания 2026 года (добавлен M30) не читались.",
+      "pl": "M1,6…M24 w długościach tablicy (2…60 mm) — 112 rozmiarów, każdy z gwintem umownym i rzeczywistym. Koniec, klucz s, głębokość gniazda t z tablicy ISO 4029; liczby sprawdzone w dwóch źródłach, a wkręty „krótkie” (zacieniowane pola tablicy: kąt 120° i płytsze gniazdo) — w jednym. Koniec: stożek 45° do krawędzi dz i wgłębienie 120°; na krawędzi pole 0,02 d (własna reguła Monge: przez nie dokładny stożek wgłębienia łączy się z gwintem). Własna reguła Monge: dno gniazda płaskie, bez stożka od wiertła; wymiary nominalne, bez tolerancji. Wydań z 2026 roku (dodano M30) nie czytano.",
+      "en": "M1.6…M24 in the table's lengths (2…60 mm) — 112 sizes, each with a cosmetic and a real thread. The point, socket s, socket depth t by the ISO 4029 table; numbers checked in two sources, the «short» screws (the table's shaded cells: a 120° angle and a shallower socket) in one. The point: a 45° cone to the rim dz and a 120° cup; on the rim a land of 0.02 d (Monge's own rule: through it the exact cone of the cup meets the thread). Monge's own rule: the socket's bottom is flat, without a drill cone; sizes nominal, without tolerances. The 2026 editions (M30 added) were not read."
+    },
+    "material": {
+      "ru": "Сталь",
+      "pl": "Stal",
+      "en": "Steel"
+    },
+    "dimensions": "M8 × 12",
+    "massKg": 0.00308,
+    "version": "0.15.248",
+    "image": "/library/set-screw-iso-4029/render.webp",
+    "model": "/library/set-screw-iso-4029/model.glb",
+    "finish": "steel",
+    "view": [
+      -35,
+      28
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/set-screw-iso-4029/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "ISO 4029",
+      "ISO 261"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "M1.6 … M24 (13)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "2 … 60 мм, ряд ISO 4029",
+          "pl": "2 … 60 mm, szereg ISO 4029",
+          "en": "2 … 60 mm, the ISO 4029 series"
+        }
+      },
+      {
+        "name": {
+          "ru": "Резьба",
+          "pl": "Gwint",
+          "en": "Thread"
+        },
+        "values": {
+          "ru": "условная · настоящая винтовая",
+          "pl": "umowny · rzeczywisty śrubowy",
+          "en": "cosmetic · real helix"
+        }
+      }
+    ],
+    "configs": 112,
+    "shown": {
+      "ru": "M8 × 12, настоящая резьба",
+      "pl": "M8 × 12, gwint rzeczywisty",
+      "en": "M8 × 12, real thread"
+    },
+    "short": {
+      "ru": "Установочный винт ISO 4029",
+      "pl": "Wkręt dociskowy ISO 4029",
+      "en": "Set screw ISO 4029"
+    },
+    "defaultPage": "m8-x-12"
+  },
+  {
     "slug": "bearing-iso-15",
     "category": "bearings",
     "title": {
@@ -1057,5 +1585,677 @@
       "en": "Parallel key DIN 6885"
     },
     "defaultPage": "8x7x40"
+  },
+  {
+    "slug": "pin-iso-2338",
+    "category": "shafts",
+    "title": {
+      "ru": "Штифт цилиндрический ISO 2338",
+      "pl": "Kołek walcowy ISO 2338",
+      "en": "Parallel pin ISO 2338"
+    },
+    "summary": {
+      "ru": "20 диаметров от 0,6 до 50 мм во всех длинах ряда — 259 размеров. Диаметр, фаска c и диапазон длин каждого диаметра — по таблице ISO 2338, сверены в трёх источниках. Тело — 5 граней: цилиндр, два торца и две фаски. Своё правило Monge: фаска ровно c под 15° (на чертеже «≈ 15°»); диаметр номинальный — допуск m6 или h8 только в обозначении; скруглённый конец и лунка, которые стандарт разрешает, не делаются.",
+      "pl": "20 średnic od 0,6 do 50 mm we wszystkich długościach szeregu — 259 rozmiarów. Średnica, faza c i zakres długości każdej średnicy z tablicy ISO 2338, sprawdzone w trzech źródłach. Bryła ma 5 ścian: walec, dwa czoła i dwie fazy. Własna reguła Monge: faza dokładnie c pod kątem 15° (na rysunku „≈ 15°”); średnica nominalna — tolerancja m6 lub h8 tylko w oznaczeniu; zaokrąglonego końca i wgłębienia, które norma dopuszcza, nie robimy.",
+      "en": "20 diameters from 0.6 to 50 mm in every length of the series — 259 sizes. Diameter, chamfer c and each diameter's length range by the ISO 2338 table, checked in three sources. The body has 5 faces: the cylinder, two ends and two chamfers. Monge's own rule: the chamfer exactly c at 15° (the drawing says ≈ 15°); the diameter nominal — tolerance m6 or h8 only in the designation; the rounded end and the recess the standard allows are not made."
+    },
+    "material": {
+      "ru": "Сталь",
+      "pl": "Stal",
+      "en": "Steel"
+    },
+    "dimensions": "Ø8 × 40",
+    "massKg": 0.01563,
+    "version": "0.15.248",
+    "image": "/library/pin-iso-2338/render.webp",
+    "model": "/library/pin-iso-2338/model.glb",
+    "finish": "steel",
+    "view": [
+      -35,
+      18
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/pin-iso-2338/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "ISO 2338"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Диаметр",
+          "pl": "Średnica",
+          "en": "Diameter"
+        },
+        "values": "0.6 … 50 mm (20)"
+      },
+      {
+        "name": {
+          "ru": "Длина",
+          "pl": "Długość",
+          "en": "Length"
+        },
+        "values": {
+          "ru": "2 … 200 мм, ряд ISO 2338",
+          "pl": "2 … 200 mm, szereg ISO 2338",
+          "en": "2 … 200 mm, the ISO 2338 series"
+        }
+      }
+    ],
+    "configs": 259,
+    "shown": {
+      "ru": "Ø8 × 40",
+      "pl": "Ø8 × 40",
+      "en": "Ø8 × 40"
+    },
+    "short": {
+      "ru": "Штифт ISO 2338",
+      "pl": "Kołek ISO 2338",
+      "en": "Parallel pin ISO 2338"
+    },
+    "defaultPage": "d8-x-40",
+    "rotate": [
+      0,
+      0,
+      -70
+    ]
+  },
+  {
+    "slug": "retaining-ring-din-471",
+    "category": "shafts",
+    "title": {
+      "ru": "Кольцо стопорное для вала DIN 471",
+      "pl": "Pierścień osadczy sprężynujący na wałek DIN 471",
+      "en": "Retaining ring for shafts DIN 471"
+    },
+    "summary": {
+      "ru": "Обычный ряд для валов Ø3…100 — 56 колец, каждое в двух состояниях: как поставляется (внутренний диаметр d3) и в канавке (раскрыто до d2 — так кольцо сидит на валу в сборке). Толщина s, d3, высота ушек a, ширина b, отверстие ушка d5 и канавка d2 — по таблице DIN 471, сверены в трёх источниках; пять одиночных описок решены «двое против одного». Форму кольца стандарт оставляет изготовителю — она по своему правилу Monge: наружный край — смещённая окружность (ширина b напротив разреза, b/2 у разреза), ушко — круг диаметром a, отверстие ушка ровно d5, разрез 0,1·d3 + 0,5 мм, кромки острые. Издание DIN 471:2026 не читалось.",
+      "pl": "Szereg normalny na wałki Ø3…100 — 56 pierścieni, każdy w dwóch stanach: jak dostarczany (średnica wewnętrzna d3) i w rowku (rozwarty do d2 — tak siedzi na wałku w złożeniu). Grubość s, d3, wysokość uszek a, szerokość b, otwór uszka d5 i rowek d2 z tablicy DIN 471, sprawdzone w trzech źródłach; pięć pojedynczych pomyłek rozstrzygnięto „dwa przeciw jednemu”. Kształt pierścienia norma zostawia producentowi — jest według własnej reguły Monge: krawędź zewnętrzna to przesunięty okrąg (szerokość b naprzeciw rozcięcia, b/2 przy rozcięciu), uszko — okrąg o średnicy a, otwór uszka dokładnie d5, rozcięcie 0,1·d3 + 0,5 mm, krawędzie ostre. Wydania DIN 471:2026 nie czytano.",
+      "en": "The normal series for shafts Ø3…100 — 56 rings, each in two states: as supplied (inner diameter d3) and seated (opened to d2, as it sits on the shaft in an assembly). Thickness s, d3, lug height a, width b, lug hole d5 and the groove d2 by the DIN 471 table, checked in three sources; five single misprints settled two against one. The standard leaves the ring's shape to the maker — it follows Monge's own rule: the outer edge an offset circle (width b opposite the gap, b/2 at the gap), the lug a circle of diameter a, the lug hole exactly d5, the gap 0.1·d3 + 0.5 mm, sharp edges. The 2026 edition of DIN 471 was not read."
+    },
+    "material": {
+      "ru": "Пружинная сталь",
+      "pl": "Stal sprężynowa",
+      "en": "Spring steel"
+    },
+    "dimensions": "20 × 1.2",
+    "massKg": 0.00128,
+    "version": "0.15.248",
+    "image": "/library/retaining-ring-din-471/render.webp",
+    "model": "/library/retaining-ring-din-471/model.glb",
+    "finish": "steel",
+    "view": [
+      -20,
+      45
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/retaining-ring-din-471/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "DIN 471 ring",
+      "DIN 471"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Вал",
+          "pl": "Wałek",
+          "en": "Shaft"
+        },
+        "values": "Ø3 … 100 mm (56)"
+      },
+      {
+        "name": {
+          "ru": "Состояние",
+          "pl": "Stan",
+          "en": "State"
+        },
+        "values": {
+          "ru": "как поставляется · в канавке",
+          "pl": "jak dostarczany · w rowku",
+          "en": "as supplied · seated in the groove"
+        }
+      }
+    ],
+    "configs": 56,
+    "shown": {
+      "ru": "для вала 20, как поставляется",
+      "pl": "na wałek 20, jak dostarczany",
+      "en": "for a 20 mm shaft, as supplied"
+    },
+    "short": {
+      "ru": "Кольцо DIN 471",
+      "pl": "Pierścień DIN 471",
+      "en": "Retaining ring DIN 471"
+    },
+    "defaultPage": "d20"
+  },
+  {
+    "slug": "retaining-ring-din-472",
+    "category": "shafts",
+    "title": {
+      "ru": "Кольцо стопорное для отверстия DIN 472",
+      "pl": "Pierścień osadczy sprężynujący do otworu DIN 472",
+      "en": "Retaining ring for bores DIN 472"
+    },
+    "summary": {
+      "ru": "Обычный ряд для отверстий Ø8…100 — 55 колец, каждое в двух состояниях: как поставляется (наружный диаметр d3) и в канавке (сжато до d2 — так кольцо сидит в отверстии в сборке). Толщина s, d3, высота ушек a, ширина b, отверстие ушка d5 и канавка d2 — по таблице DIN 472, сверены в трёх источниках; восемь одиночных описок решены «двое против одного». Форма кольца — своё правило Monge: внутренний край — смещённая окружность (b напротив разреза, b/2 у разреза), грани разреза идут по радиусу, разрез такой, что кольцо, сжатое до отверстия d1, ещё имеет зазор 0,1·d1; отверстие ушка ровно d5; кромки острые. Более новое издание DIN 472 не читалось.",
+      "pl": "Szereg normalny do otworów Ø8…100 — 55 pierścieni, każdy w dwóch stanach: jak dostarczany (średnica zewnętrzna d3) i w rowku (ściśnięty do d2 — tak siedzi w otworze w złożeniu). Grubość s, d3, wysokość uszek a, szerokość b, otwór uszka d5 i rowek d2 z tablicy DIN 472, sprawdzone w trzech źródłach; osiem pojedynczych pomyłek rozstrzygnięto „dwa przeciw jednemu”. Kształt pierścienia — własna reguła Monge: krawędź wewnętrzna to przesunięty okrąg (b naprzeciw rozcięcia, b/2 przy rozcięciu), ściany rozcięcia biegną promieniowo, rozcięcie takie, że pierścień ściśnięty do otworu d1 ma jeszcze szczelinę 0,1·d1; otwór uszka dokładnie d5; krawędzie ostre. Nowszego wydania DIN 472 nie czytano.",
+      "en": "The normal series for bores Ø8…100 — 55 rings, each in two states: as supplied (outer diameter d3) and seated (pressed to d2, as it sits in the bore in an assembly). Thickness s, d3, lug height a, width b, lug hole d5 and the groove d2 by the DIN 472 table, checked in three sources; eight single misprints settled two against one. The ring's shape is Monge's own rule: the inner edge an offset circle (b opposite the gap, b/2 at the gap), the gap's faces radial, the gap such that the ring pressed to the bore d1 still has 0.1·d1 of it; the lug hole exactly d5; sharp edges. A newer edition of DIN 472 was not read."
+    },
+    "material": {
+      "ru": "Пружинная сталь",
+      "pl": "Stal sprężynowa",
+      "en": "Spring steel"
+    },
+    "dimensions": "40 × 1.75",
+    "massKg": 0.00508,
+    "version": "0.15.248",
+    "image": "/library/retaining-ring-din-472/render.webp",
+    "model": "/library/retaining-ring-din-472/model.glb",
+    "finish": "steel",
+    "view": [
+      -20,
+      45
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/retaining-ring-din-472/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "DIN 472"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Отверстие",
+          "pl": "Otwór",
+          "en": "Bore"
+        },
+        "values": "Ø8 … 100 mm (55)"
+      },
+      {
+        "name": {
+          "ru": "Состояние",
+          "pl": "Stan",
+          "en": "State"
+        },
+        "values": {
+          "ru": "как поставляется · в канавке",
+          "pl": "jak dostarczany · w rowku",
+          "en": "as supplied · seated in the groove"
+        }
+      }
+    ],
+    "configs": 55,
+    "shown": {
+      "ru": "для отверстия 40, как поставляется",
+      "pl": "do otworu 40, jak dostarczany",
+      "en": "for a 40 mm bore, as supplied"
+    },
+    "short": {
+      "ru": "Кольцо DIN 472",
+      "pl": "Pierścień DIN 472",
+      "en": "Retaining ring DIN 472"
+    },
+    "defaultPage": "d40"
+  },
+  {
+    "slug": "hollow-section-en-10210-2",
+    "category": "steel",
+    "title": {
+      "ru": "Труба профильная квадратная и прямоугольная EN 10210-2",
+      "pl": "Kształtownik zamknięty kwadratowy i prostokątny EN 10210-2",
+      "en": "Square and rectangular hollow section EN 10210-2"
+    },
+    "summary": {
+      "ru": "Горячекатаные трубы: квадратные 40 × 40 … 400 × 400 и прямоугольные 50 × 30 … 500 × 300, стенки 2,6…20 мм — 217 размеров. Высота, ширина, стенка и масса метра сверены в двух источниках (0 расхождений). Углы — по правилу, которым считают свойства сечений: снаружи 1,5 t, внутри 1,0 t (настоящий угол завод держит в допуске); площадь по этому контуру сходится с табличной в пределах 0,6 %. Тело — 18 граней. Файлы — отрезок 1000 мм; в программе Monge — любая длина от 1 до 12 000 мм.",
+      "pl": "Kształtowniki gorącowalcowane: kwadratowe 40 × 40 … 400 × 400 i prostokątne 50 × 30 … 500 × 300, ścianki 2,6…20 mm — 217 rozmiarów. Wysokość, szerokość, ścianka i masa metra sprawdzone w dwóch źródłach (0 rozbieżności). Naroża — według reguły, którą liczy się własności przekrojów: na zewnątrz 1,5 t, wewnątrz 1,0 t (rzeczywiste naroże huta trzyma w tolerancji); pole z tego obrysu zgadza się z tablicowym w granicach 0,6 %. Bryła ma 18 ścian. Pliki — odcinek 1000 mm; w programie Monge — dowolna długość od 1 do 12 000 mm.",
+      "en": "Hot finished sections: square 40 × 40 … 400 × 400 and rectangular 50 × 30 … 500 × 300, walls 2.6…20 mm — 217 sizes. Height, width, wall and the mass of a metre checked in two sources (0 differences). The corners by the rule section properties are computed with: 1.5 t outside, 1.0 t inside (the mill holds the real corner within its tolerance); the area of this outline agrees with the table's within 0.6 %. The body has 18 faces. The files are a 1000 mm piece; in the Monge program — any length from 1 to 12 000 mm."
+    },
+    "material": {
+      "ru": "Конструкционная сталь",
+      "pl": "Stal konstrukcyjna",
+      "en": "Structural steel"
+    },
+    "dimensions": "100 × 100 × 5",
+    "massKg": 14.70403,
+    "version": "0.15.248",
+    "image": "/library/hollow-section-en-10210-2/render.webp",
+    "model": "/library/hollow-section-en-10210-2/model.glb",
+    "finish": "satin",
+    "view": [
+      -12,
+      22
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/hollow-section-en-10210-2/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "EN 10210-2"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "40 × 40 × 2.6 … 500 × 300 × 20 (217)"
+      },
+      {
+        "name": {
+          "ru": "Длина в файлах",
+          "pl": "Długość w plikach",
+          "en": "Length in the files"
+        },
+        "values": {
+          "ru": "1000 мм (в программе — 1 … 12 000 мм)",
+          "pl": "1000 mm (w programie — 1 … 12 000 mm)",
+          "en": "1000 mm (in the program — 1 … 12 000 mm)"
+        }
+      }
+    ],
+    "configs": 217,
+    "shown": {
+      "ru": "100 × 100 × 5, отрезок 1000 мм",
+      "pl": "100 × 100 × 5, odcinek 1000 mm",
+      "en": "100 × 100 × 5, a 1000 mm piece"
+    },
+    "short": {
+      "ru": "Труба EN 10210-2",
+      "pl": "Profil zamknięty EN 10210-2",
+      "en": "Hollow section EN 10210-2"
+    },
+    "defaultPage": "100x100x5"
+  },
+  {
+    "slug": "beam-ipe-en-10365",
+    "category": "steel",
+    "title": {
+      "ru": "Двутавр IPE EN 10365",
+      "pl": "Dwuteownik IPE EN 10365",
+      "en": "IPE beam EN 10365"
+    },
+    "summary": {
+      "ru": "IPE 80 … IPE 600 — 18 номеров. Высота h, полка b, стенка tw, полка tf, радиус r у стенки и масса метра сверены в двух источниках (0 расхождений); размеры и массы по EN 10365 (раньше DIN 1025-5). Радиус у стенки новый стандарт не задаёт — взят общепринятый. Тело — 18 граней: двенадцать плоских сторон, четыре скругления, два торца. Файлы — отрезок 1000 мм; в программе Monge — любая длина от 1 до 12 000 мм.",
+      "pl": "IPE 80 … IPE 600 — 18 numerów. Wysokość h, stopka b, środnik tw, stopka tf, promień r przy środniku i masa metra sprawdzone w dwóch źródłach (0 rozbieżności); wymiary i masy wg EN 10365 (dawniej DIN 1025-5). Promienia przy środniku nowa norma nie podaje — przyjęto powszechnie stosowany. Bryła ma 18 ścian: dwanaście płaskich boków, cztery zaokrąglenia, dwa czoła. Pliki — odcinek 1000 mm; w programie Monge — dowolna długość od 1 do 12 000 mm.",
+      "en": "IPE 80 … IPE 600 — 18 sizes. Height h, flange width b, web tw, flange tf, root radius r and the mass of a metre checked in two sources (0 differences); sizes and masses by EN 10365 (formerly DIN 1025-5). The new standard does not give the root radius — the usual one is taken. The body has 18 faces: twelve flat sides, four fillets, two ends. The files are a 1000 mm piece; in the Monge program — any length from 1 to 12 000 mm."
+    },
+    "material": {
+      "ru": "Конструкционная сталь",
+      "pl": "Stal konstrukcyjna",
+      "en": "Structural steel"
+    },
+    "dimensions": "IPE 200",
+    "massKg": 22.36189,
+    "version": "0.15.248",
+    "image": "/library/beam-ipe-en-10365/render.webp",
+    "model": "/library/beam-ipe-en-10365/model.glb",
+    "finish": "satin",
+    "view": [
+      -12,
+      22
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/beam-ipe-en-10365/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "EN 10365 IPE"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Номер",
+          "pl": "Numer",
+          "en": "Size"
+        },
+        "values": "IPE 80 … IPE 600 (18)"
+      },
+      {
+        "name": {
+          "ru": "Длина в файлах",
+          "pl": "Długość w plikach",
+          "en": "Length in the files"
+        },
+        "values": {
+          "ru": "1000 мм (в программе — 1 … 12 000 мм)",
+          "pl": "1000 mm (w programie — 1 … 12 000 mm)",
+          "en": "1000 mm (in the program — 1 … 12 000 mm)"
+        }
+      }
+    ],
+    "configs": 18,
+    "shown": {
+      "ru": "IPE 200, отрезок 1000 мм",
+      "pl": "IPE 200, odcinek 1000 mm",
+      "en": "IPE 200, a 1000 mm piece"
+    },
+    "short": {
+      "ru": "Двутавр IPE",
+      "pl": "Dwuteownik IPE",
+      "en": "IPE beam"
+    },
+    "defaultPage": "ipe-200"
+  },
+  {
+    "slug": "beam-hea-en-10365",
+    "category": "steel",
+    "title": {
+      "ru": "Двутавр широкополочный HEA EN 10365",
+      "pl": "Dwuteownik szerokostopowy HEA EN 10365",
+      "en": "Wide flange beam HEA EN 10365"
+    },
+    "summary": {
+      "ru": "HEA 100 … HEA 1000 — 24 номера. Высота h, полка b, стенка tw, полка tf и масса метра сверены в трёх источниках, радиус у стенки — в двух (один завод катает свой радиус в семи номерах — взят радиус двух источников, из него же следует печатная масса). Размеры по EN 10365. Тело — 18 граней. Файлы — отрезок 1000 мм; в программе Monge — любая длина от 1 до 12 000 мм.",
+      "pl": "HEA 100 … HEA 1000 — 24 numery. Wysokość h, stopka b, środnik tw, stopka tf i masa metra sprawdzone w trzech źródłach, promień przy środniku — w dwóch (jedna huta walcuje własny promień w siedmiu numerach — przyjęto promień dwóch źródeł, z niego wynika też drukowana masa). Wymiary wg EN 10365. Bryła ma 18 ścian. Pliki — odcinek 1000 mm; w programie Monge — dowolna długość od 1 do 12 000 mm.",
+      "en": "HEA 100 … HEA 1000 — 24 sizes. Height h, flange width b, web tw, flange tf and the mass of a metre checked in three sources, the root radius in two (one mill rolls its own radius in seven sizes — the radius of two sources is taken, the printed mass follows from it). Sizes by EN 10365. The body has 18 faces. The files are a 1000 mm piece; in the Monge program — any length from 1 to 12 000 mm."
+    },
+    "material": {
+      "ru": "Конструкционная сталь",
+      "pl": "Stal konstrukcyjna",
+      "en": "Structural steel"
+    },
+    "dimensions": "HEA 200",
+    "massKg": 42.26037,
+    "version": "0.15.248",
+    "image": "/library/beam-hea-en-10365/render.webp",
+    "model": "/library/beam-hea-en-10365/model.glb",
+    "finish": "satin",
+    "view": [
+      -12,
+      22
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/beam-hea-en-10365/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "EN 10365 HEA"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Номер",
+          "pl": "Numer",
+          "en": "Size"
+        },
+        "values": "HEA 100 … HEA 1000 (24)"
+      },
+      {
+        "name": {
+          "ru": "Длина в файлах",
+          "pl": "Długość w plikach",
+          "en": "Length in the files"
+        },
+        "values": {
+          "ru": "1000 мм (в программе — 1 … 12 000 мм)",
+          "pl": "1000 mm (w programie — 1 … 12 000 mm)",
+          "en": "1000 mm (in the program — 1 … 12 000 mm)"
+        }
+      }
+    ],
+    "configs": 24,
+    "shown": {
+      "ru": "HEA 200, отрезок 1000 мм",
+      "pl": "HEA 200, odcinek 1000 mm",
+      "en": "HEA 200, a 1000 mm piece"
+    },
+    "short": {
+      "ru": "Двутавр HEA",
+      "pl": "Dwuteownik HEA",
+      "en": "HEA beam"
+    },
+    "defaultPage": "hea-200"
+  },
+  {
+    "slug": "beam-heb-en-10365",
+    "category": "steel",
+    "title": {
+      "ru": "Двутавр широкополочный HEB EN 10365",
+      "pl": "Dwuteownik szerokostopowy HEB EN 10365",
+      "en": "Wide flange beam HEB EN 10365"
+    },
+    "summary": {
+      "ru": "HEB 100 … HEB 1000 — 24 номера. Высота h, полка b, стенка tw, полка tf и масса метра сверены в трёх источниках, радиус у стенки — в двух (один завод катает свой радиус в семи номерах — взят радиус двух источников, из него же следует печатная масса). Размеры по EN 10365. Тело — 18 граней. Файлы — отрезок 1000 мм; в программе Monge — любая длина от 1 до 12 000 мм.",
+      "pl": "HEB 100 … HEB 1000 — 24 numery. Wysokość h, stopka b, środnik tw, stopka tf i masa metra sprawdzone w trzech źródłach, promień przy środniku — w dwóch (jedna huta walcuje własny promień w siedmiu numerach — przyjęto promień dwóch źródeł, z niego wynika też drukowana masa). Wymiary wg EN 10365. Bryła ma 18 ścian. Pliki — odcinek 1000 mm; w programie Monge — dowolna długość od 1 do 12 000 mm.",
+      "en": "HEB 100 … HEB 1000 — 24 sizes. Height h, flange width b, web tw, flange tf and the mass of a metre checked in three sources, the root radius in two (one mill rolls its own radius in seven sizes — the radius of two sources is taken, the printed mass follows from it). Sizes by EN 10365. The body has 18 faces. The files are a 1000 mm piece; in the Monge program — any length from 1 to 12 000 mm."
+    },
+    "material": {
+      "ru": "Конструкционная сталь",
+      "pl": "Stal konstrukcyjna",
+      "en": "Structural steel"
+    },
+    "dimensions": "HEB 200",
+    "massKg": 61.29662,
+    "version": "0.15.248",
+    "image": "/library/beam-heb-en-10365/render.webp",
+    "model": "/library/beam-heb-en-10365/model.glb",
+    "finish": "satin",
+    "view": [
+      -12,
+      22
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/beam-heb-en-10365/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "EN 10365 HEB"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Номер",
+          "pl": "Numer",
+          "en": "Size"
+        },
+        "values": "HEB 100 … HEB 1000 (24)"
+      },
+      {
+        "name": {
+          "ru": "Длина в файлах",
+          "pl": "Długość w plikach",
+          "en": "Length in the files"
+        },
+        "values": {
+          "ru": "1000 мм (в программе — 1 … 12 000 мм)",
+          "pl": "1000 mm (w programie — 1 … 12 000 mm)",
+          "en": "1000 mm (in the program — 1 … 12 000 mm)"
+        }
+      }
+    ],
+    "configs": 24,
+    "shown": {
+      "ru": "HEB 200, отрезок 1000 мм",
+      "pl": "HEB 200, odcinek 1000 mm",
+      "en": "HEB 200, a 1000 mm piece"
+    },
+    "short": {
+      "ru": "Двутавр HEB",
+      "pl": "Dwuteownik HEB",
+      "en": "HEB beam"
+    },
+    "defaultPage": "heb-200"
+  },
+  {
+    "slug": "channel-upe-din-1026-2",
+    "category": "steel",
+    "title": {
+      "ru": "Швеллер UPE с параллельными гранями полок DIN 1026-2",
+      "pl": "Ceownik UPE o równoległych stopkach DIN 1026-2",
+      "en": "UPE parallel flange channel DIN 1026-2"
+    },
+    "summary": {
+      "ru": "UPE 80 … UPE 400 — 14 номеров. Высота h, полка b, стенка tw, полка tf, радиус r и масса метра сверены в двух источниках (0 расхождений). Тело — 12 граней. Швеллер UPN с уклоном полок пока не сделан: правило уклона в двух источниках не прочитано. Файлы — отрезок 1000 мм; в программе Monge — любая длина от 1 до 12 000 мм.",
+      "pl": "UPE 80 … UPE 400 — 14 numerów. Wysokość h, stopka b, środnik tw, stopka tf, promień r i masa metra sprawdzone w dwóch źródłach (0 rozbieżności). Bryła ma 12 ścian. Ceownika UPN z pochyłymi stopkami jeszcze nie ma: reguły pochylenia nie przeczytano w dwóch źródłach. Pliki — odcinek 1000 mm; w programie Monge — dowolna długość od 1 do 12 000 mm.",
+      "en": "UPE 80 … UPE 400 — 14 sizes. Height h, flange width b, web tw, flange tf, radius r and the mass of a metre checked in two sources (0 differences). The body has 12 faces. The UPN channel with tapered flanges is not made yet: the taper's rule was not read in two sources. The files are a 1000 mm piece; in the Monge program — any length from 1 to 12 000 mm."
+    },
+    "material": {
+      "ru": "Конструкционная сталь",
+      "pl": "Stal konstrukcyjna",
+      "en": "Structural steel"
+    },
+    "dimensions": "UPE 200",
+    "massKg": 22.77022,
+    "version": "0.15.248",
+    "image": "/library/channel-upe-din-1026-2/render.webp",
+    "model": "/library/channel-upe-din-1026-2/model.glb",
+    "finish": "satin",
+    "view": [
+      -12,
+      22
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/channel-upe-din-1026-2/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "DIN 1026-2"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Номер",
+          "pl": "Numer",
+          "en": "Size"
+        },
+        "values": "UPE 80 … UPE 400 (14)"
+      },
+      {
+        "name": {
+          "ru": "Длина в файлах",
+          "pl": "Długość w plikach",
+          "en": "Length in the files"
+        },
+        "values": {
+          "ru": "1000 мм (в программе — 1 … 12 000 мм)",
+          "pl": "1000 mm (w programie — 1 … 12 000 mm)",
+          "en": "1000 mm (in the program — 1 … 12 000 mm)"
+        }
+      }
+    ],
+    "configs": 14,
+    "shown": {
+      "ru": "UPE 200, отрезок 1000 мм",
+      "pl": "UPE 200, odcinek 1000 mm",
+      "en": "UPE 200, a 1000 mm piece"
+    },
+    "short": {
+      "ru": "Швеллер UPE",
+      "pl": "Ceownik UPE",
+      "en": "UPE channel"
+    },
+    "defaultPage": "upe-200"
+  },
+  {
+    "slug": "angle-en-10056-1",
+    "category": "steel",
+    "title": {
+      "ru": "Уголок равнополочный EN 10056-1",
+      "pl": "Kątownik równoramienny EN 10056-1",
+      "en": "Equal leg angle EN 10056-1"
+    },
+    "summary": {
+      "ru": "L 30 × 30 × 3 … L 250 × 250 × 35 — 107 размеров. Полка b, толщина t, радиусы r1 (между полками) и r2 (кромок) и масса метра сверены в двух источниках; восемь размеров, где источники расходятся в радиусе (25×3, 25×4, 45×3, 63×5, 63×6, 70×5, 75×4, 90×6), не построены и ждут третьего источника. Тело — 11 граней (9, когда радиус кромки равен толщине). Файлы — отрезок 1000 мм; в программе Monge — любая длина от 1 до 12 000 мм.",
+      "pl": "L 30 × 30 × 3 … L 250 × 250 × 35 — 107 rozmiarów. Ramię b, grubość t, promienie r1 (między ramionami) i r2 (krawędzi) i masa metra sprawdzone w dwóch źródłach; osiem rozmiarów, w których źródła różnią się promieniem (25×3, 25×4, 45×3, 63×5, 63×6, 70×5, 75×4, 90×6), nie zbudowano — czekają na trzecie źródło. Bryła ma 11 ścian (9, gdy promień krawędzi równa się grubości). Pliki — odcinek 1000 mm; w programie Monge — dowolna długość od 1 do 12 000 mm.",
+      "en": "L 30 × 30 × 3 … L 250 × 250 × 35 — 107 sizes. Leg b, thickness t, radii r1 (root) and r2 (toe) and the mass of a metre checked in two sources; eight sizes whose sources differ in a radius (25×3, 25×4, 45×3, 63×5, 63×6, 70×5, 75×4, 90×6) are not built and wait for a third source. The body has 11 faces (9 where the toe radius equals the thickness). The files are a 1000 mm piece; in the Monge program — any length from 1 to 12 000 mm."
+    },
+    "material": {
+      "ru": "Конструкционная сталь",
+      "pl": "Stal konstrukcyjna",
+      "en": "Structural steel"
+    },
+    "dimensions": "L 50 × 50 × 5",
+    "massKg": 3.77003,
+    "version": "0.15.248",
+    "image": "/library/angle-en-10056-1/render.webp",
+    "model": "/library/angle-en-10056-1/model.glb",
+    "finish": "satin",
+    "view": [
+      -12,
+      22
+    ],
+    "files": [
+      {
+        "format": "GLB",
+        "href": "/library/angle-en-10056-1/model.glb",
+        "access": "free"
+      }
+    ],
+    "updated": "2026-12-14",
+    "standards": [
+      "EN 10056-1"
+    ],
+    "params": [
+      {
+        "name": {
+          "ru": "Размер",
+          "pl": "Rozmiar",
+          "en": "Size"
+        },
+        "values": "L 30 × 30 × 3 … L 250 × 250 × 35 (107)"
+      },
+      {
+        "name": {
+          "ru": "Длина в файлах",
+          "pl": "Długość w plikach",
+          "en": "Length in the files"
+        },
+        "values": {
+          "ru": "1000 мм (в программе — 1 … 12 000 мм)",
+          "pl": "1000 mm (w programie — 1 … 12 000 mm)",
+          "en": "1000 mm (in the program — 1 … 12 000 mm)"
+        }
+      }
+    ],
+    "configs": 107,
+    "shown": {
+      "ru": "L 50 × 50 × 5, отрезок 1000 мм",
+      "pl": "L 50 × 50 × 5, odcinek 1000 mm",
+      "en": "L 50 × 50 × 5, a 1000 mm piece"
+    },
+    "short": {
+      "ru": "Уголок EN 10056-1",
+      "pl": "Kątownik EN 10056-1",
+      "en": "Angle EN 10056-1"
+    },
+    "defaultPage": "l50x50x5"
   }
 ]

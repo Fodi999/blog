@@ -1,11 +1,11 @@
 // Written by scripts/catalog-version.mjs from data/downloads.json — do not edit by hand.
 export const CATALOG = {
-  "version": "2026-12-12.dcea1a04",
-  "sha256": "dcea1a04938fa844463a60c35d2603ab7c65171975a5dc43886a64af304915e1",
-  "bytes": 1739609,
-  "key": "catalog/downloads-dcea1a04938f.json",
-  "monge": "0.15.237",
-  "checked": "2026-12-12",
-  "models": 2627,
-  "sizes": 1022
+  "version": "2026-12-14.65f67c41",
+  "sha256": "65f67c413c9bbbc4c56032beb951ab260454156516f4d504cd13322f8495b16e",
+  "bytes": 3305946,
+  "key": "catalog/downloads-65f67c413c9b.json",
+  "monge": "0.15.248",
+  "checked": "2026-12-14",
+  "models": 5041,
+  "sizes": 2595
 } as const;

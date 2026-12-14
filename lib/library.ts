@@ -4,8 +4,8 @@ import seedJson from '@/data/library.json';
 import { downloadsOf, ensureDownloads, within } from '@/lib/downloads';
 import type { Dimension } from '@/components/ModelViewer';
 
-export type Category = 'reinforcement' | 'fasteners' | 'bearings' | 'shafts';
-export const categories: Category[] = ['reinforcement', 'fasteners', 'bearings', 'shafts'];
+export type Category = 'reinforcement' | 'fasteners' | 'bearings' | 'shafts' | 'steel';
+export const categories: Category[] = ['reinforcement', 'fasteners', 'bearings', 'shafts', 'steel'];
 
 type L10n = Record<Locale, string>;
 

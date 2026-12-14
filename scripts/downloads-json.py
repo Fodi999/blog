@@ -56,6 +56,32 @@ def facts(slug, pg, op):
         for k in ('a', 'b', 'c'):
             if k in p: f[k] = p[k]
         f['ribs'] = p.get('ribs', 'plain')
+    elif slug in ('bolt-iso-4014', 'screw-iso-7380-1') or slug.startswith('set-screw-iso-'):
+        # the thread by ISO 261, the length; a set screw's point (ISO 4026 flat … ISO 4029 cup)
+        r = row('ISO 261', p.get('size'))
+        if r: f['d'] = r['d']; f['pitch'] = r['pitch']
+        f['l'] = p.get('length'); f['point'] = p.get('point')
+    elif slug == 'pin-iso-2338':
+        r = row('ISO 2338', f"{p.get('d'):g}" if p.get('d') is not None else None)
+        f['d'] = p.get('d'); f['l'] = p.get('length')
+        if r: f['c'] = r.get('c')
+    elif slug in ('retaining-ring-din-471', 'retaining-ring-din-472'):
+        # the shaft or the bore the ring is for, its thickness, as supplied or seated in its groove
+        d1 = p.get('shaft', p.get('bore'))
+        r = row('DIN 471 ring' if slug.endswith('471') else 'DIN 472', pg.get('label', '').replace(' × ', ' x ') if isinstance(pg.get('label'), str) else None)
+        f['d'] = d1; f['state'] = p.get('state')
+        f['for'] = 'shaft' if slug.endswith('471') else 'bore'
+        if r: f['s'] = r['s']; f['d2'] = r['d2']
+    elif slug in ('hollow-section-en-10210-2', 'beam-ipe-en-10365', 'beam-hea-en-10365', 'beam-heb-en-10365', 'channel-upe-din-1026-2', 'angle-en-10056-1'):
+        # a steel section cut to a length: its designation, the table's height, width, wall / web and flange, mass of a metre
+        std_id = {'hollow-section-en-10210-2': 'EN 10210-2', 'beam-ipe-en-10365': 'EN 10365 IPE', 'beam-hea-en-10365': 'EN 10365 HEA',
+                  'beam-heb-en-10365': 'EN 10365 HEB', 'channel-upe-din-1026-2': 'DIN 1026-2', 'angle-en-10056-1': 'EN 10056-1'}[slug]
+        r = row(std_id, p.get('size'))
+        f['section'] = p.get('size'); f['l'] = p.get('length')
+        if r:
+            for k in ('h', 'b', 't', 'tw', 'tf'):
+                if r.get(k) is not None: f[k] = r[k]
+            f['m_per_m'] = r.get('m')
     if 'threads' in p or slug in ('bolt-iso-4017', 'screw-iso-4762', 'nut-iso-4032', 'lock-nut-din-981', 'bolt-joint-iso-4017'):
         f['thread'] = p.get('threads', 'cosmetic')
         if f['thread'] == 'print': f['allowance'] = p.get('clearance', 0.15)

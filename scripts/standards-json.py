@@ -23,6 +23,21 @@ used = {
  'bearing-iso-15': ['ISO 15', 'DIN 5418', 'ISO 492'], 'lock-nut-din-981': ['DIN 981', 'DIN 5406', 'ISO 261 fine'], 'tab-washer-din-5406': ['DIN 5406', 'DIN 981'], 'key-din-6885': ['DIN 6885'],
  'shaft': ['ISO 286', 'DIN 471', 'DIN 509', 'DIN 6885', 'ISO 261', 'ISO 261 fine'],
  'rebar-en-10080': ['EN 10080', 'EN 10080 ribs', 'EN 1992-1-1 C.1', 'EN 1992-1-1 8.1N', 'EN 1992-1-1 8.5'],
+ 'bolt-iso-4014': ['ISO 4014', 'ISO 4017', 'ISO 261'],
+ 'screw-iso-7380-1': ['ISO 7380-1', 'ISO 261'],
+ 'set-screw-iso-4026': ['ISO 4026', 'ISO 261'],
+ 'set-screw-iso-4027': ['ISO 4027', 'ISO 261'],
+ 'set-screw-iso-4028': ['ISO 4028', 'ISO 261'],
+ 'set-screw-iso-4029': ['ISO 4029', 'ISO 261'],
+ 'pin-iso-2338': ['ISO 2338'],
+ 'retaining-ring-din-471': ['DIN 471 ring', 'DIN 471'],
+ 'retaining-ring-din-472': ['DIN 472'],
+ 'hollow-section-en-10210-2': ['EN 10210-2'],
+ 'beam-ipe-en-10365': ['EN 10365 IPE'],
+ 'beam-hea-en-10365': ['EN 10365 HEA'],
+ 'beam-heb-en-10365': ['EN 10365 HEB'],
+ 'channel-upe-din-1026-2': ['DIN 1026-2'],
+ 'angle-en-10056-1': ['EN 10056-1'],
 }
 def slug(i): return re.sub(r'[^a-z0-9]+', '-', i.lower()).strip('-')
 BAD = ('phd.eng.br', 'regbar.com', 'fpg-co.com', 'energiazero.org', 'law.resource.org', 'eclass.upatras.gr', 'cloudfront.net', 'mercateo.com', 'exvalos.cz', 'baa.vn', 'bdsbearing.com', 'nbk1560.com')
