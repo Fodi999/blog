@@ -115,7 +115,7 @@ export default async function StandardPage({ params }: { params: Promise<{ local
                   </tr>
                 ) : null}
                 {g.rows.map((r, i) => (
-                  <tr key={i} className="border-b border-hairline-ink last:border-b-0 odd:bg-white/[.015] hover:bg-steel/[.06]">
+                  <tr key={i} className="border-b border-hairline-ink last:border-b-0 odd:bg-on-ink/[.015] hover:bg-steel/[.06]">
                     {s.columns.map((c, j) => (
                       <td key={c} className={`px-3 py-2 whitespace-nowrap ${j === 0 ? 'font-medium text-on-ink' : 'text-on-ink-muted'}`}>
                         {j === 0 && g.form ? `${g.form} ` : ''}

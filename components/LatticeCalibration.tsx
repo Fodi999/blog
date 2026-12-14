@@ -104,8 +104,8 @@ export function calRows(): CalRow[] {
 
 const AGREE_TONE: Record<CalRow['agree'], string> = {
   agree: 'border-signal/50 text-signal',
-  stricter: 'border-[#ffb648]/60 text-[#ffc56e]',
-  softer: 'border-[#ff6b5b]/60 text-[#ff8f82]',
+  stricter: 'border-warn/60 text-warn-soft',
+  softer: 'border-danger/60 text-danger-soft',
   open: 'border-hairline-ink-strong text-on-ink-muted',
   none: 'border-hairline-ink-strong text-on-ink-muted',
 };

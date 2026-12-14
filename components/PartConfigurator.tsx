@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { countDownload } from '@/components/LiveStats';
 import { ModelViewer, type ViewerLabels } from '@/components/ModelViewer';
+import { Select } from '@/components/site/Select';
 import { fileKey, FORMATS, text, type DlPage } from '@/lib/downloads';
 import { fill, type Dict, type Locale } from '@/lib/i18n';
 
@@ -37,8 +38,6 @@ const tick = (
     <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-
-const selectCls = 'mt-1.5 w-full cursor-pointer rounded-lg border border-hairline-ink-strong bg-ink px-3 py-2.5 font-mono text-[14px] text-on-ink outline-none focus:border-signal';
 
 /** A library part by size: pick the size, its variant and the option — the 3D view shows it and its four files download. */
 export function PartConfigurator({ locale, slug, pages, pageId, navigate = false, title, poster, finish, view, rotate, t, licence, viewer, children }: Props) {
@@ -113,30 +112,30 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
 
           <div className={`mt-4 grid gap-3 ${groups.length > 1 && inGroup.length > 1 ? 'sm:grid-cols-2' : ''}`}>
             {groups.length > 1 ? (
-              <label className="block text-[13px] text-on-ink-muted">
-                {d.size_} <span className="font-mono text-[12px]">({groups.length})</span>
+              <div>
+                <label id="dl-size-label" htmlFor="dl-size" className="block text-[13px] text-on-ink-muted">
+                  {d.size_} <span className="font-mono text-[12px]">({groups.length})</span>
+                </label>
                 {' '}
-                <select value={group} onChange={(e) => pick(pages.find((p) => groupOf(p) === e.target.value)!)} className={selectCls}>
-                  {groups.map((g) => (
-                    <option key={g} value={g}>
-                      {g}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                <Select id="dl-size" labelId="dl-size-label" mono className="mt-1.5" value={group} options={groups.map((g) => ({ value: g, label: g }))} onChange={(v) => pick(pages.find((p) => groupOf(p) === v)!)} />
+              </div>
             ) : null}
             {inGroup.length > 1 ? (
-              <label className="block text-[13px] text-on-ink-muted">
-                {d.variant} <span className="font-mono text-[12px]">({inGroup.length})</span>
+              <div>
+                <label id="dl-variant-label" htmlFor="dl-variant" className="block text-[13px] text-on-ink-muted">
+                  {d.variant} <span className="font-mono text-[12px]">({inGroup.length})</span>
+                </label>
                 {' '}
-                <select value={page.id} onChange={(e) => pick(pages.find((p) => p.id === e.target.value)!)} className={selectCls}>
-                  {inGroup.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {text(p.label, locale)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                <Select
+                  id="dl-variant"
+                  labelId="dl-variant-label"
+                  mono
+                  className="mt-1.5"
+                  value={page.id}
+                  options={inGroup.map((p) => ({ value: p.id, label: text(p.label, locale) }))}
+                  onChange={(v) => pick(pages.find((p) => p.id === v)!)}
+                />
+              </div>
             ) : null}
           </div>
           {secondChoice ? (
@@ -194,12 +193,12 @@ export function PartConfigurator({ locale, slug, pages, pageId, navigate = false
               {' '}
               <ul className="mt-1.5 grid gap-1 text-on-ink-muted">
                 <li className="flex items-start gap-2">
-                  {opt.print.ok ? tick : <span className="mt-1 size-2 shrink-0 rounded-full bg-[#ffb648]" aria-hidden="true" />}
+                  {opt.print.ok ? tick : <span className="mt-1 size-2 shrink-0 rounded-full bg-warn" aria-hidden="true" />}
                   {opt.print.ok ? d.print.ok : fill(d.print.needs, { reach: nf(opt.print.reach, 1) })}
                 </li>
                 {' '}
                 <li className="flex items-start gap-2">
-                  {opt.print.wall >= 0.8 ? tick : <span className="mt-1 size-2 shrink-0 rounded-full bg-[#ffb648]" aria-hidden="true" />}
+                  {opt.print.wall >= 0.8 ? tick : <span className="mt-1 size-2 shrink-0 rounded-full bg-warn" aria-hidden="true" />}
                   {opt.print.wall >= 0.8 ? fill(d.print.wall, { wall: nf(opt.print.wall, 2) }) : fill(d.print.thin, { wall: nf(opt.print.wall, 2) })}
                 </li>
                 {' '}

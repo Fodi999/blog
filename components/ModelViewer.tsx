@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { currentTheme, THEME_EVENT } from '@/lib/theme';
 import { ensureThreeImportMap } from '@/lib/three';
 
 /* three.js is self-hosted under /public/vendor/three and resolved through the
@@ -314,6 +315,16 @@ export function ModelViewer({
         shadow.position.y = -size.y / 2 - radius * 0.02;
         scene.add(shadow);
 
+        // The page's theme (lib/theme.ts): the floor shadow is for the dark page only — on the light one it is a grey
+        // blot under the part; the dimension lines are signal lime on dark and the light theme's deep green on white.
+        const applyTheme = () => {
+          const dark = currentTheme() === 'dark';
+          shadow.visible = dark;
+          for (const m of [lineMat, extMat, arrowMat]) m.color.setHex(dark ? lime : 0x3f7400);
+        };
+        applyTheme();
+        window.addEventListener(THEME_EVENT, applyTheme);
+
         const [yaw, pitch] = view;
         const fov = (camera.fov * Math.PI) / 180;
         const dist = (radius / Math.sin(fov / 2)) * 1.02;
@@ -444,6 +455,7 @@ export function ModelViewer({
 
         cleanup = () => {
           cancelAnimationFrame(raf);
+          window.removeEventListener(THEME_EVENT, applyTheme);
           ro.disconnect();
           io.disconnect();
           controls.dispose();

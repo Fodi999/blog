@@ -8,6 +8,7 @@ import { RevealObserver } from '@/components/Reveal';
 import { getDict, isLocale, locales } from '@/lib/i18n';
 import { ogLocale, SITE_URL } from '@/lib/seo';
 import { CATALOG } from '@/lib/catalog-version';
+import { ThemeScript } from '@/components/ThemeScript';
 import '../globals.css';
 
 // Typefaces are self-hosted (public/fonts, @font-face in globals.css): the build needs no font service.
@@ -51,9 +52,12 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
   return (
     <html lang={locale} className="js" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* No scripts here: React refuses a <script> in a component it renders in the browser (a change of language,
-            the not-found page). The page is marked as scripted by the class on <html>, and without JavaScript the
-            blocks that fade in on scroll are simply shown; three.js gets its import map from the 3D viewer itself. */}
+        {/* One script only, and only in the HTML the server sends: the remembered theme goes on <html> before the
+            first paint, so a light page never flashes dark (components/ThemeScript.tsx). React refuses a <script> in a
+            component it renders in the browser (a change of language, the not-found page), so there it draws nothing.
+            Nothing else here is a script: the page is marked as scripted by the class on <html>, and three.js gets
+            its import map from the 3D viewer itself. */}
+        <ThemeScript />
         <noscript>
           <style>{'.js [data-reveal]{opacity:1;transform:none;filter:none}'}</style>
         </noscript>

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { LiveStats, Presence } from '@/components/LiveStats';
 import { Logo } from '@/components/Logo';
 import { siteButtonVariants } from '@/components/site/Button';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { localeNames, locales, localPath, type Dict, type Locale } from '@/lib/i18n';
 import { spaced } from '@/lib/spaced';
 
@@ -85,6 +86,7 @@ export function Header({ locale, nav, live }: Props) {
         <div className="flex items-center gap-2">
           <Presence />
           <LiveStats locale={locale} t={live} compact className="mr-2 hidden xl:flex" />
+          <ThemeToggle labels={{ toLight: nav.themeLight, toDark: nav.themeDark }} />
           <div className="hidden items-center gap-0.5 sm:flex" aria-label={nav.language}>
             {spaced(locales.map((l) => (
               <Link

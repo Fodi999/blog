@@ -2,6 +2,8 @@
 """Pack a texture baked by Monge (cad_materials --example bake_surface) for the site.
 
   python3 scripts/textures/package.py BAKE_DIR SLUG VERSION RENDER_MONGE.png RENDER_THREE.png PLATE.png
+  python3 scripts/textures/package.py BAKE_DIR SLUG VERSION close:CLOSE_UP.png RENDER_THREE.png PLATE.png
+      (a surface with no Monge Render picture: a close-up of the grain, three.js, takes that place)
 
 BAKE_DIR/SLUG/{1k,2k,4k}/ and BAKE_DIR/SLUG/bake.json come from the bake. Writes
   r2/textures/SLUG/VERSION/SLUG-{1k,2k,4k}.zip        one archive per resolution (maps + material.json + .mtlx + README)
@@ -87,6 +89,11 @@ FINISH = {
         'pl': 'Wygląd szlifowanej stali łożyskowej 100Cr6 — pierścienie łożysk tocznych: bardzo drobne równoległe rysy szlifowania, jasne (układ = wg ISO 21920-1).',
         'ru': 'Вид шлифованной подшипниковой стали 100Cr6 — кольца подшипников качения: очень тонкие параллельные риски шлифования, светлые (знак = по ISO 21920-1).',
     },
+    'monge-plastic-matte': {
+        'en': 'The look of a matte injection-moulded plastic part — housings, knobs, the centres of plastic wheels: a medium grain of small rounded bumps with no direction, an even matte sheen. Not a metal; the dark grey is only a number — set any colour. No texture grade (VDI 3400 or a maker’s chart) and no polymer is claimed.',
+        'pl': 'Wygląd matowej części z tworzywa formowanej wtryskowo — obudowy, pokrętła, piasty kół z tworzywa: średnie ziarno z drobnych zaokrąglonych wypukłości bez kierunku, równy matowy połysk. To nie metal; ciemna szarość to tylko liczba — ustaw dowolny kolor. Nie podajemy klasy faktury (VDI 3400 ani wzornika producenta) ani rodzaju tworzywa.',
+        'ru': 'Вид матовой литой пластиковой детали — корпуса, ручки, центры пластиковых колёс: среднее зерно из мелких округлых бугорков без направления, ровный матовый блеск. Это не металл; тёмно-серый — только число, цвет можно задать любой. Класс фактуры (VDI 3400 или образцы производителя) и вид пластика не заявляются.',
+    },
     'monge-black-oxide': {
         'en': 'The look of black oxide with oil — the usual finish of socket head cap screws ISO 4762 in class 12.9: deep black satin, the oil a little glossier in patches.',
         'pl': 'Wygląd czernienia z olejem — zwykłe wykończenie śrub z łbem walcowym ISO 4762 klasy 12.9: głęboka czarna satyna, olej miejscami nieco bardziej błyszczący.',
@@ -145,11 +152,14 @@ def crop_render(src_png, dst, geom):
     crop = ['-crop', geom, '+repage'] if w == 1920 else []
     subprocess.run(['magick', src_png, *crop, '-resize', '960x', '-quality', '86', dst], check=True)
 
-crop_render(r_monge, os.path.join(out, 'render-monge.webp'), '900x700+510+140')
+# the first picture: Monge Render, or — for a surface that has none — a close-up of the grain (three.js)
+close = r_monge.startswith('close:')
+first = ('close', 'close.webp') if close else ('render_monge', 'render-monge.webp')
+crop_render(r_monge[6:] if close else r_monge, os.path.join(out, first[1]), '900x700+510+140')
 crop_render(r_three, os.path.join(out, 'render-three.webp'), '900x700+510+120')
 base_key = f'textures/{slug}/{ver}'
 entry['assets'] = {'normal_gl': f'{base_key}/live/normal_gl.png', 'roughness': f'{base_key}/live/roughness.png',
-                   'render_monge': f'{base_key}/render-monge.webp', 'render_three': f'{base_key}/render-three.webp',
+                   first[0]: f'{base_key}/{first[1]}', 'render_three': f'{base_key}/render-three.webp',
                    'tile': f'{base_key}/tile.webp'}
 if entry.get('colour'):
     entry['assets']['color'] = f'{base_key}/live/color.png'

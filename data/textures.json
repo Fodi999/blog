@@ -659,5 +659,71 @@
    "render_three": "textures/monge-bearing-ground/v1/render-three.webp",
    "tile": "textures/monge-bearing-ground/v1/tile.webp"
   }
+ },
+ {
+  "slug": "monge-plastic-matte",
+  "version": "v1",
+  "files": [
+   {
+    "res": "1k",
+    "px": 1024,
+    "key": "textures/monge-plastic-matte/v1/monge-plastic-matte-1k.zip",
+    "bytes": 4155408,
+    "sha256": "6447e40fdd51698c8d43475d807db510b56390a1332de3c118cc0eca782aa156",
+    "octaves": 3,
+    "generate_ms": 48,
+    "write_ms": 17,
+    "rough_avg": 0.58,
+    "relief_um": 22.2
+   },
+   {
+    "res": "2k",
+    "px": 2048,
+    "key": "textures/monge-plastic-matte/v1/monge-plastic-matte-2k.zip",
+    "bytes": 15406881,
+    "sha256": "e6e36228f8f75161950dda2959af065cb3f6d46c0f32c5973612024c97ffe749",
+    "octaves": 4,
+    "generate_ms": 127,
+    "write_ms": 54,
+    "rough_avg": 0.58,
+    "relief_um": 23.1
+   },
+   {
+    "res": "4k",
+    "px": 4096,
+    "key": "textures/monge-plastic-matte/v1/monge-plastic-matte-4k.zip",
+    "bytes": 57402579,
+    "sha256": "9b9953c42600e111762dbf066123f028615445c1b31dddfdc45455e878f4038d",
+    "octaves": 5,
+    "generate_ms": 531,
+    "write_ms": 216,
+    "rough_avg": 0.58,
+    "relief_um": 23.5
+   }
+  ],
+  "finish": {
+   "en": "The look of a matte injection-moulded plastic part — housings, knobs, the centres of plastic wheels: a medium grain of small rounded bumps with no direction, an even matte sheen. Not a metal; the dark grey is only a number — set any colour. No texture grade (VDI 3400 or a maker’s chart) and no polymer is claimed.",
+   "pl": "Wygląd matowej części z tworzywa formowanej wtryskowo — obudowy, pokrętła, piasty kół z tworzywa: średnie ziarno z drobnych zaokrąglonych wypukłości bez kierunku, równy matowy połysk. To nie metal; ciemna szarość to tylko liczba — ustaw dowolny kolor. Nie podajemy klasy faktury (VDI 3400 ani wzornika producenta) ani rodzaju tworzywa.",
+   "ru": "Вид матовой литой пластиковой детали — корпуса, ручки, центры пластиковых колёс: среднее зерно из мелких округлых бугорков без направления, ровный матовый блеск. Это не металл; тёмно-серый — только число, цвет можно задать любой. Класс фактуры (VDI 3400 или образцы производителя) и вид пластика не заявляются."
+  },
+  "colour": false,
+  "name": "Monge matte moulded plastic",
+  "category": "plastic",
+  "tile_mm": 40.0,
+  "base": [
+   0.09000000357627869,
+   0.09000000357627869,
+   0.10000000149011612
+  ],
+  "metal": 0.0,
+  "rough_avg": 0.58,
+  "normal_rms": 0.12,
+  "assets": {
+   "normal_gl": "textures/monge-plastic-matte/v1/live/normal_gl.png",
+   "roughness": "textures/monge-plastic-matte/v1/live/roughness.png",
+   "close": "textures/monge-plastic-matte/v1/close.webp",
+   "render_three": "textures/monge-plastic-matte/v1/render-three.webp",
+   "tile": "textures/monge-plastic-matte/v1/tile.webp"
+  }
  }
 ]

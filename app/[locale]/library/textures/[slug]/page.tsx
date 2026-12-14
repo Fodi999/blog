@@ -6,7 +6,7 @@ import { siteButtonVariants } from '@/components/site/Button';
 import { TexturePreview } from '@/components/TexturePreview';
 import { getDict, isLocale, locales, localPath } from '@/lib/i18n';
 import { pageMetadata, SITE_URL } from '@/lib/seo';
-import { fileUrl, fmtBytes, textureOf, textures } from '@/lib/textures';
+import { fileUrl, fmtBytes, PLASTIC_COLOURS, textureOf, textures } from '@/lib/textures';
 
 /* One texture: a live 3D view of the downloaded maps, the renders it was checked by, the archives per resolution with
    their SHA-256 and the numbers measured when it was generated — and what the files do not claim. */
@@ -30,6 +30,11 @@ export default async function TexturePage({ params }: { params: Promise<{ locale
   if (!isLocale(locale) || !tx) notFound();
   const t = getDict(locale);
   const p = t.texturesPage;
+  // a plastic's colour is a number: the same maps are tried on in several colours, the texture's own first
+  const tones =
+    tx.category === 'plastic' && !tx.assets.color
+      ? [{ label: p.colours.own, rgb: tx.base }, ...PLASTIC_COLOURS.map((c) => ({ label: p.colours[c.id], rgb: c.rgb }))]
+      : undefined;
   const num = (v: number, d = 2) => v.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
   const facts: [string, string][] = [
     [p.facts.tile, `${num(tx.tile_mm, 0)} × ${num(tx.tile_mm, 0)} mm`],
@@ -70,8 +75,11 @@ export default async function TexturePage({ params }: { params: Promise<{ locale
             alt={tx.name}
             poster={fileUrl(tx.assets.render_three)}
             labels={p.preview}
+            colours={tones}
+            coloursLabel={p.colours.title}
           />
           <p className="mt-3 text-[13px] text-on-ink-muted">{p.previewNote}</p>
+          {tones ? <p className="mt-1.5 text-[13px] text-on-ink-muted">{p.coloursNote}</p> : null}
         </div>
 
         <div>
@@ -125,11 +133,13 @@ export default async function TexturePage({ params }: { params: Promise<{ locale
       <section className="content-frame mt-16 grid gap-6 md:grid-cols-3">
         {(
           [
-            [tx.assets.render_monge, p.renders.monge],
+            tx.assets.render_monge ? [tx.assets.render_monge, p.renders.monge] : [tx.assets.close, p.renders.close],
             [tx.assets.render_three, p.renders.three],
             [tx.assets.tile, p.renders.tile],
-          ] as const
-        ).map(([src, cap]) => (
+          ] as [string | undefined, string][]
+        )
+          .filter((f): f is [string, string] => !!f[0])
+          .map(([src, cap]) => (
           <figure key={src} className="overflow-hidden rounded-xl border border-hairline-ink-strong bg-ink-2/60">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={fileUrl(src)} alt={`${tx.name} — ${cap}`} width={960} height={746} loading="lazy" className="aspect-[4/3] w-full object-cover" />

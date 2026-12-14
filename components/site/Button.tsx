@@ -6,8 +6,8 @@ export const siteButtonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-signal text-ink shadow-[0_0_0_0_rgba(196,255,77,0)] hover:bg-[#d4ff7a] hover:shadow-[0_8px_30px_-8px_rgba(196,255,77,.55)]',
-        ghost: 'border border-hairline-ink-strong text-on-ink hover:border-on-ink/60 hover:bg-white/[.05]',
+        primary: 'bg-signal text-ink shadow-[0_0_0_0_rgba(196,255,77,0)] hover:bg-signal-hover hover:shadow-[0_8px_30px_-8px_rgba(196,255,77,.55)]',
+        ghost: 'border border-hairline-ink-strong text-on-ink hover:border-on-ink/60 hover:bg-on-ink/[.05]',
         light: 'bg-on-ink text-ink hover:bg-signal',
         'outline-light': 'border border-hairline-ink-strong bg-transparent text-on-ink hover:border-signal hover:text-signal',
         'quiet-light': 'gap-1.5 px-0 text-on-ink underline-offset-4 hover:text-steel hover:underline',

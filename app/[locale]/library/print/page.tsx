@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 type Mark = 'clean' | 'support' | 'thin';
-const dot: Record<Mark, string> = { clean: 'bg-signal', support: 'bg-[#ffb648]', thin: 'bg-[#ff6b5b]' };
+const dot: Record<Mark, string> = { clean: 'bg-signal', support: 'bg-warn', thin: 'bg-danger' };
 
 export default async function PrintPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

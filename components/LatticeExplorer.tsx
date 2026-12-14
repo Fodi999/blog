@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { DemoBadge } from '@/components/DemoBadge';
 import { LatticeSample } from '@/components/LatticeSample';
 import { LatticeWindow } from '@/components/LatticeWindow';
+import { Select } from '@/components/site/Select';
 import type { Dict, Locale } from '@/lib/i18n';
 import { spaced } from '@/lib/spaced';
 import {
@@ -77,9 +78,9 @@ function formats(locale: Locale, t: T) {
 const tone: Record<Status | Overall, string> = {
   ok: 'border-signal/50 bg-signal/10 text-signal',
   within: 'border-signal/50 bg-signal/10 text-signal',
-  fail: 'border-[#ff6b5b]/60 bg-[#ff6b5b]/10 text-[#ff8f82]',
-  outside: 'border-[#ff6b5b]/60 bg-[#ff6b5b]/10 text-[#ff8f82]',
-  unknown: 'border-[#ffb648]/60 bg-[#ffb648]/10 text-[#ffc56e]',
+  fail: 'border-danger/60 bg-danger/10 text-danger-soft',
+  outside: 'border-danger/60 bg-danger/10 text-danger-soft',
+  unknown: 'border-warn/60 bg-warn/10 text-warn-soft',
 };
 
 /** A status in words and colour (the words carry it; the colour only repeats them). */
@@ -127,8 +128,7 @@ function ExternalLink({ href, children, newTab }: { href: string; children: Reac
 
 const labelCls = 'block text-[13px] font-medium text-on-ink';
 const fieldCls =
-  'w-full rounded-lg border border-hairline-ink-strong bg-ink px-3 py-2.5 font-mono text-[16px] text-on-ink outline-none placeholder:text-on-ink-muted/60 focus:border-signal aria-[invalid=true]:border-[#ffb648] md:text-[14px]';
-const selectCls = 'mt-1.5 w-full cursor-pointer rounded-lg border border-hairline-ink-strong bg-ink px-3 py-2.5 text-[16px] text-on-ink outline-none focus:border-signal md:text-[14px]';
+  'w-full rounded-lg border border-hairline-ink-strong bg-ink px-3 py-2.5 font-mono text-[16px] text-on-ink outline-none placeholder:text-on-ink-muted/60 focus:border-signal aria-[invalid=true]:border-warn md:text-[14px]';
 const pillCls =
   'inline-flex rounded-full border border-hairline-ink-strong px-3 py-1.5 text-[13px] text-on-ink-muted transition-colors hover:text-on-ink peer-checked:border-signal peer-checked:bg-signal/10 peer-checked:text-signal peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal';
 
@@ -297,7 +297,7 @@ function CriterionCard({ c, t, f, profile }: { c: Criterion; t: T; f: Fmt; profi
         <dd className="text-on-ink">{limitText}</dd>
       </dl>
       <p className="mt-2 text-[13px] leading-snug text-on-ink-muted">{fill(t.verdict.why[c.why], values)}</p>
-      {c.missing.length ? <p className="mt-1.5 text-[12.5px] text-[#ffc56e]">{fill(t.verdict.missing, { keys: c.missing.map((k) => t.limitNames[k]).join(', ') })}</p> : null}
+      {c.missing.length ? <p className="mt-1.5 text-[12.5px] text-warn-soft">{fill(t.verdict.missing, { keys: c.missing.map((k) => t.limitNames[k]).join(', ') })}</p> : null}
       {c.limits.length ? (
         <ul className="mt-3 grid gap-3 border-t border-hairline-ink pt-3">
           {c.limits.map((l) => (
@@ -453,7 +453,7 @@ export function LatticeExplorer({ locale, t }: { locale: Locale; t: T }) {
             aria-describedby={id('cell-note')}
             className={`mt-1.5 ${fieldCls}`}
           />
-          <p id={id('cell-note')} aria-live="polite" className={`mt-1.5 text-[12.5px] leading-snug ${cellError ? 'text-[#ffc56e]' : 'text-on-ink-muted'}`}>
+          <p id={id('cell-note')} aria-live="polite" className={`mt-1.5 text-[12.5px] leading-snug ${cellError ? 'text-warn-soft' : 'text-on-ink-muted'}`}>
             {cellError ? t.explorer.cellInvalid : cellMm === null ? t.explorer.cellHint : fill(t.explorer.cellSet, { cell: num(locale, cellMm, 0, 3) })}
           </p>
         </div>
@@ -514,45 +514,51 @@ export function LatticeExplorer({ locale, t }: { locale: Locale; t: T }) {
               {inMm ? t.explorer.wallMm : t.explorer.wallShare}
             </span>
           </div>
-          <p id={id('wall-note')} aria-live="polite" className={`mt-1.5 text-[12.5px] leading-snug ${wallWarn ? 'text-[#ffc56e]' : 'text-on-ink-muted'}`}>
+          <p id={id('wall-note')} aria-live="polite" className={`mt-1.5 text-[12.5px] leading-snug ${wallWarn ? 'text-warn-soft' : 'text-on-ink-muted'}`}>
             {wallMsg}
           </p>
         </div>
 
         <div>
-          <label htmlFor={id('build')} className={labelCls}>
+          <label id={id('build-label')} htmlFor={id('build')} className={labelCls}>
             {t.explorer.build}
           </label>
-          <select id={id('build')} value={buildSel} onChange={(e) => setBuildSel(e.target.value as 'auto' | BuildName)} aria-describedby={id('build-note')} className={selectCls}>
-            <option value="auto">{ev.best ? fill(t.explorer.buildAuto, { name: `${ev.best} — ${t.builds[ev.best]}` }) : t.explorer.buildAutoNoCell}</option>
-            {BUILD_NAMES.map((b) => (
-              <option key={b} value={b}>
-                {b} — {t.builds[b]}
-              </option>
-            ))}
-          </select>
+          <Select
+            id={id('build')}
+            labelId={id('build-label')}
+            describedBy={id('build-note')}
+            className="mt-1.5"
+            value={buildSel}
+            options={[
+              { value: 'auto', label: ev.best ? fill(t.explorer.buildAuto, { name: `${ev.best} — ${t.builds[ev.best]}` }) : t.explorer.buildAutoNoCell },
+              ...BUILD_NAMES.map((b) => ({ value: b, label: `${b} — ${t.builds[b]}` })),
+            ]}
+            onChange={(v) => setBuildSel(v as 'auto' | BuildName)}
+          />
           <p id={id('build-note')} className="mt-1.5 text-[12px] leading-snug text-on-ink-muted">
             {t.explorer.buildHint}
           </p>
         </div>
 
         <div>
-          <label htmlFor={id('profile')} className={labelCls}>
+          <label id={id('profile-label')} htmlFor={id('profile')} className={labelCls}>
             {t.explorer.profile}
           </label>
-          <select id={id('profile')} value={profile.id} onChange={(e) => setProfileId(e.target.value)} aria-describedby={id('profile-note')} className={selectCls}>
-            {profiles.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.title[locale]}
-              </option>
-            ))}
-          </select>
+          <Select
+            id={id('profile')}
+            labelId={id('profile-label')}
+            describedBy={id('profile-note')}
+            className="mt-1.5"
+            value={profile.id}
+            options={profiles.map((p) => ({ value: p.id, label: p.title[locale] }))}
+            onChange={setProfileId}
+          />
           <div id={id('profile-note')} className="mt-2 grid gap-1 text-[12.5px] leading-snug text-on-ink-muted">
             <p>
               {t.explorer.process}: <span className="font-mono text-on-ink">{profile.process}</span> · {t.explorer.material}: <span className="text-on-ink">{profile.material ?? t.explorer.anyMaterial}</span>
             </p>
             {profile.note ? <p>{profile.note[locale]}</p> : null}
-            {!profileSet.verified ? <p className="text-[#ffc56e]">{t.explorer.unverified}</p> : null}
+            {!profileSet.verified ? <p className="text-warn-soft">{t.explorer.unverified}</p> : null}
           </div>
         </div>
       </form>
@@ -635,7 +641,7 @@ export function LatticeExplorer({ locale, t }: { locale: Locale; t: T }) {
             <ul className="mt-2 grid gap-1.5">
               {[...t.verdict.notes, ...(isDemo ? [t.verdict.demoNote] : [])].map((n) => (
                 <li key={n} className="flex gap-2.5 text-[13px] leading-snug text-on-ink-muted">
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#ffb648]" aria-hidden="true" />
+                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-warn" aria-hidden="true" />
                   {n}
                 </li>
               ))}

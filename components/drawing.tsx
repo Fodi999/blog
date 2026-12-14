@@ -275,7 +275,7 @@ export function Protocol({ locale, t }: { locale: Locale; t: Dict }) {
               </thead>
               <tbody>
                 {rows.map((b) => (
-                  <tr key={b.id} className={`border-b align-top transition-colors hover:bg-white/[.025] ${line}`}>
+                  <tr key={b.id} className={`border-b align-top transition-colors hover:bg-on-ink/[.025] ${line}`}>
                     <th scope="row" className="w-[42%] py-4 pr-6 text-[15px] leading-snug font-medium text-on-ink">
                       {p.rows[b.id].name}
                       {b.fresh ? <>{' '}{fresh}</> : null}

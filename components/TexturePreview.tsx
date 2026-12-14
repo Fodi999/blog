@@ -25,12 +25,21 @@ type Props = {
   alt: string;
   labels: { ball: string; plate: string; loading: string; fallback: string };
   poster?: string;
+  /** base colours to try on (linear RGB), the texture's own first — only for a surface whose colour is a number
+      (no colour map, not a metal): the maps stay the same */
+  colours?: { label: string; rgb: [number, number, number] }[];
+  coloursLabel?: string;
 };
 
-export function TexturePreview({ normal, roughness, colour, base, metal, tileMm, alt, labels, poster }: Props) {
+/** linear → the sRGB CSS colour of a swatch */
+const css = (rgb: [number, number, number]) => `rgb(${rgb.map((v) => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055))).join(' ')})`;
+
+export function TexturePreview({ normal, roughness, colour, base, metal, tileMm, alt, labels, poster, colours, coloursLabel }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const shapeRef = useRef<(s: Shape) => void>(() => {});
+  const toneRef = useRef<(rgb: [number, number, number]) => void>(() => {});
   const [shape, setShape] = useState<Shape>('ball');
+  const [tone, setTone] = useState(0);
   const [state, setState] = useState<'idle' | 'loading' | 'ready' | 'fallback'>('idle');
 
   useEffect(() => {
@@ -78,6 +87,15 @@ export function TexturePreview({ normal, roughness, colour, base, metal, tileMm,
           o.material?.dispose?.();
         });
 
+        // a surface that is not a metal shows its relief by shading, not by reflections: a low key light from the
+        // left and less of the studio's glow (a dark plastic under the softbox alone turns into a pale flat slab)
+        if (metal < 0.5) {
+          const key = new THREE.DirectionalLight(0xffffff, 2.5);
+          key.position.set(Math.sin(-0.9) * Math.cos(0.35), Math.sin(0.35), Math.cos(-0.9) * Math.cos(0.35));
+          scene.add(key);
+          scene.environmentIntensity = 0.45;
+        }
+
         const loader = new THREE.TextureLoader();
         const load = async (url: string, srgb = false) => {
           const t = await loader.loadAsync(url);
@@ -94,6 +112,7 @@ export function TexturePreview({ normal, roughness, colour, base, metal, tileMm,
         const material = new THREE.MeshStandardMaterial({ metalness: metal, roughness: 1, normalMap: nTex, roughnessMap: rTex });
         if (cTex) material.map = cTex;
         else material.color.setRGB(base[0], base[1], base[2], THREE.LinearSRGBColorSpace);
+        toneRef.current = (rgb) => material.color.setRGB(rgb[0], rgb[1], rgb[2], THREE.LinearSRGBColorSpace);
 
         // metres; repeats so one tile = tileMm on the surface
         const R = 0.025;
@@ -200,7 +219,7 @@ export function TexturePreview({ normal, roughness, colour, base, metal, tileMm,
     `glass rounded-md border px-3.5 py-1.5 font-mono text-[11.5px] transition-colors ${on ? 'border-signal text-signal' : 'border-hairline-ink-strong text-on-ink hover:border-on-ink/60'}`;
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-hairline-ink-strong bg-[radial-gradient(ellipse_at_50%_40%,#2a3038,#0b0e12_70%)]">
+    <div className="stage relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-hairline-ink-strong">
       <div ref={hostRef} className="absolute inset-0" />
       {state !== 'ready' && poster && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -208,6 +227,25 @@ export function TexturePreview({ normal, roughness, colour, base, metal, tileMm,
       )}
       {state === 'loading' && <span className="absolute bottom-3 left-3 font-mono text-[11.5px] text-on-ink-muted">{labels.loading}</span>}
       {state === 'fallback' && <span className="absolute bottom-3 left-3 font-mono text-[11.5px] text-on-ink-muted">{labels.fallback}</span>}
+      {state === 'ready' && colours && colours.length > 1 && (
+        <div className="absolute bottom-3 left-3 flex max-w-[55%] flex-wrap gap-1.5" role="group" aria-label={coloursLabel}>
+          {colours.map((c, i) => (
+            <button
+              key={c.label}
+              type="button"
+              title={c.label}
+              aria-label={c.label}
+              aria-pressed={tone === i}
+              onClick={() => {
+                setTone(i);
+                toneRef.current(c.rgb);
+              }}
+              className={`h-6 w-6 rounded-full border transition-shadow ${tone === i ? 'border-signal ring-2 ring-signal/70' : 'border-on-ink/35 hover:border-on-ink/80'}`}
+              style={{ backgroundColor: css(c.rgb) }}
+            />
+          ))}
+        </div>
+      )}
       {state === 'ready' && (
         <div className="absolute right-3 bottom-3 flex gap-2">
           <button type="button" className={btn(shape === 'ball')} aria-pressed={shape === 'ball'} onClick={() => pick('ball')}>

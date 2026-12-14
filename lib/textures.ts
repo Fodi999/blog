@@ -32,7 +32,8 @@ export type Texture = {
   /** what finish it shows — a look, never a claim of conformity */
   finish?: { en: string; pl: string; ru: string };
   files: TextureFile[];
-  assets: { normal_gl: string; roughness: string; render_monge: string; render_three: string; tile: string; color?: string };
+  /** `render_monge` — a Monge Render picture; a surface that has none shows `close`, a close-up of the grain (three.js) */
+  assets: { normal_gl: string; roughness: string; render_monge?: string; close?: string; render_three: string; tile: string; color?: string };
 };
 
 export const textures = data as Texture[];
@@ -48,3 +49,17 @@ export function textureSha(key: string): string | undefined {
 }
 
 export const fmtBytes = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.round(n / 1e3)} KB`);
+
+/** Colours a plastic is tried on in its page's 3D view (linear RGB). The maps are the same for all of them: a plastic's
+    colour is a number, not a map. Examples only — no RAL number and no maker's sample is claimed. The texture's own
+    colour (`base`) goes first on the page. */
+export const PLASTIC_COLOURS: { id: 'black' | 'grey' | 'white' | 'red' | 'orange' | 'yellow' | 'green' | 'blue'; rgb: [number, number, number] }[] = [
+  { id: 'black', rgb: [0.012, 0.012, 0.014] },
+  { id: 'grey', rgb: [0.42, 0.43, 0.45] },
+  { id: 'white', rgb: [0.82, 0.82, 0.8] },
+  { id: 'red', rgb: [0.5, 0.022, 0.018] },
+  { id: 'orange', rgb: [0.85, 0.16, 0.008] },
+  { id: 'yellow', rgb: [0.82, 0.5, 0.014] },
+  { id: 'green', rgb: [0.022, 0.22, 0.06] },
+  { id: 'blue', rgb: [0.014, 0.08, 0.35] },
+];

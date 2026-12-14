@@ -35,7 +35,7 @@ export function LatticeSample({ sample, name, locale, t }: { sample: Sample | un
       </div>
       <p className="mt-1.5 max-w-[70ch] text-[13.5px] leading-relaxed text-on-ink-muted">{s.lead}</p>
       <div className="mt-4 grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-hairline-ink-strong bg-[radial-gradient(ellipse_at_50%_40%,#2a3038,#0b0e12_70%)]">
+        <div className="stage relative aspect-square w-full overflow-hidden rounded-lg border border-hairline-ink-strong">
           {glb && shown === glb.key ? (
             <ModelViewer key={glb.key} src={fileUrl(glb.key)} poster={fileUrl(sample.render)} alt={`${name} — ${s.title}`} loadingLabel={s.loading} fallbackLabel={s.fallback} className="absolute inset-0" />
           ) : (

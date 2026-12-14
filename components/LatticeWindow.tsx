@@ -160,7 +160,7 @@ export function LatticeWindow({
           legend.map(([k, label]) => (
             <span key={k} className="inline-flex items-center gap-1.5">
               <svg viewBox="0 0 14 14" className="size-3.5">
-                <rect x="0.5" y="0.5" width="13" height="13" rx="2" fill={FILL[k]} stroke="#3a4350" />
+                <rect x="0.5" y="0.5" width="13" height="13" rx="2" fill={FILL[k]} stroke="var(--color-hairline-ink-strong)" />
               </svg>
               {label}
             </span>
@@ -171,15 +171,15 @@ export function LatticeWindow({
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full touch-pan-y select-none" role="img" aria-label={w.aria} aria-describedby={`${uid}-table`}>
           <defs>
             <pattern id="lw-within" width="6" height="6" patternUnits="userSpaceOnUse">
-              <rect width="6" height="6" fill="#c4ff4d" fillOpacity="0.55" />
+              <rect width="6" height="6" fill="var(--color-signal)" fillOpacity="0.55" />
             </pattern>
             <pattern id="lw-unknown" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="6" height="6" fill="#ffb648" fillOpacity="0.16" />
-              <rect width="2.2" height="6" fill="#ffb648" fillOpacity="0.75" />
+              <rect width="6" height="6" fill="var(--color-warn)" fillOpacity="0.16" />
+              <rect width="2.2" height="6" fill="var(--color-warn)" fillOpacity="0.75" />
             </pattern>
             <pattern id="lw-outside" width="6" height="6" patternUnits="userSpaceOnUse">
-              <rect width="6" height="6" fill="#ff6b5b" fillOpacity="0.22" />
-              <circle cx="3" cy="3" r="1.2" fill="#ff6b5b" fillOpacity="0.85" />
+              <rect width="6" height="6" fill="var(--color-danger)" fillOpacity="0.22" />
+              <circle cx="3" cy="3" r="1.2" fill="var(--color-danger)" fillOpacity="0.85" />
             </pattern>
           </defs>
           {/* the grid of verdicts; runs of one verdict along a row are one rect */}
@@ -196,37 +196,37 @@ export function LatticeWindow({
             return rects;
           })}
           {/* axes: recessive */}
-          <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#3a4350" />
-          <line x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} stroke="#3a4350" />
+          <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="var(--color-hairline-ink-strong)" />
+          <line x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} stroke="var(--color-hairline-ink-strong)" />
           {xt.map((x) => (
             <g key={`x${x}`}>
-              <line x1={sx(x)} x2={sx(x)} y1={H - M.b} y2={H - M.b + 4} stroke="#3a4350" />
-              <text x={sx(x)} y={H - M.b + 17} textAnchor="middle" fontSize="11" fill="#8d99aa">
+              <line x1={sx(x)} x2={sx(x)} y1={H - M.b} y2={H - M.b + 4} stroke="var(--color-hairline-ink-strong)" />
+              <text x={sx(x)} y={H - M.b + 17} textAnchor="middle" fontSize="11" fill="var(--color-on-ink-muted)">
                 {x}
               </text>
             </g>
           ))}
           {yt.map((y) => (
             <g key={`y${y}`}>
-              <line x1={M.l - 4} x2={M.l} y1={sy(y)} y2={sy(y)} stroke="#3a4350" />
-              <text x={M.l - 7} y={sy(y) + 3.5} textAnchor="end" fontSize="11" fill="#8d99aa">
+              <line x1={M.l - 4} x2={M.l} y1={sy(y)} y2={sy(y)} stroke="var(--color-hairline-ink-strong)" />
+              <text x={M.l - 7} y={sy(y) + 3.5} textAnchor="end" fontSize="11" fill="var(--color-on-ink-muted)">
                 {num(y, 1)}
               </text>
             </g>
           ))}
-          <text x={(M.l + W - M.r) / 2} y={H - 6} textAnchor="middle" fontSize="12" fill="#c9d1db">
+          <text x={(M.l + W - M.r) / 2} y={H - 6} textAnchor="middle" fontSize="12" fill="var(--color-on-ink-muted)">
             {w.x}
           </text>
-          <text transform={`translate(13 ${(M.t + H - M.b) / 2}) rotate(-90)`} textAnchor="middle" fontSize="12" fill="#c9d1db">
+          <text transform={`translate(13 ${(M.t + H - M.b) / 2}) rotate(-90)`} textAnchor="middle" fontSize="12" fill="var(--color-on-ink-muted)">
             {w.y}
           </text>
           {here ? (
             <g pointerEvents="none">
-              <circle cx={here.x} cy={here.y} r="7" fill="none" stroke="#0d1117" strokeWidth="4" />
-              <circle cx={here.x} cy={here.y} r="7" fill="none" stroke="#ffffff" strokeWidth="2" />
+              <circle cx={here.x} cy={here.y} r="7" fill="none" stroke="var(--color-ink)" strokeWidth="4" />
+              <circle cx={here.x} cy={here.y} r="7" fill="none" stroke="var(--color-on-ink)" strokeWidth="2" />
             </g>
           ) : null}
-          {hover ? <rect x={M.l + hover.i * cw} y={H - M.b - (hover.j + 1) * ch} width={cw} height={ch} fill="none" stroke="#ffffff" strokeWidth="1.5" pointerEvents="none" /> : null}
+          {hover ? <rect x={M.l + hover.i * cw} y={H - M.b - (hover.j + 1) * ch} width={cw} height={ch} fill="none" stroke="var(--color-on-ink)" strokeWidth="1.5" pointerEvents="none" /> : null}
           <rect
             x={M.l}
             y={M.t}

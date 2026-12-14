@@ -3,6 +3,7 @@ import { FORMATS, downloadsOf, ensureDownloads } from '@/lib/downloads';
 import { getItems } from '@/lib/library';
 import { isProductionHost } from '@/lib/hosts';
 import { textureSha } from '@/lib/textures';
+import { devFile } from '@/lib/dev-files';
 import samples from '@/data/lattice-samples.json';
 
 /** SHA-256 (hex) of a lattice sample file by its R2 key (data/lattice-samples.json). */
@@ -80,11 +81,18 @@ async function serve(request: Request, params: Promise<{ key: string[] }>, head:
   }
 
   const { FILES, DB } = await getEnv();
+  const ext = key.split('.').pop()?.toLowerCase() ?? '';
+  // `next dev` only: a file in the local r2/ folder comes before the bucket's — a new texture before its release, or
+  // a picture replaced and not uploaded yet (lib/dev-files.ts; in the deployed worker this is always null)
+  const local = await devFile(key);
+  if (local) {
+    const h = new Headers({ ...OPEN_CORS, 'content-type': TYPES[ext] || 'application/octet-stream', 'content-length': String(local.byteLength), 'cache-control': 'no-store', 'x-monge-source': 'local r2 folder, not uploaded' });
+    return new Response(head ? null : local, { headers: h });
+  }
   if (!FILES) return new Response('Storage unavailable', { status: 503 });
   const meta = await FILES.head(key);
   if (!meta) return new Response('Not found', { status: 404, headers: open ? OPEN_CORS : {} });
 
-  const ext = key.split('.').pop()?.toLowerCase() ?? '';
   const headers = new Headers(open ? OPEN_CORS : {});
   // a known extension decides the type (an object uploaded without one is stored as application/octet-stream, and an
   // <img> or a chat client will not show a WebP served so); else the object's metadata (not writeHttpMetadata: the

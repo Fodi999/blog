@@ -55,7 +55,7 @@ export function StandardSizes({
                 </tr>
               ) : null}
               {g.rows.map((r, i) => (
-                <tr key={i} className="border-b border-hairline-ink last:border-b-0 odd:bg-white/[.015] hover:bg-steel/[.06]">
+                <tr key={i} className="border-b border-hairline-ink last:border-b-0 odd:bg-on-ink/[.015] hover:bg-steel/[.06]">
                   {s.columns.map((c, j) =>
                     j === 0 ? (
                       <th key={c} scope="row" className="px-3 py-2 text-left font-medium whitespace-nowrap text-on-ink">

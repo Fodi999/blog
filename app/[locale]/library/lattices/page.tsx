@@ -69,8 +69,8 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
 
       {isDemo ? (
         <section aria-labelledby="demo-title" className="content-frame">
-          <div role="note" className="rounded-xl border border-[#ffb648]/50 bg-[#ffb648]/[.07] p-5 md:p-6">
-            <h2 id="demo-title" className="flex items-center gap-2.5 font-display text-[21px] font-semibold text-[#ffc56e]">
+          <div role="note" className="rounded-xl border border-warn/50 bg-warn/[.07] p-5 md:p-6">
+            <h2 id="demo-title" className="flex items-center gap-2.5 font-display text-[21px] font-semibold text-warn-soft">
               <svg viewBox="0 0 16 16" className="size-5 shrink-0" fill="none" aria-hidden="true">
                 <path d="M8 2.2l6.2 11.3H1.8L8 2.2z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
                 <path d="M8 6.6v3.2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
@@ -97,7 +97,7 @@ export default async function LatticesPage({ params }: { params: Promise<{ local
                 </li>
               ))}
             </ul>
-            {!REVIEWED ? <p className="mt-3 text-[13px] font-medium text-[#ffc56e]">{p.testNote}</p> : null}
+            {!REVIEWED ? <p className="mt-3 text-[13px] font-medium text-warn-soft">{p.testNote}</p> : null}
           </div>
         </section>
       )}

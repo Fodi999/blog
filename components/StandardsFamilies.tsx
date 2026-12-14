@@ -24,7 +24,7 @@ export function StandardsFamilies({ locale, t }: { locale: Locale; t: Dict }) {
                 <li key={s.id} className="border-b border-hairline-ink">
                   <Link
                     href={localPath(locale, `/library/standards/${s.slug}`)}
-                    className="group grid grid-cols-[minmax(116px,auto)_1fr_auto] items-baseline gap-x-4 py-3 transition-colors hover:bg-white/[.03]"
+                    className="group grid grid-cols-[minmax(116px,auto)_1fr_auto] items-baseline gap-x-4 py-3 transition-colors hover:bg-on-ink/[.03]"
                   >
                     <span className="font-mono text-[13px] whitespace-nowrap text-steel">{s.id}</span>
                     {' '}

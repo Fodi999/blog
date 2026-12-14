@@ -38,6 +38,12 @@
   --color-signal: #c4ff4d;
   --color-steel: #5cd2ff;
   --color-cream: #f6ffe4;
+  --color-signal-hover: #d4ff7a;
+  /* ---- Notes: a caution (amber) and a fault (red), with a lighter step for text ---- */
+  --color-warn: #ffb648;
+  --color-warn-soft: #ffc56e;
+  --color-danger: #ff6b5b;
+  --color-danger-soft: #ff8f82;
 
   --color-background: var(--color-ink);
   --color-foreground: var(--color-on-ink);
@@ -102,37 +108,140 @@
 /* Engineering grid: the drawing-sheet background behind dark sections. */
 @utility blueprint {
   background-image:
-    linear-gradient(to right, rgba(92, 210, 255, .07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(92, 210, 255, .07) 1px, transparent 1px),
-    linear-gradient(to right, rgba(92, 210, 255, .035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(92, 210, 255, .035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-fine) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
 }
 
 /* Soft light behind a page's first screen: steel cyan from the right, a trace of signal lime from the left. */
 @utility hero-glow {
   background:
-    radial-gradient(640px 420px at 80% 12%, rgba(92, 210, 255, .13), transparent 70%),
-    radial-gradient(560px 360px at 8% 0%, rgba(196, 255, 77, .07), transparent 70%),
+    radial-gradient(640px 420px at 80% 12%, var(--glow-steel), transparent 70%),
+    radial-gradient(560px 360px at 8% 0%, var(--glow-signal), transparent 70%),
     linear-gradient(to bottom, transparent 70%, var(--color-ink));
 }
 
 /* Section hatching (45°, as on a drawing's cut face). */
 @utility hatch {
-  background-image: repeating-linear-gradient(-45deg, rgba(233, 238, 244, .09) 0 1px, transparent 1px 7px);
+  background-image: repeating-linear-gradient(-45deg, var(--hatch-line) 0 1px, transparent 1px 7px);
+}
+
+/* The stage behind a 3D view of a surface or a sample: a graphite studio on the dark page, plain white on the light one. */
+@utility stage {
+  background: radial-gradient(ellipse at 50% 40%, var(--stage-from), var(--stage-to) 70%);
+}
+
+/* The window of a drop-down list (components/site/Select.tsx): lifted off the page by a shadow that suits the theme. */
+@utility menu-pop {
+  box-shadow: 0 18px 44px -14px var(--menu-shadow), 0 2px 6px -2px var(--menu-shadow);
 }
 
 @utility glass {
-  background: linear-gradient(180deg, rgba(21, 27, 36, .9), rgba(13, 17, 23, .84));
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 @utility text-gradient {
-  background: linear-gradient(100deg, #ffffff 10%, #c4ff4d 55%, #5cd2ff 95%);
+  background: linear-gradient(100deg, var(--color-on-ink) 10%, var(--color-signal) 55%, var(--color-steel) 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* ---- Themes ----
+   The site is dark by default. `data-theme="light"` on <html> (the header's switch, lib/theme.ts) turns the same tokens
+   light: every page is drawn from the tokens, so nothing else changes. `data-theme="dark"` on an element inside the page
+   keeps a dark island with its own light text, should a block ever need to stay dark (none does now: the 3D stages
+   are white on the light page).
+   In the light theme the signal is a deep green and the steel a deep blue: lime and pale cyan cannot be read on white. */
+:root,
+[data-theme="dark"] {
+  --grid-line: rgba(92, 210, 255, .07);
+  --grid-line-fine: rgba(92, 210, 255, .035);
+  --glow-steel: rgba(92, 210, 255, .13);
+  --glow-signal: rgba(196, 255, 77, .07);
+  --hatch-line: rgba(233, 238, 244, .09);
+  --glass-top: rgba(21, 27, 36, .9);
+  --glass-bottom: rgba(13, 17, 23, .84);
+  --zebra: rgba(255, 255, 255, .015);
+  --stage-from: #2a3038;
+  --stage-to: #0b0e12;
+  --menu-shadow: rgba(0, 0, 0, .7);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f4f6f8;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #e7ebf0;
+  --color-on-ink: #0d1117;
+  --color-on-ink-muted: #556070;
+  --color-hairline-ink: rgba(13, 17, 23, .10);
+  --color-hairline-ink-strong: rgba(13, 17, 23, .20);
+  --color-gold: #3f7400;
+  --color-copper: #006b94;
+  --color-signal: #3f7400;
+  --color-signal-hover: #346100;
+  --color-steel: #006b94;
+  --color-cream: #25470a;
+  --color-warn: #8f5600;
+  --color-warn-soft: #7d4a00;
+  --color-danger: #c23a2b;
+  --color-danger-soft: #a8301f;
+  --color-destructive: #c23a2b;
+  --color-ring: rgba(63, 116, 0, .45);
+  --grid-line: rgba(0, 107, 148, .09);
+  --grid-line-fine: rgba(0, 107, 148, .045);
+  --glow-steel: rgba(0, 150, 210, .10);
+  --glow-signal: rgba(120, 190, 0, .08);
+  --hatch-line: rgba(13, 17, 23, .09);
+  --glass-top: rgba(255, 255, 255, .92);
+  --glass-bottom: rgba(244, 246, 248, .86);
+  --zebra: rgba(13, 17, 23, .025);
+  --stage-from: #ffffff;
+  --stage-to: #ffffff;
+  --menu-shadow: rgba(13, 17, 23, .22);
+}
+
+/* A dark island inside the light page: the tokens of the default theme again (a custom property that refers to
+   another one is computed where it is declared, so the derived ones are repeated too). */
+html[data-theme="light"] [data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #07090c;
+  --color-ink-2: #0d1117;
+  --color-ink-3: #151b24;
+  --color-on-ink: #e9eef4;
+  --color-on-ink-muted: #8d99aa;
+  --color-hairline-ink: rgba(233, 238, 244, .10);
+  --color-hairline-ink-strong: rgba(233, 238, 244, .22);
+  --color-gold: #c4ff4d;
+  --color-copper: #5cd2ff;
+  --color-signal: #c4ff4d;
+  --color-signal-hover: #d4ff7a;
+  --color-steel: #5cd2ff;
+  --color-cream: #f6ffe4;
+  --color-warn: #ffb648;
+  --color-warn-soft: #ffc56e;
+  --color-danger: #ff6b5b;
+  --color-danger-soft: #ff8f82;
+  --color-destructive: #ff6b5b;
+  --color-ring: rgba(196, 255, 77, .45);
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-on-ink);
+  --color-primary: var(--color-signal);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-ink-3);
+  --color-secondary-foreground: var(--color-on-ink);
+  --color-muted: var(--color-ink-3);
+  --color-muted-foreground: var(--color-on-ink-muted);
+  --color-accent: var(--color-signal);
+  --color-accent-foreground: var(--color-ink);
+  --color-border: var(--color-hairline-ink);
+  --color-input: var(--color-hairline-ink-strong);
+  color: var(--color-on-ink);
 }
 
 @layer base {

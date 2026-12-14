@@ -68,7 +68,7 @@ export function LibrarySearch({ locale, t }: { locale: Locale; t: Labels }) {
       </p>
       {a && a.match !== 'browse' ? (
         <div className="mt-4 rounded-xl border border-hairline-ink-strong bg-ink-2/70 p-4" aria-live="polite">
-          <p className={`text-[14px] ${a.match === 'exact' ? 'text-signal' : 'text-[#ffb648]'}`}>
+          <p className={`text-[14px] ${a.match === 'exact' ? 'text-signal' : 'text-warn'}`}>
             {a.match === 'exact' ? `${t.found}: ${a.total}` : a.results.length ? t.nearest : t.none}
           </p>
           {' '}
@@ -79,7 +79,7 @@ export function LibrarySearch({ locale, t }: { locale: Locale; t: Labels }) {
                 <img src={h.image.url} alt="" width={64} height={48} loading="lazy" className="h-12 w-16 object-contain" />
                 <Link href={h.url.replace(/^https?:\/\/[^/]+/, '')} className="min-w-[200px] flex-1 text-[14.5px] text-on-ink hover:text-signal">
                   {h.name}
-                  {h.differs ? <span className="block text-[12px] text-[#ffb648]">≠ {h.differs.join('; ')}</span> : null}
+                  {h.differs ? <span className="block text-[12px] text-warn">≠ {h.differs.join('; ')}</span> : null}
                 </Link>
                 {' '}
                 <span className="flex flex-wrap gap-1.5">
